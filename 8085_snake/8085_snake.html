@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Intel 8085 Assembly Snake Lab | PIVOT VLSI</title>
+
+  <!-- SEO Meta Tags -->
+  <meta name="description"
+    content="Play and inspect a real Intel 8085 assembly-powered Snake game with live 8085 CPU registers, flags, memory-mapped 16x16 VRAM display, I/O ports, and built-in two-pass assembler.">
+  <meta name="keywords"
+    content="Intel 8085, 8085 Snake, 8085 Microprocessor Game, 8085 Assembly, Memory Mapped IO, PIVOT VLSI, VLSI Codelabs">
+  <meta name="author" content="PIVOT">
+
+  <!-- Open Graph Tags for Social Media -->
+  <meta property="og:title" content="Intel 8085 Assembly Snake Lab | PIVOT VLSI">
+  <meta property="og:description"
+    content="Interactive Intel 8085 Microprocessor Snake Game powered by real 8085 assembly code, live registers, flags, I/O ports, and 16x16 memory-mapped VRAM.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://pivotvlsi.in/8085_snake/8085_snake.html">
+  <meta property="og:image" content="https://pivotvlsi.in/home_page/company_logo.png">
+
+  <!-- Twitter Card Data -->
+  <meta name="twitter:card" content="summary_large_image">
+
+  <!-- Canonical URL -->
+  <link rel="canonical" href="https://pivotvlsi.in/8085_snake/8085_snake.html">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600;700&family=Outfit:wght@300;400;500;600;700;800&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="8085_snake.css">
+</head>
+
+<body>
+
+  <!-- Standard Fixed Navigation Header -->
+  <header id="शीर्षपट्टिका">
+    <div id="चिह्नपात्रम्">
+      <a href="../index.html">
+        <img src="../home_page/company_logo.png" alt="PIVOT VLSI Institute Logo" id="चिह्नम्">
+      </a>
+    </div>
+    <ul id="मार्गसञ्चारकडी">
+      <li><a href="../index.html">Home</a></li>
+      <li><a href="../educational_program/educational_program.html#चलच्चित्र-विभागः">Courses</a></li>
+      <li><a href="../educational_program/educational_program.html#साक्षात्कार-उपकरणानि">Codelabs</a></li>
+      <li><a href="../workshop/registration/workshop.html">Workshops</a></li>
+      <li><a href="../about_us/about_us.html">About</a></li>
+      <li><a href="../home_page/contact.html">Contact</a></li>
+    </ul>
+  </header>
+
+  <!-- Simulator Action Toolbar -->
+  <section class="उपशीर्षपट्टिका">
+    <div class="शीर्षक-समूहः">
+      <div class="प्रतीक-चिह्नम्">8085</div>
+      <div>
+        <h1>Intel 8085 Assembly Snake Lab</h1>
+        <div class="उपशीर्षकम्">Real 8085 CPU Execution &bull; 16&times;16 Memory-Mapped VRAM &bull; Hardware I/O Ports</div>
+      </div>
+    </div>
+
+    <div class="नियन्त्रण-पट्टिका">
+      <div class="स्थिति-संकेतकः" id="स्थिति-पात्रम्">
+        <span class="द्युति-बिन्दुः" id="स्थिति-बिन्दुः"></span>
+        <span id="स्थिति-पाठ्यम्">CPU: READY</span>
+      </div>
+
+      <label class="नियन्त्रण-आवरणम्" title="Select Built-in 8085 Assembly Snake ROM">
+        <span class="नियन्त्रण-अभिधानम्">ROM:</span>
+        <select id="कार्यक्रम-चयनम्" class="चयन-पेटिका" onchange="पूर्वनिर्धारित_कार्यक्रम_चयनम्()">
+          <option value="classic">Classic Snake (Solid Walls)</option>
+          <option value="wrap">Wrap-Around Snake</option>
+          <option value="maze">Obstacle Arena Snake</option>
+        </select>
+      </label>
+
+      <label class="नियन्त्रण-आवरणम्" title="Frame Tick Rate (VSYNC Interval)">
+        <span class="नियन्त्रण-अभिधानम्">Speed:</span>
+        <select id="गति-चयनम्" class="चयन-पेटिका" onchange="गति_परिवर्तनम्()">
+          <option value="220">Slow (4.5 FPS)</option>
+          <option value="125" selected>Normal (8 FPS)</option>
+          <option value="75">Fast (13 FPS)</option>
+          <option value="45">Turbo (22 FPS)</option>
+        </select>
+      </label>
+
+      <button class="क्रिया-कुञ्जी क्रिया-कुञ्जी-प्राथमिक" id="चालन-कुञ्जी" onclick="क्रीडा_चालन_विरामः()">
+        &#9654; RUN
+      </button>
+      <button class="क्रिया-कुञ्जी" id="पद-कुञ्जी" onclick="एकल_पद_चालनम्()" title="Execute one 8085 instruction">
+        &#9197; STEP INST
+      </button>
+      <button class="क्रिया-कुञ्जी" id="चक्र-कुञ्जी" onclick="एकल_फ्रेम_चालनम्()" title="Execute until next OUT 04H VSYNC frame">
+        &#9889; STEP FRAME
+      </button>
+      <button class="क्रिया-कुञ्जी क्रिया-कुञ्जी-संकट" id="पुनःस्थापन-कुञ्जी" onclick="यन्त्र_पुनःस्थापनम्()">
+        &#8634; RESET
+      </button>
+    </div>
+  </section>
+
+  <!-- Main Workspace -->
+  <main class="मुख्यपात्रम्" id="मुख्यपात्रम्">
+
+    <!-- Left Column: LED Matrix Game Console & I/O Peripherals -->
+    <section class="फलकम्" id="क्रीडा-फलकम्">
+      <div class="फलक-शीर्षकम्">
+        <div class="फलक-शीर्षक-पाठ्यम्">
+          <span>16&times;16 LED Matrix Display</span>
+          <span class="लघु-संकेतः">VRAM 0xF000 &ndash; 0xF0FF</span>
+        </div>
+        <button class="लघु-कुञ्जी" id="ध्वनि-कुञ्जी" onclick="ध्वनि_परिवर्तनम्()" title="Toggle 8-bit buzzer audio">
+          Audio: ON
+        </button>
+      </div>
+
+      <!-- Score & Telemetry Cards -->
+      <div class="मापन-पट्टिका">
+        <div class="मापन-कोष्ठकम्">
+          <span class="मापन-अभिधानम्">SCORE (PORT 02H)</span>
+          <span class="मापन-मानम् सप्तखण्ड-मानम्" id="अङ्क-मानम्">00</span>
+        </div>
+        <div class="मापन-कोष्ठकम्">
+          <span class="मापन-अभिधानम्">HIGH SCORE</span>
+          <span class="मापन-मानम् स्वर्ण-मानम्" id="उच्च-अङ्क-मानम्">00</span>
+        </div>
+        <div class="मापन-कोष्ठकम्">
+          <span class="मापन-अभिधानम्">SNAKE LENGTH</span>
+          <span class="मापन-मानम्" id="दीर्घता-मानम्">03</span>
+        </div>
+        <div class="मापन-कोष्ठकम्">
+          <span class="मापन-अभिधानम्">T-STATES</span>
+          <span class="मापन-मानम् नील-मानम्" id="चक्र-गणना-मानम्">0</span>
+        </div>
+      </div>
+
+      <!-- LED Matrix Canvas with Hex Coordinates -->
+      <div class="पटल-आवरणम्">
+        <div class="स्तम्भ-अक्ष-पङ्क्तिः" id="स्तम्भ-अक्षः"></div>
+        <div class="पटल-मध्य-पङ्क्तिः">
+          <div class="पङ्क्ति-अक्ष-स्तम्भः" id="पङ्क्ति-अक्षः"></div>
+          <div class="कैनवास-पात्रम्" id="कैनवास-पात्रम्">
+            <canvas id="सर्प-पटलः" width="448" height="448"></canvas>
+            <div class="आच्छादन-पटलः" id="क्रीडा-आच्छादनम्">
+              <div class="आच्छादन-कोष्ठः">
+                <div class="आच्छादन-प्रतीकम्">8085</div>
+                <h2 id="आच्छादन-शीर्षकम्">8085 Snake Ready</h2>
+                <p id="आच्छादन-सन्देशः">Press Start or Spacebar to boot the 8085 ROM and steer with Arrow Keys or WASD.</p>
+                <button class="क्रिया-कुञ्जी क्रिया-कुञ्जी-प्राथमिक" id="आच्छादन-कुञ्जी" onclick="क्रीडा_प्रारम्भः()">
+                  &#9654; Start Game
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Legend -->
+      <div class="संकेत-पङ्क्तिः">
+        <span class="संकेत-वस्तु"><i class="रङ्ग-बिन्दुः रङ्ग-शून्यम्"></i> 00 Empty</span>
+        <span class="संकेत-वस्तु"><i class="रङ्ग-बिन्दुः रङ्ग-शरीरम्"></i> 01 Body</span>
+        <span class="संकेत-वस्तु"><i class="रङ्ग-बिन्दुः रङ्ग-शीर्षम्"></i> 02 Head</span>
+        <span class="संकेत-वस्तु"><i class="रङ्ग-बिन्दुः रङ्ग-आहारः"></i> 03 Food</span>
+        <span class="संकेत-वस्तु"><i class="रङ्ग-बिन्दुः रङ्ग-भित्तिः"></i> 04 Wall</span>
+      </div>
+
+      <!-- Controls & Live I/O Ports -->
+      <div class="नियन्त्रण-व-द्वार-जालकम्">
+        <div class="दिशा-नियन्त्रकम्">
+          <div class="विभाग-उपशीर्षकम्">Direction Input Latch (IN 00H)</div>
+          <div class="दिशा-जालकम्">
+            <div></div>
+            <button class="दिशा-कुञ्जी" id="दिशा-ऊर्ध्वम्" onclick="दिशा_निवेशः(0)" title="Up (W / ArrowUp)">&#9650;</button>
+            <div></div>
+            <button class="दिशा-कुञ्जी" id="दिशा-वामम्" onclick="दिशा_निवेशः(3)" title="Left (A / ArrowLeft)">&#9664;</button>
+            <button class="दिशा-कुञ्जी दिशा-मध्यम्" onclick="क्रीडा_चालन_विरामः()" title="Play / Pause (Space)">&#9208;</button>
+            <button class="दिशा-कुञ्जी" id="दिशा-दक्षिणम्" onclick="दिशा_निवेशः(1)" title="Right (D / ArrowRight)">&#9654;</button>
+            <div></div>
+            <button class="दिशा-कुञ्जी" id="दिशा-अधः" onclick="दिशा_निवेशः(2)" title="Down (S / ArrowDown)">&#9660;</button>
+            <div></div>
+          </div>
+          <div class="लघु-टिप्पणी">Steer: Arrow Keys / WASD &bull; Pause: Space</div>
+        </div>
+
+        <div class="द्वार-निरीक्षकः">
+          <div class="विभाग-उपशीर्षकम्">Live Hardware I/O Ports</div>
+          <div class="द्वार-सूची">
+            <div class="द्वार-पङ्क्तिः">
+              <span class="द्वार-सङ्केतः">PORT 00H</span>
+              <span class="द्वार-नाम">D-Pad Latch (IN)</span>
+              <span class="द्वार-मानम्" id="द्वार-०-मानम्">0x01 (RIGHT)</span>
+            </div>
+            <div class="द्वार-पङ्क्तिः">
+              <span class="द्वार-सङ्केतः">PORT 01H</span>
+              <span class="द्वार-नाम">LFSR RNG (IN)</span>
+              <span class="द्वार-मानम्" id="द्वार-१-मानम्">0x00</span>
+            </div>
+            <div class="द्वार-पङ्क्तिः">
+              <span class="द्वार-सङ्केतः">PORT 02H</span>
+              <span class="द्वार-नाम">Score LED (OUT)</span>
+              <span class="द्वार-मानम्" id="द्वार-२-मानम्">0x00</span>
+            </div>
+            <div class="द्वार-पङ्क्तिः">
+              <span class="द्वार-सङ्केतः">PORT 03H</span>
+              <span class="द्वार-नाम">Audio / Status (OUT)</span>
+              <span class="द्वार-मानम्" id="द्वार-३-मानम्">0x00 (OK)</span>
+            </div>
+            <div class="द्वार-पङ्क्तिः">
+              <span class="द्वार-सङ्केतः">PORT 04H</span>
+              <span class="द्वार-नाम">VSYNC Strobe (OUT)</span>
+              <span class="द्वार-मानम्" id="द्वार-४-मानम्">0 frames</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Right Column: 8085 CPU Core, Registers, Flags & Assembly Studio -->
+    <section class="फलकम्" id="प्रक्रमक-फलकम्">
+      <div class="फलक-शीर्षकम्">
+        <div class="फलक-शीर्षक-पाठ्यम्">
+          <span>Intel 8085 Microprocessor Core</span>
+          <span class="लघु-संकेतः" id="वर्तमान-निर्देश-संकेतः">IR: 0x00 [NOP]</span>
+        </div>
+        <span class="लघु-संकेतः" id="प्रारम्भ-पता-संकेतः">ORG 0x0800</span>
+      </div>
+
+      <!-- CPU Registers & Flags Strip -->
+      <div class="प्रक्रमक-स्थिति-मंचः">
+        <div class="पञ्जिका-जालकम्">
+          <div class="पञ्जिका-कोष्ठकम्">
+            <span class="पञ्जिका-नाम">A (ACC)</span>
+            <span class="पञ्जिका-मानम्" id="पञ्जिका-अ">0x00</span>
+          </div>
+          <div class="पञ्जिका-कोष्ठकम्">
+            <span class="पञ्जिका-नाम">B</span>
+            <span class="पञ्जिका-मानम्" id="पञ्जिका-ब">0x00</span>
+          </div>
+          <div class="पञ्जिका-कोष्ठकम्">
+            <span class="पञ्जिका-नाम">C</span>
+            <span class="पञ्जिका-मानम्" id="पञ्जिका-च">0x00</span>
+          </div>
+          <div class="पञ्जिका-कोष्ठकम्">
+            <span class="पञ्जिका-नाम">D</span>
+            <span class="पञ्जिका-मानम्" id="पञ्जिका-द">0x00</span>
+          </div>
+          <div class="पञ्जिका-कोष्ठकम्">
+            <span class="पञ्जिका-नाम">E</span>
+            <span class="पञ्जिका-मानम्" id="पञ्जिका-इ">0x00</span>
+          </div>
+          <div class="पञ्जिका-कोष्ठकम्">
+            <span class="पञ्जिका-नाम">H</span>
+            <span class="पञ्जिका-मानम्" id="पञ्जिका-ह">0x00</span>
+          </div>
+          <div class="पञ्जिका-कोष्ठकम्">
+            <span class="पञ्जिका-नाम">L</span>
+            <span class="पञ्जिका-मानम्" id="पञ्जिका-ल">0x00</span>
+          </div>
+          <div class="पञ्जिका-कोष्ठकम् पञ्जिका-षोडश">
+            <span class="पञ्जिका-नाम">PC</span>
+            <span class="पञ्जिका-मानम्" id="पञ्जिका-गणकः">0x0800</span>
+          </div>
+          <div class="पञ्जिका-कोष्ठकम् पञ्जिका-षोडश">
+            <span class="पञ्जिका-नाम">SP</span>
+            <span class="पञ्जिका-मानम्" id="पञ्जिका-स्तूपः">0xFFFF</span>
+          </div>
+        </div>
+
+        <div class="ध्वजा-पङ्क्तिः">
+          <div class="ध्वजा-कोष्ठकम्" title="Sign Flag (S)">
+            <span class="ध्वजा-अक्षरम्">S</span>
+            <span class="ध्वजा-मानम्" id="ध्वजा-चिह्नम्">0</span>
+          </div>
+          <div class="ध्वजा-कोष्ठकम्" title="Zero Flag (Z)">
+            <span class="ध्वजा-अक्षरम्">Z</span>
+            <span class="ध्वजा-मानम्" id="ध्वजा-शून्यम्">0</span>
+          </div>
+          <div class="ध्वजा-कोष्ठकम्" title="Auxiliary Carry Flag (AC)">
+            <span class="ध्वजा-अक्षरम्">AC</span>
+            <span class="ध्वजा-मानम्" id="ध्वजा-सहायकम्">0</span>
+          </div>
+          <div class="ध्वजा-कोष्ठकम्" title="Parity Flag (P)">
+            <span class="ध्वजा-अक्षरम्">P</span>
+            <span class="ध्वजा-मानम्" id="ध्वजा-समता">0</span>
+          </div>
+          <div class="ध्वजा-कोष्ठकम्" title="Carry Flag (CY)">
+            <span class="ध्वजा-अक्षरम्">CY</span>
+            <span class="ध्वजा-मानम्" id="ध्वजा-हासिलः">0</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Studio Tabs -->
+      <div class="पटल-विभाग-पट्टिका">
+        <button class="पटल-विभाग-कुञ्जी सक्रिय-पटलः" id="विभाग-कुञ्जी-संहिता" onclick="विभाग_परिवर्तनम्('संहिता')">
+          8085 Assembly ROM
+        </button>
+        <button class="पटल-विभाग-कुञ्जी" id="विभाग-कुञ्जी-स्मृतिः" onclick="विभाग_परिवर्तनम्('स्मृतिः')">
+          VRAM &amp; Disassembly
+        </button>
+        <button class="पटल-विभाग-कुञ्जी" id="विभाग-कुञ्जी-सन्दर्भः" onclick="विभाग_परिवर्तनम्('सन्दर्भः')">
+          Hardware Map &amp; Guide
+        </button>
+      </div>
+
+      <!-- Tab 1: Assembly Editor -->
+      <div class="विभाग-सामग्री सक्रिय-सामग्री" id="विभाग-संहिता">
+        <div class="सम्पादक-उपकरण-पङ्क्तिः">
+          <button class="क्रिया-कुञ्जी क्रिया-कुञ्जी-प्राथमिक" onclick="संहिता_संयोजनम्_व_भारणम्(true)">
+            &#9881; Assemble &amp; Boot
+          </button>
+          <button class="क्रिया-कुञ्जी" onclick="संहिता_संयोजनम्_व_भारणम्(false)">
+            &#10004; Assemble Only
+          </button>
+          <button class="क्रिया-कुञ्जी" onclick="संहिता_अवतरणम्()">
+            &#11015; Export .asm
+          </button>
+          <button class="क्रिया-कुञ्जी" onclick="पूर्वनिर्धारित_कार्यक्रम_चयनम्()">
+            &#8635; Restore ROM
+          </button>
+        </div>
+
+        <div class="सन्देश-पट्टिका" id="संयोजक-सन्देशः">
+          Ready: Built-in 8085 Snake ROM assembled cleanly. Edit assembly below and click Assemble &amp; Boot.
+        </div>
+
+        <div class="सम्पादक-पात्रम्">
+          <div class="पंक्ति-संख्या-स्तम्भः" id="पंक्ति-संख्या-स्तम्भः">1</div>
+          <textarea id="संहिता-लेखन-क्षेत्रम्" spellcheck="false" aria-label="8085 Assembly Code Editor"></textarea>
+        </div>
+      </div>
+
+      <!-- Tab 2: Live VRAM & Disassembly -->
+      <div class="विभाग-सामग्री" id="विभाग-स्मृतिः">
+        <div class="स्मृति-द्वय-जालकम्">
+          <div>
+            <div class="विभाग-उपशीर्षकम्">Video RAM Matrix (0xF000 &ndash; 0xF0FF)</div>
+            <div class="दृश्यस्मृति-जालकम्" id="दृश्यस्मृति-जालकम्"></div>
+          </div>
+          <div>
+            <div class="विभाग-उपशीर्षकम्">Live Disassembly Window (Around PC)</div>
+            <div class="विसंयोजन-सूची" id="विसंयोजन-सूची"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tab 3: Hardware Memory Map & Reference -->
+      <div class="विभाग-सामग्री" id="विभाग-सन्दर्भः">
+        <div class="सन्दर्भ-पात्रम्">
+          <div class="सन्दर्भ-कार्डम्">
+            <h3>Memory Map</h3>
+            <table class="सन्दर्भ-तालिका">
+              <thead>
+                <tr>
+                  <th>Address Range</th>
+                  <th>Purpose</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><code>0x0800 &ndash; 0x1FFF</code></td>
+                  <td>Program ROM (8085 Snake Assembly Code)</td>
+                </tr>
+                <tr>
+                  <td><code>0x2000 &ndash; 0x20FF</code></td>
+                  <td>Game State Variables (HEAD, TAIL, DIR, FOOD, SCORE)</td>
+                </tr>
+                <tr>
+                  <td><code>0x2100 &ndash; 0x21FF</code></td>
+                  <td>Snake Ring Buffer X Coordinates (256-byte page)</td>
+                </tr>
+                <tr>
+                  <td><code>0x2200 &ndash; 0x22FF</code></td>
+                  <td>Snake Ring Buffer Y Coordinates (256-byte page)</td>
+                </tr>
+                <tr>
+                  <td><code>0xF000 &ndash; 0xF0FF</code></td>
+                  <td>16&times;16 Display VRAM (<code>0xF000 + (Y &lt;&lt; 4) + X</code>)</td>
+                </tr>
+                <tr>
+                  <td><code>0xFFFF</code></td>
+                  <td>Initial Stack Pointer (<code>SP</code>) top</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="सन्दर्भ-कार्डम्">
+            <h3>I/O Port Specification</h3>
+            <table class="सन्दर्भ-तालिका">
+              <thead>
+                <tr>
+                  <th>Port</th>
+                  <th>Instruction</th>
+                  <th>Function &amp; Bit Encoding</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><code>00H</code></td>
+                  <td><code>IN 00H</code></td>
+                  <td>Returns latched direction: <code>00=UP, 01=RIGHT, 02=DOWN, 03=LEFT</code></td>
+                </tr>
+                <tr>
+                  <td><code>01H</code></td>
+                  <td><code>IN 01H</code></td>
+                  <td>Returns pseudo-random 8-bit byte from hardware LFSR</td>
+                </tr>
+                <tr>
+                  <td><code>02H</code></td>
+                  <td><code>OUT 02H</code></td>
+                  <td>Updates Score 7-segment display with Accumulator <code>A</code></td>
+                </tr>
+                <tr>
+                  <td><code>03H</code></td>
+                  <td><code>OUT 03H</code></td>
+                  <td>Audio/Status: <code>01H=Eat Chime, 02H=Crash/Game Over</code></td>
+                </tr>
+                <tr>
+                  <td><code>04H</code></td>
+                  <td><code>OUT 04H</code></td>
+                  <td>VSYNC frame strobe: renders VRAM &amp; yields until next tick</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="सन्दर्भ-कार्डम्">
+            <h3>How It Works</h3>
+            <p class="सन्दर्भ-पाठ्यम्">
+              Unlike a normal JavaScript game, every single movement, food collision check, ring-buffer update, and pixel draw is executed instruction-by-instruction on an emulated Intel 8085 CPU. You can pause at any time, inspect registers and <code>0xF000</code> Video RAM, or modify the assembly source to invent custom rules or an autonomous Snake AI!
+            </p>
+          </div>
+        </div>
+      </div>
+
+    </section>
+
+  </main>
+
+  <!-- Standard Uniform Site Footer -->
+  <footer class="पादलेखः">
+    <div class="पादलेख-सामग्री">
+      <div class="पादलेख-विभागः">
+        <h4>PIVOT VLSI</h4>
+        <p>Elevating your potential through premier educational programs and practical silicon design.</p>
+      </div>
+      <div class="पादलेख-विभागः">
+        <h4>Quick Links</h4>
+        <a href="../index.html">Home</a>
+        <a href="../educational_program/educational_program.html#चलच्चित्र-विभागः">Courses</a>
+        <a href="../educational_program/educational_program.html#साक्षात्कार-उपकरणानि">Codelabs</a>
+        <a href="../workshop/registration/workshop.html">Workshops</a>
+        <a href="../about_us/about_us.html">About</a>
+        <a href="../home_page/contact.html">Contact</a>
+        <a href="../sitemap.xml">Sitemap</a>
+      </div>
+      <div class="पादलेख-विभागः">
+        <h4>Legal &amp; Policies</h4>
+        <a href="../policies/terms_of_service.html">Terms of Service</a>
+        <a href="../policies/refund_and_cancellation_policy.html">Refund &amp; Cancellation Policy</a>
+      </div>
+      <div class="पादलेख-विभागः">
+        <h4>Contact Info</h4>
+        <p>Email: info@pivotvlsi.in</p>
+        <div style="margin-top: 15px; display: flex; gap: 15px;">
+          <a href="https://www.youtube.com/@PIVOT-vlsi" target="_blank" rel="noopener noreferrer"
+            style="color: #ff0000; display: inline-flex; align-items: center; transition: 0.3s;"
+            onmouseover="this.style.transform='scale(1.2)'" onmouseout="this.style.transform='scale(1)'"
+            aria-label="YouTube">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+              <path
+                d="M19.615 3.184c-3.604-.246-11.631-.245-15.23 0-3.897.266-4.356 2.62-4.385 8.816.029 6.185.484 8.549 4.385 8.816 3.6.245 11.626.246 15.23 0 3.897-.266 4.356-2.62 4.385-8.816-.029-6.185-.484-8.549-4.385-8.816zm-10.615 12.816v-8l8 3.993-8 4.007z" />
+            </svg>
+          </a>
+          <a href="https://www.linkedin.com/company/pivot-vlsi/" target="_blank" rel="noopener noreferrer"
+            style="color: #0077b5; display: inline-flex; align-items: center; transition: 0.3s;"
+            onmouseover="this.style.transform='scale(1.2)'" onmouseout="this.style.transform='scale(1)'"
+            aria-label="LinkedIn">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+              <path
+                d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z" />
+            </svg>
+          </a>
+          <a href="https://github.com/pivotvlsi" target="_blank" rel="noopener noreferrer"
+            style="color: #ffffff; display: inline-flex; align-items: center; transition: 0.3s;"
+            onmouseover="this.style.transform='scale(1.2)'" onmouseout="this.style.transform='scale(1)'"
+            aria-label="GitHub">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+              <path
+                d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z" />
+            </svg>
+          </a>
+        </div>
+      </div>
+    </div>
+    <div class="पादलेख-अधः">
+      &copy; 2026 PIVOT VLSI. All rights reserved.
+    </div>
+  </footer>
+
+  <script src="8085_snake.js"></script>
+</body>
+
+</html>

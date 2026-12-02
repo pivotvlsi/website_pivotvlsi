@@ -1,0 +1,1109 @@
+:root {
+  --पृष्ठभूमि: #0b0f19;
+  --फलक-पृष्ठभूमि: rgba(17, 24, 39, 0.82);
+  --फलक-सीमा: rgba(99, 102, 241, 0.28);
+  --वर्ण-प्राथमिक: #6366f1;
+  --वर्ण-द्वितीयक: #06b6d4;
+  --वर्ण-आभा: #00d4ff;
+  --वर्ण-सफलता: #10b981;
+  --वर्ण-चेतावनी: #f59e0b;
+  --वर्ण-संकट: #ef4444;
+  --वर्ण-पाठ: #f8fafc;
+  --वर्ण-उपपाठ: #94a3b8;
+  --वर्ण-कांच: rgba(255, 255, 255, 0.04);
+  --छाया-द्युति: 0 0 25px rgba(99, 102, 241, 0.35);
+  --संक्रमण-काल: 0.22s ease;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: radial-gradient(circle at 15% 20%, #1e1b4b 0%, var(--पृष्ठभूमि) 50%, #030712 100%);
+  color: var(--वर्ण-पाठ);
+  font-family: 'Outfit', sans-serif;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  overflow-x: hidden;
+}
+
+/* Custom Scrollbars */
+::-webkit-scrollbar {
+  width: 9px;
+  height: 9px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgba(15, 23, 42, 0.9);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--वर्ण-प्राथमिक);
+  border-radius: 5px;
+  border: 2px solid rgba(15, 23, 42, 0.9);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #818cf8;
+}
+
+/* --- Standard Fixed Navigation Header --- */
+#शीर्षपट्टिका {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 50px;
+  z-index: 1000;
+  background: rgba(6, 11, 26, 0.9);
+  backdrop-filter: blur(15px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  overflow: visible;
+  padding: 5px 20px;
+  box-sizing: border-box;
+}
+
+#चिह्नपात्रम् {
+  display: flex;
+  align-items: center;
+}
+
+#चिह्नपात्रम् a {
+  display: flex;
+  align-items: center;
+}
+
+#चिह्नम् {
+  width: 45px;
+  height: 45px;
+  border-radius: 50%;
+  object-fit: contain;
+  transition: all 0.3s ease;
+}
+
+#चिह्नम्:hover {
+  transform: scale(5);
+  transform-origin: top left;
+}
+
+#मार्गसञ्चारकडी {
+  display: flex;
+  list-style: none;
+  gap: 30px;
+  margin: 0;
+  padding: 0;
+  padding-right: 30px;
+}
+
+#मार्गसञ्चारकडी a {
+  color: #cbd5e1;
+  text-decoration: none;
+  font-weight: 500;
+  transition: 0.3s;
+}
+
+#मार्गसञ्चारकडी a:hover {
+  color: yellow;
+  transform: translateY(-2px) scale(1.05);
+  display: inline-block;
+}
+
+/* --- Simulator Action Toolbar --- */
+.उपशीर्षपट्टिका {
+  margin-top: 50px;
+  padding: 0.85rem 2rem;
+  background: rgba(17, 24, 39, 0.85);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--फलक-सीमा);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+  position: relative;
+  z-index: 20;
+}
+
+.शीर्षक-समूहः {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+}
+
+.प्रतीक-चिह्नम् {
+  width: 42px;
+  height: 42px;
+  border-radius: 10px;
+  background: linear-gradient(135deg, var(--वर्ण-प्राथमिक), var(--वर्ण-द्वितीयक));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Fira Code', monospace;
+  font-weight: 700;
+  font-size: 0.95rem;
+  color: #ffffff;
+  box-shadow: var(--छाया-द्युति);
+  flex-shrink: 0;
+}
+
+.शीर्षक-समूहः h1 {
+  font-size: 1.2rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  background: linear-gradient(90deg, #ffffff, #38bdf8);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.उपशीर्षकम् {
+  font-size: 0.78rem;
+  color: var(--वर्ण-उपपाठ);
+  margin-top: 2px;
+}
+
+.नियन्त्रण-पट्टिका {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+.स्थिति-संकेतकः {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.35rem 0.8rem;
+  border-radius: 20px;
+  background: rgba(16, 185, 129, 0.12);
+  border: 1px solid rgba(16, 185, 129, 0.35);
+  font-family: 'Fira Code', monospace;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: #34d399;
+}
+
+.स्थिति-संकेतकः.विराम-स्थितिः {
+  background: rgba(239, 68, 68, 0.14);
+  border-color: rgba(239, 68, 68, 0.45);
+  color: #f87171;
+}
+
+.स्थिति-संकेतकः.स्थगित-स्थितिः {
+  background: rgba(245, 158, 11, 0.14);
+  border-color: rgba(245, 158, 11, 0.45);
+  color: #fbbf24;
+}
+
+.द्युति-बिन्दुः {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: currentColor;
+  box-shadow: 0 0 8px currentColor;
+}
+
+.नियन्त्रण-आवरणम् {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  background: rgba(99, 102, 241, 0.1);
+  border: 1px solid rgba(99, 102, 241, 0.3);
+  border-radius: 8px;
+  padding: 0.32rem 0.6rem;
+}
+
+.नियन्त्रण-अभिधानम् {
+  font-size: 0.74rem;
+  color: #a5b4fc;
+  font-weight: 600;
+}
+
+.चयन-पेटिका {
+  background: rgba(15, 23, 42, 0.92);
+  color: #38bdf8;
+  border: 1px solid rgba(56, 189, 248, 0.35);
+  border-radius: 6px;
+  font-family: 'Fira Code', monospace;
+  font-size: 0.74rem;
+  padding: 0.18rem 0.4rem;
+  outline: none;
+  cursor: pointer;
+}
+
+/* Action Buttons */
+.क्रिया-कुञ्जी {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  padding: 0.48rem 0.85rem;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(30, 41, 59, 0.75);
+  color: var(--वर्ण-पाठ);
+  font-family: 'Outfit', sans-serif;
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all var(--संक्रमण-काल);
+}
+
+.क्रिया-कुञ्जी:hover {
+  border-color: var(--वर्ण-आभा);
+  background: rgba(56, 189, 248, 0.15);
+  transform: translateY(-1px);
+}
+
+.क्रिया-कुञ्जी-प्राथमिक {
+  background: linear-gradient(135deg, var(--वर्ण-प्राथमिक), #4f46e5);
+  border-color: rgba(129, 140, 248, 0.6);
+  box-shadow: 0 4px 14px rgba(99, 102, 241, 0.35);
+}
+
+.क्रिया-कुञ्जी-प्राथमिक:hover {
+  background: linear-gradient(135deg, #818cf8, var(--वर्ण-प्राथमिक));
+  border-color: #a5b4fc;
+}
+
+.क्रिया-कुञ्जी-संकट {
+  background: rgba(239, 68, 68, 0.16);
+  border-color: rgba(239, 68, 68, 0.45);
+  color: #fca5a5;
+}
+
+.क्रिया-कुञ्जी-संकट:hover {
+  background: rgba(239, 68, 68, 0.28);
+  border-color: #f87171;
+  color: #ffffff;
+}
+
+.लघु-कुञ्जी {
+  padding: 0.25rem 0.65rem;
+  border-radius: 6px;
+  border: 1px solid rgba(56, 189, 248, 0.35);
+  background: rgba(56, 189, 248, 0.12);
+  color: #38bdf8;
+  font-family: 'Fira Code', monospace;
+  font-size: 0.72rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all var(--संक्रमण-काल);
+}
+
+.लघु-कुञ्जी:hover {
+  background: rgba(56, 189, 248, 0.24);
+}
+
+/* --- Main Workspace Grid --- */
+.मुख्यपात्रम् {
+  width: 100%;
+  max-width: 1520px;
+  margin: 1.5rem auto 2rem;
+  padding: 0 1.5rem;
+  display: grid;
+  grid-template-columns: 560px 1fr;
+  gap: 1.4rem;
+  flex: 1;
+  align-items: start;
+}
+
+.फलकम् {
+  background: var(--फलक-पृष्ठभूमि);
+  border: 1px solid var(--फलक-सीमा);
+  border-radius: 14px;
+  padding: 1.25rem;
+  backdrop-filter: blur(12px);
+  box-shadow: 0 12px 35px rgba(0, 0, 0, 0.45);
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.फलक-शीर्षकम् {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding-bottom: 0.65rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.फलक-शीर्षक-पाठ्यम् {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  font-size: 1rem;
+  font-weight: 700;
+  color: #e2e8f0;
+  flex-wrap: wrap;
+}
+
+.लघु-संकेतः {
+  font-family: 'Fira Code', monospace;
+  font-size: 0.72rem;
+  padding: 0.18rem 0.55rem;
+  border-radius: 6px;
+  background: rgba(99, 102, 241, 0.16);
+  border: 1px solid rgba(99, 102, 241, 0.35);
+  color: #a5b4fc;
+}
+
+/* --- Score & Telemetry Strip --- */
+.मापन-पट्टिका {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.6rem;
+}
+
+.मापन-कोष्ठकम् {
+  background: rgba(0, 0, 0, 0.35);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 10px;
+  padding: 0.55rem 0.65rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  text-align: center;
+}
+
+.मापन-अभिधानम् {
+  font-size: 0.65rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--वर्ण-उपपाठ);
+}
+
+.मापन-मानम् {
+  font-family: 'Fira Code', monospace;
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: #34d399;
+}
+
+.सप्तखण्ड-मानम् {
+  color: #38bdf8;
+  text-shadow: 0 0 10px rgba(56, 189, 248, 0.5);
+}
+
+.स्वर्ण-मानम् {
+  color: #fbbf24;
+}
+
+.नील-मानम् {
+  color: #a5b4fc;
+  font-size: 0.95rem;
+  line-height: 1.45;
+}
+
+/* --- 16x16 LED Matrix Canvas --- */
+.पटल-आवरणम् {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background: rgba(3, 7, 18, 0.75);
+  border: 1px solid rgba(56, 189, 248, 0.22);
+  border-radius: 12px;
+  padding: 0.75rem 0.95rem 0.95rem 0.65rem;
+}
+
+.स्तम्भ-अक्ष-पङ्क्तिः {
+  display: grid;
+  grid-template-columns: repeat(16, 28px);
+  margin-left: 22px;
+  margin-bottom: 4px;
+  font-family: 'Fira Code', monospace;
+  font-size: 0.68rem;
+  color: #64748b;
+  text-align: center;
+}
+
+.पटल-मध्य-पङ्क्तिः {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.पङ्क्ति-अक्ष-स्तम्भः {
+  display: grid;
+  grid-template-rows: repeat(16, 28px);
+  width: 16px;
+  font-family: 'Fira Code', monospace;
+  font-size: 0.68rem;
+  color: #64748b;
+  align-items: center;
+  text-align: right;
+}
+
+.कैनवास-पात्रम् {
+  position: relative;
+  width: 448px;
+  height: 448px;
+  border-radius: 8px;
+  overflow: hidden;
+  border: 2px solid rgba(56, 189, 248, 0.45);
+  box-shadow: 0 0 28px rgba(0, 212, 255, 0.16), inset 0 0 20px rgba(0, 0, 0, 0.75);
+  background: #020617;
+}
+
+#सर्प-पटलः {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.आच्छादन-पटलः {
+  position: absolute;
+  inset: 0;
+  background: rgba(3, 7, 18, 0.82);
+  backdrop-filter: blur(5px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem;
+  transition: opacity 0.2s ease;
+}
+
+.आच्छादन-पटलः.अदृश्यम् {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.आच्छादन-कोष्ठः {
+  text-align: center;
+  max-width: 320px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.आच्छादन-प्रतीकम् {
+  width: 54px;
+  height: 54px;
+  border-radius: 14px;
+  background: linear-gradient(135deg, var(--वर्ण-प्राथमिक), var(--वर्ण-द्वितीयक));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Fira Code', monospace;
+  font-weight: 700;
+  font-size: 1.15rem;
+  box-shadow: var(--छाया-द्युति);
+}
+
+.आच्छादन-कोष्ठः h2 {
+  font-size: 1.45rem;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+.आच्छादन-कोष्ठः p {
+  font-size: 0.88rem;
+  color: #cbd5e1;
+  line-height: 1.5;
+}
+
+/* Legend Row */
+.संकेत-पङ्क्तिः {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0.9rem;
+  font-family: 'Fira Code', monospace;
+  font-size: 0.72rem;
+  color: var(--वर्ण-उपपाठ);
+}
+
+.संकेत-वस्तु {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.रङ्ग-बिन्दुः {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border-radius: 3px;
+}
+
+.रङ्ग-शून्यम् {
+  background: #0f172a;
+  border: 1px solid #334155;
+}
+
+.रङ्ग-शरीरम् {
+  background: #06b6d4;
+}
+
+.रङ्ग-शीर्षम् {
+  background: #34d399;
+}
+
+.रङ्ग-आहारः {
+  background: #f43f5e;
+}
+
+.रङ्ग-भित्तिः {
+  background: #f59e0b;
+}
+
+/* Controls & Hardware Ports Grid */
+.नियन्त्रण-व-द्वार-जालकम् {
+  display: grid;
+  grid-template-columns: 185px 1fr;
+  gap: 1rem;
+  align-items: stretch;
+}
+
+.दिशा-नियन्त्रकम्,
+.द्वार-निरीक्षकः {
+  background: rgba(0, 0, 0, 0.3);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 10px;
+  padding: 0.75rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+.विभाग-उपशीर्षकम् {
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: #a5b4fc;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.दिशा-जालकम् {
+  display: grid;
+  grid-template-columns: repeat(3, 42px);
+  grid-template-rows: repeat(3, 38px);
+  gap: 5px;
+  margin: 0.15rem auto;
+}
+
+.दिशा-कुञ्जी {
+  border-radius: 8px;
+  border: 1px solid rgba(56, 189, 248, 0.35);
+  background: rgba(15, 23, 42, 0.9);
+  color: #e2e8f0;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.दिशा-कुञ्जी:hover,
+.दिशा-कुञ्जी.सक्रिय-दिशा {
+  background: rgba(56, 189, 248, 0.25);
+  border-color: #38bdf8;
+  color: #ffffff;
+  box-shadow: 0 0 12px rgba(56, 189, 248, 0.45);
+}
+
+.दिशा-मध्यम् {
+  border-color: rgba(99, 102, 241, 0.4);
+  font-size: 0.78rem;
+}
+
+.लघु-टिप्पणी {
+  text-align: center;
+  font-size: 0.7rem;
+  color: var(--वर्ण-उपपाठ);
+}
+
+.द्वार-सूची {
+  display: flex;
+  flex-direction: column;
+  gap: 0.38rem;
+}
+
+.द्वार-पङ्क्तिः {
+  display: grid;
+  grid-template-columns: 74px 1fr auto;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.32rem 0.5rem;
+  border-radius: 6px;
+  background: rgba(15, 23, 42, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  font-family: 'Fira Code', monospace;
+  font-size: 0.72rem;
+}
+
+.द्वार-सङ्केतः {
+  color: #38bdf8;
+  font-weight: 600;
+}
+
+.द्वार-नाम {
+  color: var(--वर्ण-उपपाठ);
+}
+
+.द्वार-मानम् {
+  color: #34d399;
+  font-weight: 600;
+}
+
+/* --- Right Column: CPU Core & Tabs --- */
+.प्रक्रमक-स्थिति-मंचः {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.पञ्जिका-जालकम् {
+  display: grid;
+  grid-template-columns: repeat(9, 1fr);
+  gap: 0.45rem;
+}
+
+.पञ्जिका-कोष्ठकम् {
+  background: rgba(0, 0, 0, 0.34);
+  border: 1px solid rgba(99, 102, 241, 0.25);
+  border-radius: 8px;
+  padding: 0.42rem 0.35rem;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  transition: border-color 0.2s ease, background 0.2s ease;
+}
+
+.पञ्जिका-कोष्ठकम्.परिवर्तित-मानम् {
+  border-color: #38bdf8;
+  background: rgba(56, 189, 248, 0.14);
+}
+
+.पञ्जिका-नाम {
+  font-size: 0.66rem;
+  font-weight: 600;
+  color: var(--वर्ण-उपपाठ);
+}
+
+.पञ्जिका-मानम् {
+  font-family: 'Fira Code', monospace;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: #f8fafc;
+}
+
+.पञ्जिका-षोडश .पञ्जिका-मानम् {
+  color: #38bdf8;
+}
+
+.ध्वजा-पङ्क्तिः {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 0.5rem;
+}
+
+.ध्वजा-कोष्ठकम् {
+  background: rgba(15, 23, 42, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 8px;
+  padding: 0.35rem 0.55rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-family: 'Fira Code', monospace;
+  font-size: 0.74rem;
+}
+
+.ध्वजा-अक्षरम् {
+  color: var(--वर्ण-उपपाठ);
+  font-weight: 600;
+}
+
+.ध्वजा-मानम् {
+  width: 22px;
+  height: 22px;
+  border-radius: 5px;
+  background: rgba(0, 0, 0, 0.45);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  color: #94a3b8;
+}
+
+.ध्वजा-मानम्.सक्रिय-ध्वजा {
+  background: rgba(16, 185, 129, 0.22);
+  border-color: #10b981;
+  color: #34d399;
+}
+
+/* Studio Tabs */
+.पटल-विभाग-पट्टिका {
+  display: flex;
+  gap: 0.5rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  padding-bottom: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.पटल-विभाग-कुञ्जी {
+  padding: 0.45rem 0.9rem;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(15, 23, 42, 0.65);
+  color: var(--वर्ण-उपपाठ);
+  font-family: 'Outfit', sans-serif;
+  font-size: 0.84rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all var(--संक्रमण-काल);
+}
+
+.पटल-विभाग-कुञ्जी:hover {
+  color: #ffffff;
+  border-color: rgba(56, 189, 248, 0.45);
+}
+
+.पटल-विभाग-कुञ्जी.सक्रिय-पटलः {
+  background: rgba(99, 102, 241, 0.25);
+  border-color: rgba(129, 140, 248, 0.65);
+  color: #ffffff;
+}
+
+.विभाग-सामग्री {
+  display: none;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.विभाग-सामग्री.सक्रिय-सामग्री {
+  display: flex;
+}
+
+/* Assembly Editor */
+.सम्पादक-उपकरण-पङ्क्तिः {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.सन्देश-पट्टिका {
+  padding: 0.55rem 0.8rem;
+  border-radius: 8px;
+  font-family: 'Fira Code', monospace;
+  font-size: 0.74rem;
+  line-height: 1.45;
+  background: rgba(16, 185, 129, 0.12);
+  border: 1px solid rgba(16, 185, 129, 0.35);
+  color: #34d399;
+}
+
+.सन्देश-पट्टिका.त्रुटि-सन्देशः {
+  background: rgba(239, 68, 68, 0.14);
+  border-color: rgba(239, 68, 68, 0.45);
+  color: #fca5a5;
+}
+
+.सम्पादक-पात्रम् {
+  display: grid;
+  grid-template-columns: 46px 1fr;
+  height: 455px;
+  border-radius: 10px;
+  overflow: hidden;
+  border: 1px solid rgba(99, 102, 241, 0.32);
+  background: rgba(2, 6, 23, 0.92);
+}
+
+.पंक्ति-संख्या-स्तम्भः {
+  padding: 0.75rem 0.4rem;
+  background: rgba(15, 23, 42, 0.9);
+  border-right: 1px solid rgba(255, 255, 255, 0.08);
+  color: #64748b;
+  font-family: 'Fira Code', monospace;
+  font-size: 0.76rem;
+  line-height: 1.5;
+  text-align: right;
+  white-space: pre;
+  overflow: hidden;
+  user-select: none;
+}
+
+#संहिता-लेखन-क्षेत्रम् {
+  width: 100%;
+  height: 100%;
+  padding: 0.75rem;
+  background: transparent;
+  color: #e2e8f0;
+  border: none;
+  outline: none;
+  resize: none;
+  font-family: 'Fira Code', monospace;
+  font-size: 0.78rem;
+  line-height: 1.5;
+  white-space: pre;
+  overflow: auto;
+}
+
+/* VRAM & Disassembly Tab */
+.स्मृति-द्वय-जालकम् {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+
+.दृश्यस्मृति-जालकम् {
+  margin-top: 0.5rem;
+  display: grid;
+  grid-template-columns: repeat(16, 1fr);
+  gap: 2px;
+  background: rgba(2, 6, 23, 0.9);
+  padding: 0.5rem;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.दृश्यस्मृति-कोष्ठकम् {
+  aspect-ratio: 1 / 1;
+  border-radius: 3px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Fira Code', monospace;
+  font-size: 0.62rem;
+  font-weight: 600;
+  background: rgba(15, 23, 42, 0.7);
+  color: #475569;
+}
+
+.दृश्यस्मृति-कोष्ठकम्.कोष्ठ-शरीरम् {
+  background: rgba(6, 182, 212, 0.28);
+  color: #67e8f9;
+}
+
+.दृश्यस्मृति-कोष्ठकम्.कोष्ठ-शीर्षम् {
+  background: rgba(16, 185, 129, 0.36);
+  color: #6ee7b7;
+}
+
+.दृश्यस्मृति-कोष्ठकम्.कोष्ठ-आहारः {
+  background: rgba(244, 63, 94, 0.34);
+  color: #fda4af;
+}
+
+.दृश्यस्मृति-कोष्ठकम्.कोष्ठ-भित्तिः {
+  background: rgba(245, 158, 11, 0.28);
+  color: #fcd34d;
+}
+
+.विसंयोजन-सूची {
+  margin-top: 0.5rem;
+  height: 455px;
+  overflow-y: auto;
+  background: rgba(2, 6, 23, 0.9);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 10px;
+  padding: 0.45rem;
+  font-family: 'Fira Code', monospace;
+  font-size: 0.75rem;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.विसंयोजन-पङ्क्तिः {
+  display: grid;
+  grid-template-columns: 62px 72px 1fr;
+  gap: 0.5rem;
+  padding: 0.26rem 0.45rem;
+  border-radius: 5px;
+  color: #cbd5e1;
+}
+
+.विसंयोजन-पङ्क्तिः.सक्रिय-निर्देशः {
+  background: rgba(99, 102, 241, 0.28);
+  border-left: 3px solid #38bdf8;
+  color: #ffffff;
+  font-weight: 600;
+}
+
+.विसंयोजन-पता {
+  color: #38bdf8;
+}
+
+.विसंयोजन-कूटः {
+  color: #94a3b8;
+}
+
+/* Hardware Reference Tab */
+.सन्दर्भ-पात्रम् {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+  max-height: 530px;
+  overflow-y: auto;
+  padding-right: 0.25rem;
+}
+
+.सन्दर्भ-कार्डम् {
+  background: rgba(2, 6, 23, 0.7);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 10px;
+  padding: 0.9rem;
+}
+
+.सन्दर्भ-कार्डम् h3 {
+  font-size: 0.95rem;
+  color: #38bdf8;
+  margin-bottom: 0.55rem;
+}
+
+.सन्दर्भ-तालिका {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.78rem;
+}
+
+.सन्दर्भ-तालिका th,
+.सन्दर्भ-तालिका td {
+  text-align: left;
+  padding: 0.4rem 0.5rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.सन्दर्भ-तालिका th {
+  color: #a5b4fc;
+  font-weight: 600;
+}
+
+.सन्दर्भ-तालिका code {
+  font-family: 'Fira Code', monospace;
+  color: #34d399;
+  background: rgba(16, 185, 129, 0.12);
+  padding: 0.1rem 0.35rem;
+  border-radius: 4px;
+}
+
+.सन्दर्भ-पाठ्यम् {
+  font-size: 0.84rem;
+  color: #cbd5e1;
+  line-height: 1.55;
+}
+
+.सन्दर्भ-पाठ्यम् code {
+  font-family: 'Fira Code', monospace;
+  color: #38bdf8;
+}
+
+/* --- Standard Uniform Site Footer --- */
+.पादलेखः {
+  background: rgba(4, 7, 18, 0.98);
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  padding: 50px 24px 20px;
+  margin-top: 40px;
+}
+
+.पादलेख-सामग्री {
+  max-width: 1100px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 1fr;
+  gap: 35px;
+}
+
+.पादलेख-विभागः h4 {
+  color: #fff;
+  margin-top: 0;
+  margin-bottom: 16px;
+  font-size: 1.15rem;
+}
+
+.पादलेख-विभागः p {
+  color: var(--वर्ण-उपपाठ);
+  font-size: 0.95rem;
+  line-height: 1.6;
+}
+
+.पादलेख-विभागः a {
+  display: block;
+  color: var(--वर्ण-उपपाठ);
+  text-decoration: none;
+  margin-bottom: 8px;
+  font-size: 0.95rem;
+  transition: color 0.3s ease;
+}
+
+.पादलेख-विभागः a:hover {
+  color: #38bdf8;
+}
+
+.पादलेख-अधः {
+  max-width: 1100px;
+  margin: 35px auto 0;
+  padding-top: 20px;
+  border-top: 1px solid rgba(255, 255, 255, 0.05);
+  text-align: center;
+  color: #64748b;
+  font-size: 0.85rem;
+}
+
+/* Responsive Adjustments */
+@media (max-width: 1280px) {
+  .मुख्यपात्रम् {
+    grid-template-columns: 1fr;
+  }
+
+  .स्मृति-द्वय-जालकम् {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 900px) {
+  #मार्गसञ्चारकडी {
+    display: none;
+  }
+
+  .पादलेख-सामग्री {
+    grid-template-columns: 1fr;
+    gap: 25px;
+  }
+
+  .उपशीर्षपट्टिका {
+    padding: 0.85rem 1rem;
+  }
+
+  .पञ्जिका-जालकम् {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  .कैनवास-पात्रम् {
+    width: 320px;
+    height: 320px;
+  }
+
+  .स्तम्भ-अक्ष-पङ्क्तिः {
+    grid-template-columns: repeat(16, 20px);
+    font-size: 0.58rem;
+  }
+
+  .पङ्क्ति-अक्ष-स्तम्भः {
+    grid-template-rows: repeat(16, 20px);
+    font-size: 0.58rem;
+  }
+
+  .मापन-पट्टिका {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .नियन्त्रण-व-द्वार-जालकम् {
+    grid-template-columns: 1fr;
+  }
+}
