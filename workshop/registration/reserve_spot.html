@@ -8,14 +8,13 @@
 
     <!-- SEO Meta Tags -->
     <meta name="description"
-        content="Reserve your spot for PIVOT's 5-session Jane Street Protocol Workshop. Learn CPU architecture, low-latency design, and systems engineering.">
-    <meta name="keywords"
-        content="Jane Street Workshop Registration, PIVOT VLSI, Reserve Spot, CPU Architecture">
+        content="Reserve your spot for PIVOT's comprehensive Jane Street Protocol Workshop. Learn CPU architecture, low-latency design, and systems engineering.">
+    <meta name="keywords" content="Jane Street Workshop Registration, PIVOT VLSI, Reserve Spot, CPU Architecture">
     <meta name="author" content="PIVOT">
 
     <meta property="og:title" content="Reserve Your Spot | Jane Street Protocol Workshop | PIVOT">
     <meta property="og:description"
-        content="Reserve your spot for PIVOT's 5-session Jane Street Protocol Workshop. Fully refundable ₹10 commitment deposit.">
+        content="Reserve your spot for PIVOT's Jane Street Protocol Workshop. Fully refundable ₹100 commitment deposit.">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://pivotvlsi.in/workshop/registration/reserve_spot.html">
     <meta property="og:image" content="https://pivotvlsi.in/home_page/company_logo.png">
@@ -24,8 +23,6 @@
 
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
     <link rel="stylesheet" href="workshop.css">
-    <!-- Zoho Payments JS SDK for On-Site Checkout -->
-    <script src="https://static.zohocdn.com/zpay/zpay-js/v1/zpayments.js"></script>
 </head>
 
 <body>
@@ -50,7 +47,8 @@
             </span>
             <h1>Reserve Your Spot: <span>Jane Street Protocol Workshop</span></h1>
             <p>
-                Secure your seat for the intensive 5-session technical workshop. We cover custom CPU architecture in Session 1, followed by binary protocol framing, ultra-low latency RTL design, and interview preparation.
+                Secure your seat for the intensive technical workshop. We cover custom CPU architecture in detail,
+                binary protocol framing, ultra-low latency RTL design, and interview preparation.
             </p>
         </section>
 
@@ -59,27 +57,12 @@
                 <!-- Session Highlight Summary -->
                 <div class="सत्रविवरणपेटिका" style="margin-bottom: 25px;">
                     <div class="सत्रपदम्">
-                        <span class="सत्रसंख्या">5 Live Sessions</span>
-                        <span class="सत्रविवरणम्">Complete Jane Street Protocol Deep-Dive</span>
+                        <span class="सत्रसंख्या">1 Live Session</span>
+                        <span class="सत्रविवरणम्">Comprehensive Jane Street Protocol Deep-Dive</span>
                     </div>
                     <div class="सत्रपदम्">
-                        <span class="सत्रसंख्या">Session 1 Focus</span>
+                        <span class="सत्रसंख्या">Core Focus</span>
                         <span class="सत्रविवरणम्">Custom CPU Architecture, ISA &amp; Datapath</span>
-                    </div>
-                </div>
-
-                <!-- Transparency & Why Payment Card -->
-                <div class="शुल्कविवरणपेटिका">
-                    <div class="शुल्कशीर्षकम्">
-                        <i class="fas fa-shield-alt"></i> Why are you seeing a payment page for a FREE workshop?
-                    </div>
-                    <div class="शुल्कसूचना">
-                        <p><strong>This workshop is 100% free. The &#8377;10 fee is a fully refundable token deposit:</strong></p>
-                        <ul>
-                            <li><strong>Why &#8377;10 is kept purposely:</strong> In previous free sessions, automated bots and casual mass signups took up seats, leaving genuinely interested students without an opportunity to attend.</li>
-                            <li><strong>Anti-Bot &amp; Fair Seat Allocation:</strong> Requiring a nominal token prevents bots and stops any single individual from reserving multiple seats. This guarantees that only deserving, committed participants get a spot.</li>
-                            <li><strong>100% Refundable:</strong> The entire <strong>&#8377;10 will be refunded back to your payment source</strong> once you attend the workshop session!</li>
-                        </ul>
                     </div>
                 </div>
 
@@ -91,14 +74,16 @@
                                 <label class="प्रपत्र-लेबल" for="प्रार्थी-प्रथमनाम">
                                     <i class="fas fa-user" style="color: var(--accent-blue);"></i> First Name *
                                 </label>
-                                <input type="text" id="प्रार्थी-प्रथमनाम" class="प्रपत्र-निवेश" placeholder="e.g. Rahul" required autocomplete="given-name">
+                                <input type="text" id="प्रार्थी-प्रथमनाम" class="प्रपत्र-निवेश" required
+                                    autocomplete="given-name">
                             </div>
 
                             <div class="प्रपत्र-समूह">
                                 <label class="प्रपत्र-लेबल" for="प्रार्थी-अन्तिमनाम">
                                     <i class="fas fa-user" style="color: var(--accent-blue);"></i> Last Name *
                                 </label>
-                                <input type="text" id="प्रार्थी-अन्तिमनाम" class="प्रपत्र-निवेश" placeholder="e.g. Sharma" required autocomplete="family-name">
+                                <input type="text" id="प्रार्थी-अन्तिमनाम" class="प्रपत्र-निवेश" required
+                                    autocomplete="family-name">
                             </div>
                         </div>
 
@@ -106,102 +91,560 @@
                             <label class="प्रपत्र-लेबल" for="प्रार्थी-विपत्रम्">
                                 <i class="fas fa-envelope" style="color: var(--accent-blue);"></i> Email Address *
                             </label>
-                            <input type="email" id="प्रार्थी-विपत्रम्" class="प्रपत्र-निवेश" placeholder="e.g. rahul@example.com" required autocomplete="email">
+                            <input type="email" id="प्रार्थी-विपत्रम्" class="प्रपत्र-निवेश"
+                                placeholder="Workshop meeting link will be shared to this email" required
+                                autocomplete="email">
+                        </div>
+
+                        <div class="प्रपत्र-समूह">
+                            <label class="प्रपत्र-लेबल" for="प्रार्थी-युपीआई">
+                                <i class="fas fa-wallet" style="color: var(--accent-blue);"></i> Your UPI ID (for
+                                &#8377;100 refund) *
+                            </label>
+                            <input type="text" id="प्रार्थी-युपीआई" class="प्रपत्र-निवेश"
+                                placeholder="e.g. yourname@okicici or 9876543210@ybl" required autocomplete="off">
+                        </div>
+
+                        <div class="प्रपत्र-समूह">
+                            <label class="प्रपत्र-लेबल" for="प्रार्थी-सत्रसमयः">
+                                <i class="fas fa-clock" style="color: var(--accent-blue);"></i> Preferred Workshop Slot (IST) *
+                            </label>
+                            <select id="प्रार्थी-सत्रसमयः" class="प्रपत्र-निवेश" required>
+                                <option value="">-- Select a Time Slot --</option>
+                                <option value="12:00 PM - 2:00 PM IST">12:00 PM &ndash; 2:00 PM IST</option>
+                                <option value="7:00 PM - 9:00 PM IST">7:00 PM &ndash; 9:00 PM IST</option>
+                            </select>
                         </div>
                     </div>
 
-                    <!-- Payment Action Area with UPI Details -->
+                    <!-- UPI QR Action Area & Verification -->
                     <div class="स्थानआरक्षणपेटिका">
-                        <div class="युपीआई-पट्टिका">
-                            <i class="fas fa-bolt"></i> UPI Payments Only (Zero Extra Charges)
-                        </div>
+                        <div id="क्यूआर-प्रदर्शन-पेटिका" class="क्यूआर-प्रदर्शन-पेटिका">
+                            <span class="युपीआई-पट्टिका">
+                                <i class="fas fa-qrcode"></i> ₹100 Refundable Deposit &bull; Instant UPI QR
+                            </span>
 
-                        <!-- Supported UPI Apps Showcase -->
-                        <div class="युपीआई-सङ्केत-चिह्नानि">
-                            <div class="युपीआई-चिह्न-पदम्"><i class="fab fa-google-pay" style="color: #4285F4; font-size: 1.1rem;"></i> Google Pay</div>
-                            <div class="युपीआई-चिह्न-पदम्"><i class="fas fa-wallet" style="color: #5f259f; font-size: 1rem;"></i> PhonePe</div>
-                            <div class="युपीआई-चिह्न-पदम्"><i class="fas fa-mobile-alt" style="color: #00b9f5; font-size: 1rem;"></i> Paytm</div>
-                            <div class="युपीआई-चिह्न-पदम्"><i class="fas fa-qrcode" style="color: #10b981; font-size: 1rem;"></i> Any UPI QR</div>
-                        </div>
+                            <div class="क्यूआर-प्रतिमा-पात्रम्" id="क्यूआर-प्रतिमा-पात्रम्">
+                                <img id="क्यूआर-प्रतिमा" class="क्यूआर-प्रतिमा क्यूआर-पृष्ठभूमि-अवस्था"
+                                    src="qr_placeholder.png" alt="QR Code for Workshop Deposit">
 
-                        <!-- How Identity Is Tracked Notice -->
-                        <div class="युपीआई-विवरण-पेटिका">
-                            <p class="युपीआई-पादटिप्पणी"><strong>Automated Identification:</strong></p>
-                            <p class="युपीआई-पादटिप्पणी">Your Name and Email are bound to your &#8377;10 UPI transaction reference and logged directly to our workshop sheet for attendance and instant refund tracking.</p>
-                        </div>
+                                <!-- Center Refresh Button & Official UPI Badge -->
+                                <div id="क्यूआर-केन्द्र-पटलम्" class="क्यूआर-केन्द्र-पटलम्">
+                                    <button type="button" class="क्यूआर-पुनश्च-कुञ्चिका" id="क्यूआर-मध्य-कुञ्चिका"
+                                        onclick="भुगतान_आरम्भः(event)" title="Generate ₹100 UPI QR Code">
+                                        <i class="fas fa-sync-alt" id="पुनश्च-चिह्नम्"></i>
+                                    </button>
+                                    <div class="युपीआई-मुद्रा-फलकम्">
+                                        <img src="upi_logo.png" alt="UPI" class="क्यूआर-केन्द्र-चित्रम्">
+                                    </div>
+                                </div>
+                            </div>
 
-                        <!-- Zoho Payments Submission Button -->
-                        <button type="submit" class="स्थानआरक्षणकुञ्चिका" id="स्थानआरक्षणकुञ्चिका">
-                            <i class="fas fa-lock"></i> Pay &#8377;10 via UPI &amp; Reserve Spot
-                        </button>
-                        
-                        <p class="आरक्षणसूचना">
-                            <i class="fas fa-shield-alt" style="color: #00d4ff;"></i> Powered by Zoho Payments (UPI Exclusive) &bull; &#8377;10 will be 100% refunded to your UPI account upon session attendance.
-                        </p>
+                            <button type="button" class="पुष्टि-सत्यापन-कुञ्चिका" id="पुष्टि-सत्यापन-कुञ्चिका"
+                                onclick="भुगतान_सत्यापनम्()" style="display: none;">
+                                <i class="fas fa-check-circle" id="सत्यापन-चिह्नम्"></i>
+                                <span id="सत्यापन-पाठः">I Have Paid — Verify &amp; Confirm Spot</span>
+                            </button>
+
+                            <div id="संदर्भ-प्रदर्शन-पेटिका" class="संदर्भ-प्रदर्शन-पेटिका" style="display: none;">
+                                <i class="fas fa-receipt" style="color: #38bdf8;"></i>
+                                <span>Reference ID: <strong id="संदर्भ-मान-पाठः"></strong></span>
+                            </div>
+
+                            <a id="मोबाइल-युपीआई-कडी" class="मोबाइल-युपीआई-कडी" href="#" style="display: none;">
+                                <i class="fas fa-mobile-alt"></i> Open Directly in UPI App (₹100)
+                            </a>
+
+                            <!-- 5-Minute Expiry Countdown Timer -->
+                            <div id="क्यूआर-कालावधि-पेटिका" class="क्यूआर-कालावधि-पेटिका" style="display: none;">
+                                <i class="fas fa-stopwatch" style="color: #f59e0b;"></i>
+                                <span>QR code valid for: <strong id="क्यूआर-समय-गणना"
+                                        class="क्यूआर-समय-गणना">05:00</strong></span>
+                            </div>
+
+                            <div id="भुगतान-स्थिति-पेटिका" class="भुगतान-स्थिति-पेटिका"
+                                style="display: none; margin: 10px 0 14px;">
+                                <span id="स्थिति-सङ्केतकः" class="स्थिति-सङ्केतकः">
+                                    <i class="fas fa-circle-notch fa-spin"></i> Waiting for UPI payment confirmation...
+                                </span>
+                            </div>
+
+                        </div>
                     </div>
                 </form>
 
+                <!-- Transparency & Why Payment Card (Justification) -->
+                <div class="शुल्कविवरणपेटिका" id="शुल्कविवरणपेटिका" style="margin-top: 25px;" tabindex="-1">
+                    <div class="शुल्कशीर्षकम्">
+                        <i class="fas fa-shield-alt"></i> Why are you seeing a payment page for a FREE workshop?
+                    </div>
+                    <div class="शुल्कसूचना">
+                        <p><strong>This workshop is 100% free. The &#8377;100 fee is a fully refundable token
+                                deposit:</strong></p>
+                        <ul>
+                            <li><strong>Why &#8377;100 is kept purposely:</strong> In previous free sessions, automated
+                                bots and casual mass signups took up seats, leaving genuinely interested students
+                                without an opportunity to attend.</li>
+                            <li><strong>Anti-Bot &amp; Fair Seat Allocation:</strong> Requiring a nominal token prevents
+                                bots and stops any single individual from reserving multiple seats. This guarantees that
+                                only deserving, committed participants get a spot.</li>
+                            <li><strong>100% Refundable:</strong> The entire <strong>&#8377;100 will be refunded back to
+                                    your payment source</strong> once you attend the workshop session!</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Trust & Credibility Card: Why should we trust you with our Rs.100? -->
+                <div class="विश्वासपेटिका" id="विश्वासपेटिका">
+                    <div class="विश्वासशीर्षकम्">
+                        <i class="fas fa-hand-holding-heart"></i> Why should you trust us with your &#8377;100?
+                    </div>
+                    <div class="विश्वाससूचना">
+                        <p><strong>We have invested far more to build this session and its open tooling than its free
+                                worth:</strong></p>
+                        <ul>
+                            <li>
+                                <strong>Hundreds of Hours of Specialized Engineering:</strong> We designed and built
+                                comprehensive CPU microarchitectures, low-latency protocol frameworks, and RTL
+                                simulation environments from the ground up—all provided freely to support the hardware
+                                engineering community.
+                            </li>
+                            <li>
+                                <strong>Interactive CPU Emulator Built for You:</strong> Test our engineering directly
+                                in your browser. Launch our interactive <a href="../cpu_architecture/cpu_emulator.html"
+                                    class="विश्वासकडी" target="_blank"><i class="fas fa-microchip"></i> PIVOT CPU
+                                    Emulator &amp; Simulator</a> to visually inspect instruction pipelines, memory, and
+                                register files.
+                            </li>
+                            <li>
+                                <strong>Verifiable Open-Source Proof on GitHub:</strong> Review our open-source Verilog
+                                RTL, testbenches, and hardware architecture openly published on GitHub: <a
+                                    href="https://github.com/pivotvlsi/jane_street_asic_protocol_emulator"
+                                    class="विश्वासकडी" target="_blank" rel="noopener noreferrer"><i
+                                        class="fab fa-github"></i>
+                                    github.com/pivotvlsi/jane_street_asic_protocol_emulator</a>.
+                            </li>
+                            <li>
+                                <strong>Strict Anti-Bot Deposit, Not Revenue:</strong> A &#8377;100 deposit is not a
+                                commercial fee—it solely prevents automated mass registrations from consuming seats
+                                meant for serious students. It is <strong>100% refunded to your UPI account</strong>
+                                upon attending the session.
+                            </li>
+                        </ul>
+                        <div class="विश्वास-क्रिया-पङ्क्ति">
+                            <a href="../cpu_architecture/cpu_emulator.html" target="_blank"
+                                class="विश्वास-लघु-कुञ्चिका">
+                                <i class="fas fa-microchip"></i> Launch CPU Emulator
+                            </a>
+                            <a href="https://github.com/pivotvlsi/jane_street_asic_protocol_emulator" target="_blank"
+                                rel="noopener noreferrer" class="विश्वास-लघु-कुञ्चिका"
+                                style="background: rgba(255, 255, 255, 0.08); border-color: rgba(255, 255, 255, 0.3); color: #ffffff;">
+                                <i class="fab fa-github"></i> View GitHub Repository
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
                 <script>
-                async function भुगतान_आरम्भः(घटना) {
-                    घटना.preventDefault();
-                    const प्रथमनाम = document.getElementById('प्रार्थी-प्रथमनाम').value.trim();
-                    const अन्तिमनाम = document.getElementById('प्रार्थी-अन्तिमनाम').value.trim();
-                    const पूर्णनाम = `${प्रथमनाम} ${अन्तिमनाम}`.trim();
-                    const विपत्रम् = document.getElementById('प्रार्थी-विपत्रम्').value.trim();
-                    const कुञ्चिका = document.getElementById('स्थानआरक्षणकुञ्चिका');
+                    const मूल_सेवा_युआरएल = 'https://pasupathi-vlsi-60087793496.development.catalystserverless.in/server/workshop_payment';
+                    window.भुगतान_सेवा_युआरएल = window.भुगतान_सेवा_युआरएल || मूल_सेवा_युआरएल;
 
-                    // Disable button and show loading state
-                    const मूल_पाठ = कुञ्चिका.innerHTML;
-                    कुञ्चिका.disabled = true;
-                    कुञ्चिका.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Initializing UPI...';
+                    (async function सत्र_उपलब्धता_परीक्षणम्() {
+                        try {
+                            const प्रत्युत्तरम् = await fetch(`${window.भुगतान_सेवा_युआरएल}/slot-availability`);
+                            if (!प्रत्युत्तरम्.ok) return;
+                            const दत्तांशः = await प्रत्युत्तरम्.json();
+                            const चयनिका = document.getElementById('प्रार्थी-सत्रसमयः');
+                            if (!चयनिका || !दत्तांशः) return;
 
-                    // Catalyst Endpoint URL
-                    const कैटलिस्ट_प्रान्तबिन्दु = "https://pasupathi-vlsi-60087793496.development.catalystserverless.in/server/workshop_payment/create-session";
-
-                    try {
-                        // 1. Attempt On-Site Checkout via Zoho Catalyst & zpayments.js
-                        if (typeof window.ZPayments !== 'undefined' && कैटलिस्ट_प्रान्तबिन्दु.indexOf('your-project') === -1) {
-                            const प्रतिक्रिया = await fetch(कैटलिस्ट_प्रान्तबिन्दु, {
-                                method: 'POST',
-                                headers: { 
-                                    'Content-Type': 'application/json',
-                                    'X-Workshop-Token': 'pivotvlsi-workshop-auth-2026'
-                                },
-                                body: JSON.stringify({ firstName: प्रथमनाम, lastName: अन्तिमनाम, email: विपत्रम् })
-                            });
-                            const परिणाम = await प्रतिक्रिया.json();
-
-                            if (परिणाम.success && परिणाम.sessionId) {
-                                let विन्यास = {
-                                    account_id: परिणाम.accountId,
-                                    payment_session_id: परिणाम.sessionId,
-                                    allowed_payment_methods: ["upi"]
-                                };
-                                let भुगतान_विजेट = window.ZPayments(विन्यास);
-                                भुगतान_विजेट.open();
-                                कुञ्चिका.disabled = false;
-                                कुञ्चिका.innerHTML = मूल_पाठ;
-                                return;
-                            } else {
-                                console.error("Payment session creation failed:", परिणाम);
-                                alert("Payment gateway authorization is pending or in progress: " + (परिणाम.error && (परिणाम.error.message || परिणाम.error.error_description) ? (परिणाम.error.message || परिणाम.error.error_description) : "Not Authorised"));
-                                कुञ्चिका.disabled = false;
-                                कुञ्चिका.innerHTML = मूल_पाठ;
-                                return;
+                            const प्रातः_विकल्पः = चयनिका.querySelector('option[value="12:00 PM - 2:00 PM IST"]');
+                            const सायं_विकल्पः = चयनिका.querySelector('option[value="7:00 PM - 9:00 PM IST"]');
+                            if (प्रातः_विकल्पः && दत्तांशः.fn && दत्तांशः.fn.full) {
+                                प्रातः_विकल्पः.disabled = true;
+                                प्रातः_विकल्पः.textContent = `12:00 PM - 2:00 PM IST (Full - ${दत्तांशः.maxPerSlot}/${दत्तांशः.maxPerSlot})`;
                             }
+                            if (सायं_विकल्पः && दत्तांशः.an && दत्तांशः.an.full) {
+                                सायं_विकल्पः.disabled = true;
+                                सायं_विकल्पः.textContent = `7:00 PM - 9:00 PM IST (Full - ${दत्तांशः.maxPerSlot}/${दत्तांशः.maxPerSlot})`;
+                            }
+                            if (दत्तांशः.fn && दत्तांशः.fn.full && दत्तांशः.an && दत्तांशः.an.full) {
+                                स्थिति_सन्देश_प्रदर्शनम्('<i class="fas fa-ban"></i> Both workshop slots are full (75/75 seats booked).', 'स्थिति-त्रुटिः');
+                                कुञ्चिका_अवस्था_नियन्त्रणम्(false, 'Registration Closed');
+                            }
+                        } catch (दोषः) {}
+                    })();
+
+                    // Remove highlight when typing
+                    ['प्रार्थी-प्रथमनाम', 'प्रार्थी-अन्तिमनाम', 'प्रार्थी-विपत्रम्', 'प्रार्थी-युपीआई', 'प्रार्थी-सत्रसमयः'].forEach(घटक_सङ्केतः => {
+                        const निवेशः = document.getElementById(घटक_सङ्केतः);
+                        if (निवेशः) {
+                            निवेशः.addEventListener('input', () => निवेशः.classList.remove('रिक्ति-उद्भासनम्'));
                         }
-                    } catch (दोष) {
-                        console.warn("Catalyst session creation skipped, using direct payment link fallback:", दोष);
+                    });
+
+                    let सक्रिय_संदर्भ_क्रमाङ्कः = '';
+
+                    function स्थिति_सन्देश_प्रदर्शनम्(पाठः, वर्गः) {
+                        const स्थिति_पेटिका = document.getElementById('भुगतान-स्थिति-पेटिका');
+                        const स्थिति_घटकः = document.getElementById('स्थिति-सङ्केतकः');
+                        if (स्थिति_पेटिका) {
+                            स्थिति_पेटिका.style.display = 'flex';
+                        }
+                        if (स्थिति_घटकः) {
+                            स्थिति_घटकः.classList.remove('स्थिति-सफलम्', 'स्थिति-त्रुटिः');
+                            if (वर्गः) {
+                                स्थिति_घटकः.classList.add(वर्गः);
+                            }
+                            स्थिति_घटकः.innerHTML = पाठः;
+                        }
                     }
 
-                    // 2. Direct Hosted Fallback Link
-                    const आधार_कडी = "https://payments.zoho.in"; // Replace with your Zoho Payments link
-                    const पूर्ण_कडी = `${आधार_कडी}?name=${encodeURIComponent(पूर्णनाम)}&email=${encodeURIComponent(विपत्रम्)}&amount=10`;
-                    window.open(पूर्ण_कडी, '_blank');
+                    function कुञ्चिका_अवस्था_नियन्त्रणम्(सक्रिय_अस्ति, पाठः) {
+                        const कुञ्चिका = document.getElementById('स्थानआरक्षणकुञ्चिका');
+                        const मध्य_कुञ्चिका = document.getElementById('क्यूआर-मध्य-कुञ्चिका');
+                        const मध्य_चिह्नम् = document.getElementById('पुनश्च-चिह्नम्');
+                        const कुञ्चिका_चिह्नम् = document.getElementById('कुञ्चिका-चिह्नम्');
+                        const कुञ्चिका_पाठः = document.getElementById('कुञ्चिका-पाठः');
 
-                    कुञ्चिका.disabled = false;
-                    कुञ्चिका.innerHTML = मूल_पाठ;
-                }
+                        if (कुञ्चिका) कुञ्चिका.disabled = !सक्रिय_अस्ति;
+                        if (मध्य_कुञ्चिका) मध्य_कुञ्चिका.disabled = !सक्रिय_अस्ति;
+
+                        if (मध्य_चिह्नम्) {
+                            मध्य_चिह्नम्.className = सक्रिय_अस्ति ? 'fas fa-sync-alt' : 'fas fa-sync-alt fa-spin';
+                        }
+                        if (कुञ्चिका_चिह्नम्) {
+                            कुञ्चिका_चिह्नम्.className = सक्रिय_अस्ति ? 'fas fa-qrcode' : 'fas fa-circle-notch fa-spin';
+                        }
+                        if (कुञ्चिका_पाठः && पाठः) {
+                            कुञ्चिका_पाठः.textContent = पाठः;
+                        }
+                    }
+
+                    function सक्रिय_क्यूआर_प्रदर्शनम्(क्यूआर_स्रोतम्, संदर्भ_क्रमाङ्कः, युपीआई_युआरएल) {
+                        const क्यूआर_प्रतिमा = document.getElementById('क्यूआर-प्रतिमा');
+                        const क्यूआर_केन्द्र = document.getElementById('क्यूआर-केन्द्र-पटलम्');
+                        const संदर्भ_पेटिका = document.getElementById('संदर्भ-प्रदर्शन-पेटिका');
+                        const संदर्भ_पाठः = document.getElementById('संदर्भ-मान-पाठः');
+                        const मोबाइल_कडी = document.getElementById('मोबाइल-युपीआई-कडी');
+                        const क्यूआर_निर्देशः = document.getElementById('क्यूआर-निर्देश-पाठ');
+
+                        if (क्यूआर_प्रतिमा && क्यूआर_स्रोतम्) {
+                            क्यूआर_प्रतिमा.src = क्यूआर_स्रोतम्;
+                            क्यूआर_प्रतिमा.classList.remove('क्यूआर-पृष्ठभूमि-अवस्था');
+                            क्यूआर_प्रतिमा.classList.add('क्यूआर-सक्रिय-अवस्था');
+                        }
+                        if (क्यूआर_केन्द्र) {
+                            क्यूआर_केन्द्र.classList.add('सक्रियम्');
+                        }
+                        if (संदर्भ_पेटिका && संदर्भ_पाठः && संदर्भ_क्रमाङ्कः) {
+                            संदर्भ_पाठः.textContent = संदर्भ_क्रमाङ्कः;
+                            संदर्भ_पेटिका.style.display = 'inline-flex';
+                        }
+                        if (मोबाइल_कडी && युपीआई_युआरएल) {
+                            मोबाइल_कडी.href = युपीआई_युआरएल;
+                            मोबाइल_कडी.style.display = 'inline-flex';
+                        }
+                        if (क्यूआर_निर्देशः) {
+                            क्यूआर_निर्देशः.innerHTML = '<span style="color: #4ade80; font-weight: 600;"><i class="fas fa-check-circle"></i> Scan the QR code above with any UPI app to pay &#8377;100. Keep the payment note unchanged for instant verification.</span>';
+                        }
+                    }
+
+                    async function भुगतान_आरम्भः(घटना) {
+                        if (घटना) {
+                            घटना.preventDefault();
+                            घटना.stopPropagation();
+                        }
+                        const प्रथमनाम_घटकः = document.getElementById('प्रार्थी-प्रथमनाम');
+                        const अन्तिमनाम_घटकः = document.getElementById('प्रार्थी-अन्तिमनाम');
+                        const विपत्रम्_घटकः = document.getElementById('प्रार्थी-विपत्रम्');
+                        const युपीआई_घटकः = document.getElementById('प्रार्थी-युपीआई');
+                        const सत्रसमयः_घटकः = document.getElementById('प्रार्थी-सत्रसमयः');
+
+                        const प्रथमनाम = प्रथमनाम_घटकः.value.trim();
+                        const अन्तिमनाम = अन्तिमनाम_घटकः.value.trim();
+                        const विपत्रम् = विपत्रम्_घटकः.value.trim();
+                        const प्रतिदाय_युपीआई = युपीआई_घटकः ? युपीआई_घटकः.value.trim() : '';
+                        const सत्रसमयः = सत्रसमयः_घटकः ? सत्रसमयः_घटकः.value.trim() : '';
+
+                        // Check for empty or invalid fields and highlight directly
+                        if (!प्रथमनाम) {
+                            प्रथमनाम_घटकः.classList.add('रिक्ति-उद्भासनम्');
+                            प्रथमनाम_घटकः.focus();
+                            प्रथमनाम_घटकः.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                            return;
+                        }
+                        if (!अन्तिमनाम) {
+                            अन्तिमनाम_घटकः.classList.add('रिक्ति-उद्भासनम्');
+                            अन्तिमनाम_घटकः.focus();
+                            अन्तिमनाम_घटकः.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                            return;
+                        }
+                        if (!विपत्रम् || !विपत्रम्.includes('@')) {
+                            विपत्रम्_घटकः.classList.add('रिक्ति-उद्भासनम्');
+                            विपत्रम्_घटकः.focus();
+                            विपत्रम्_घटकः.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                            return;
+                        }
+                        if (!प्रतिदाय_युपीआई || !/^[^\s@]+@[^\s@]{2,}$/.test(प्रतिदाय_युपीआई)) {
+                            if (युपीआई_घटकः) {
+                                युपीआई_घटकः.classList.add('रिक्ति-उद्भासनम्');
+                                युपीआई_घटकः.focus();
+                                युपीआई_घटकः.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                            }
+                            स्थिति_सन्देश_प्रदर्शनम्(
+                                '<i class="fas fa-exclamation-circle"></i> Please enter a valid UPI ID (e.g. yourname@okicici) so we can refund your ₹100 deposit.',
+                                'स्थिति-त्रुटिः'
+                            );
+                            return;
+                        }
+                        if (!सत्रसमयः) {
+                            if (सत्रसमयः_घटकः) {
+                                सत्रसमयः_घटकः.classList.add('रिक्ति-उद्भासनम्');
+                                सत्रसमयः_घटकः.focus();
+                                सत्रसमयः_घटकः.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                            }
+                            स्थिति_सन्देश_प्रदर्शनम्(
+                                '<i class="fas fa-exclamation-circle"></i> Please select your preferred workshop slot (12-2 PM or 7-9 PM IST).',
+                                'स्थिति-त्रुटिः'
+                            );
+                            return;
+                        }
+
+                        const सेवा_युआरएल = window.भुगतान_सेवा_युआरएल || '';
+
+                        कुञ्चिका_अवस्था_नियन्त्रणम्(false, 'Generating ₹100 UPI QR...');
+                        स्थिति_सन्देश_प्रदर्शनम्('<i class="fas fa-circle-notch fa-spin"></i> Generating your UPI QR code...');
+
+                        let परिणामः = null;
+                        let त्रुटि_सन्देशः = '';
+                        let पूर्व_पञ्जीकृतम् = false;
+                        let सत्र_पूर्णम् = false;
+
+                        if (सेवा_युआरएल) {
+                            try {
+                                const प्रत्युत्तरम् = await fetch(`${सेवा_युआरएल}/create-upi-qr`, {
+                                    method: 'POST',
+                                    headers: { 'Content-Type': 'application/json' },
+                                    body: JSON.stringify({
+                                        firstName: प्रथमनाम,
+                                        lastName: अन्तिमनाम,
+                                        email: विपत्रम्,
+                                        refundUpiId: प्रतिदाय_युपीआई,
+                                        workshopSlot: सत्रसमयः
+                                    })
+                                });
+                                const दत्तांशः = await प्रत्युत्तरम्.json();
+                                if (प्रत्युत्तरम्.ok && दत्तांशः && दत्तांशः.success && (दत्तांशः.qrBase64 || दत्तांशः.qrUrl)) {
+                                    परिणामः = दत्तांशः;
+                                } else {
+                                    त्रुटि_सन्देशः = (दत्तांशः && दत्तांशः.error) || 'Unable to generate your QR code right now. Please try again.';
+                                    पूर्व_पञ्जीकृतम् = Boolean(दत्तांशः && दत्तांशः.alreadyRegistered);
+                                    सत्र_पूर्णम् = Boolean(दत्तांशः && दत्तांशः.slotFull);
+                                }
+                            } catch (दोषः) {
+                                त्रुटि_सन्देशः = 'Unable to connect right now. Please check your connection and try again.';
+                            }
+                        }
+
+                        if (!परिणामः || !(परिणामः.qrBase64 || परिणामः.qrUrl)) {
+                            if (सत्र_पूर्णम् && सत्रसमयः_घटकः) {
+                                सत्रसमयः_घटकः.classList.add('रिक्ति-उद्भासनम्');
+                                सत्रसमयः_घटकः.focus();
+                            } else if (पूर्व_पञ्जीकृतम्) {
+                                विपत्रम्_घटकः.classList.add('रिक्ति-उद्भासनम्');
+                                विपत्रम्_घटकः.focus();
+                            }
+                            स्थिति_सन्देश_प्रदर्शनम्(
+                                `<i class="fas fa-exclamation-triangle"></i> ${त्रुटि_सन्देशः || 'Unable to generate your QR code right now. Please try again.'}`,
+                                'स्थिति-त्रुटिः'
+                            );
+                            कुञ्चिका_अवस्था_नियन्त्रणम्(true, 'Generate ₹100 UPI QR Code');
+                            return;
+                        }
+
+                        सक्रिय_संदर्भ_क्रमाङ्कः = परिणामः.transactionId || '';
+                        सक्रिय_क्यूआर_प्रदर्शनम्(
+                            परिणामः.qrBase64 || परिणामः.qrUrl,
+                            सक्रिय_संदर्भ_क्रमाङ्कः,
+                            परिणामः.upiUrl || ''
+                        );
+
+                        const सत्यापन_कुञ्चिका = document.getElementById('पुष्टि-सत्यापन-कुञ्चिका');
+                        if (सत्यापन_कुञ्चिका) {
+                            सत्यापन_कुञ्चिका.style.display = 'inline-flex';
+                            सत्यापन_कुञ्चिका.disabled = false;
+                        }
+
+                        // Start 5-Minute QR Validity Countdown
+                        कालावधि_आरम्भः();
+
+                        स्थिति_सन्देश_प्रदर्शनम्('<i class="fas fa-info-circle"></i> Scan &amp; pay ₹100, then click <strong>I Have Paid — Verify &amp; Confirm Spot</strong>.');
+                        कुञ्चिका_अवस्था_नियन्त्रणम्(true, 'Regenerate ₹100 UPI QR Code');
+
+                        // Focus justification card gently for candidate reassurance
+                        const प्रश्न_फलकम् = document.getElementById('शुल्कविवरणपेटिका');
+                        if (प्रश्न_फलकम्) {
+                            प्रश्न_फलकम्.classList.add('उद्भासितम्');
+                        }
+                    }
+
+                    // 3-Minute QR Display + 5-Minute Total Confirmation Window
+                    let समय_गणकः = null;
+                    let कालावधि_सेकण्ड् = 300; // 5 minutes total confirmation window
+                    const क्यूआर_प्रदर्शन_अवधिः = 180; // 3 minutes QR visibility (remaining 120s for confirmation)
+
+                    function कालावधि_विरामः() {
+                        if (समय_गणकः) {
+                            clearInterval(समय_गणकः);
+                            समय_गणकः = null;
+                        }
+                    }
+
+                    function क्यूआर_निष्क्रिय_करणम्() {
+                        const क्यूआर_प्रतिमा = document.getElementById('क्यूआर-प्रतिमा');
+                        const क्यूआर_केन्द्र = document.getElementById('क्यूआर-केन्द्र-पटलम्');
+                        const मोबाइल_कडी = document.getElementById('मोबाइल-युपीआई-कडी');
+
+                        if (क्यूआर_प्रतिमा) {
+                            क्यूआर_प्रतिमा.classList.remove('क्यूआर-सक्रिय-अवस्था');
+                            क्यूआर_प्रतिमा.classList.add('क्यूआर-पृष्ठभूमि-अवस्था');
+                        }
+                        if (क्यूआर_केन्द्र) {
+                            क्यूआर_केन्द्र.classList.remove('सक्रियम्');
+                        }
+                        if (मोबाइल_कडी) {
+                            मोबाइल_कडी.style.display = 'none';
+                        }
+                    }
+
+                    function कालावधि_आरम्भः() {
+                        कालावधि_विरामः();
+                        कालावधि_सेकण्ड् = 300;
+                        const कालावधि_पेटिका = document.getElementById('क्यूआर-कालावधि-पेटिका');
+                        if (कालावधि_पेटिका) {
+                            कालावधि_पेटिका.style.display = 'inline-flex';
+                        }
+
+                        function समय_नवीकरणम्() {
+                            const प्रदत्त_सेकण्ड् = 300 - कालावधि_सेकण्ड्;
+                            const क्यूआर_सक्रिय_अस्ति = प्रदत्त_सेकण्ड् < क्यूआर_प्रदर्शन_अवधिः;
+
+                            if (क्यूआर_सक्रिय_अस्ति) {
+                                const क्यूआर_अवशिष्टम् = क्यूआर_प्रदर्शन_अवधिः - प्रदत्त_सेकण्ड्;
+                                const निमेषाः = Math.floor(क्यूआर_अवशिष्टम् / 60);
+                                const अवशिष्ट_सेकण्ड् = क्यूआर_अवशिष्टम् % 60;
+                                const प्रारूपितम् = `${String(निमेषाः).padStart(2, '0')}:${String(अवशिष्ट_सेकण्ड्).padStart(2, '0')}`;
+                                if (कालावधि_पेटिका) {
+                                    कालावधि_पेटिका.innerHTML = `<i class="fas fa-stopwatch" style="color: #f59e0b;"></i> <span>QR code valid for: <strong class="क्यूआर-समय-गणना">${प्रारूपितम्}</strong></span>`;
+                                }
+                            } else {
+                                if (प्रदत्त_सेकण्ड् === क्यूआर_प्रदर्शन_अवधिः) {
+                                    क्यूआर_निष्क्रिय_करणम्();
+                                    स्थिति_सन्देश_प्रदर्शनम्('<i class="fas fa-clock"></i> QR display ended (3 min). If you already paid, click <strong>I Have Paid — Verify &amp; Confirm Spot</strong> within 2 minutes.');
+                                }
+                                const निमेषाः = Math.floor(कालावधि_सेकण्ड् / 60);
+                                const अवशिष्ट_सेकण्ड् = कालावधि_सेकण्ड् % 60;
+                                const प्रारूपितम् = `${String(निमेषाः).padStart(2, '0')}:${String(अवशिष्ट_सेकण्ड्).padStart(2, '0')}`;
+                                if (कालावधि_पेटिका) {
+                                    कालावधि_पेटिका.innerHTML = `<i class="fas fa-hourglass-half" style="color: #38bdf8;"></i> <span>Confirmation window: <strong class="क्यूआर-समय-गणना">${प्रारूपितम्}</strong></span>`;
+                                }
+                            }
+
+                            if (कालावधि_सेकण्ड् <= 0) {
+                                कालावधि_विरामः();
+                                कालावधि_समाप्तिः();
+                            } else {
+                                कालावधि_सेकण्ड्--;
+                            }
+                        }
+
+                        समय_नवीकरणम्();
+                        समय_गणकः = setInterval(समय_नवीकरणम्, 1000);
+                    }
+
+                    function कालावधि_समाप्तिः() {
+                        कालावधि_विरामः();
+                        क्यूआर_निष्क्रिय_करणम्();
+
+                        const कालावधि_पेटिका = document.getElementById('क्यूआर-कालावधि-पेटिका');
+                        const सत्यापन_कुञ्चिका = document.getElementById('पुष्टि-सत्यापन-कुञ्चिका');
+
+                        if (सत्यापन_कुञ्चिका) {
+                            सत्यापन_कुञ्चिका.style.display = 'none';
+                        }
+                        if (कालावधि_पेटिका) {
+                            कालावधि_पेटिका.innerHTML = '<i class="fas fa-exclamation-triangle" style="color: #ef4444;"></i> <span style="color: #ef4444; font-weight: 600;">5-minute confirmation window expired. Click refresh for a new QR.</span>';
+                        }
+                        स्थिति_सन्देश_प्रदर्शनम्('<i class="fas fa-times-circle"></i> 5-minute confirmation window expired.', 'स्थिति-त्रुटिः');
+                        कुञ्चिका_अवस्था_नियन्त्रणम्(true, 'Generate Fresh ₹100 UPI QR');
+                    }
+
+                    function भुगतान_सफल_प्रदर्शनम्(सत्र_सङ्ख्या) {
+                        const कालावधि_पेटिका = document.getElementById('क्यूआर-कालावधि-पेटिका');
+                        const क्यूआर_निर्देशः = document.getElementById('क्यूआर-निर्देश-पाठ');
+                        const मोबाइल_कडी = document.getElementById('मोबाइल-युपीआई-कडी');
+                        const सत्यापन_कुञ्चिका = document.getElementById('पुष्टि-सत्यापन-कुञ्चिका');
+                        const सत्र_पाठः = सत्र_सङ्ख्या ? ` | Slot: <strong>${सत्र_सङ्ख्या}</strong>` : '';
+
+                        स्थिति_सन्देश_प्रदर्शनम्(`<i class="fas fa-check-circle"></i> Payment Confirmed! Your spot is reserved.${सत्र_पाठः}`, 'स्थिति-सफलम्');
+                        if (कालावधि_पेटिका) {
+                            कालावधि_पेटिका.innerHTML = '<span style="color: #4ade80; font-weight: 600;"><i class="fas fa-check-double"></i> Spot Confirmed</span>';
+                        }
+                        if (क्यूआर_निर्देशः) {
+                            क्यूआर_निर्देशः.innerHTML = '<span style="color: #4ade80; font-weight: 600;"><i class="fas fa-check-circle"></i> &#8377;100 deposit confirmed. Your seat is reserved for the Jane Street Workshop.</span>';
+                        }
+                        if (मोबाइल_कडी) {
+                            मोबाइल_कडी.style.display = 'none';
+                        }
+                        if (सत्यापन_कुञ्चिका) {
+                            सत्यापन_कुञ्चिका.style.display = 'none';
+                        }
+                        कुञ्चिका_अवस्था_नियन्त्रणम्(false, 'Spot Confirmed');
+                    }
+
+                    async function भुगतान_सत्यापनम्() {
+                        if (!सक्रिय_संदर्भ_क्रमाङ्कः) {
+                            स्थिति_सन्देश_प्रदर्शनम्('<i class="fas fa-exclamation-triangle"></i> Please generate your ₹100 UPI QR code first.', 'स्थिति-त्रुटिः');
+                            return;
+                        }
+
+                        const सत्यापन_कुञ्चिका = document.getElementById('पुष्टि-सत्यापन-कुञ्चिका');
+                        const सत्यापन_चिह्नम् = document.getElementById('सत्यापन-चिह्नम्');
+                        const सत्यापन_पाठः = document.getElementById('सत्यापन-पाठः');
+
+                        if (सत्यापन_कुञ्चिका) सत्यापन_कुञ्चिका.disabled = true;
+                        if (सत्यापन_चिह्नम्) सत्यापन_चिह्नम्.className = 'fas fa-circle-notch fa-spin';
+                        if (सत्यापन_पाठः) सत्यापन_पाठः.textContent = 'Verifying Payment...';
+
+                        स्थिति_सन्देश_प्रदर्शनम्('<i class="fas fa-circle-notch fa-spin"></i> Checking your payment confirmation...');
+
+                        try {
+                            const सेवा_युआरएल = window.भुगतान_सेवा_युआरएल || '';
+                            if (सेवा_युआरएल) {
+                                const प्रत्युत्तरम् = await fetch(`${सेवा_युआरएल}/verify-mail-payment`, {
+                                    method: 'POST',
+                                    headers: { 'Content-Type': 'application/json' },
+                                    body: JSON.stringify({ transactionId: सक्रिय_संदर्भ_क्रमाङ्कः })
+                                });
+                                const परिणामः = await प्रत्युत्तरम्.json();
+
+                                if (प्रत्युत्तरम्.ok && परिणामः.paid) {
+                                    कालावधि_विरामः();
+                                    भुगतान_सफल_प्रदर्शनम्(परिणामः.slotNumber || '');
+                                    return;
+                                }
+
+                                const सन्देशः = (परिणामः && (परिणामः.message || परिणामः.error)) || 'Payment confirmation not received yet. Please wait a few seconds and click Verify again.';
+                                स्थिति_सन्देश_प्रदर्शनम्(`<i class="fas fa-clock"></i> ${सन्देशः}`, प्रत्युत्तरम्.ok ? '' : 'स्थिति-त्रुटिः');
+                            }
+                        } catch (दोषः) {
+                            स्थिति_सन्देश_प्रदर्शनम्('<i class="fas fa-exclamation-triangle"></i> Unable to verify right now. Please try again in a moment.', 'स्थिति-त्रुटिः');
+                        } finally {
+                            if (सत्यापन_कुञ्चिका) सत्यापन_कुञ्चिका.disabled = false;
+                            if (सत्यापन_चिह्नम्) सत्यापन_चिह्नम्.className = 'fas fa-check-circle';
+                            if (सत्यापन_पाठः) सत्यापन_पाठः.textContent = 'I Have Paid — Verify & Confirm Spot';
+                        }
+                    }
                 </script>
 
                 <div class="प्रतिनिवर्तनपेटिका">
@@ -229,23 +672,44 @@
                 <a href="../../home_page/contact.html">Contact</a>
                 <a href="../../sitemap.xml">Sitemap</a>
             </div>
-                        <div class="footer-section">
+            <div class="footer-section">
                 <h4>Legal &amp; Policies</h4>
                 <a href="../../policies/terms_of_service.html">Terms of Service</a>
                 <a href="../../policies/refund_and_cancellation_policy.html">Refund &amp; Cancellation Policy</a>
             </div>
-<div class="footer-section">
+            <div class="footer-section">
                 <h4>Contact Info</h4>
                 <p>Email: info@pivotvlsi.in</p>
                 <div style="margin-top: 15px; display: flex; gap: 15px;">
-                    <a href="https://www.youtube.com/@PIVOT-vlsi" target="_blank" rel="noopener noreferrer" style="color: #ff0000; display: inline-flex; align-items: center; transition: 0.3s;" onmouseover="this.style.transform=\'scale(1.2)\'" onmouseout="this.style.transform=\'scale(1)\'" aria-label="YouTube">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M19.615 3.184c-3.604-.246-11.631-.245-15.23 0-3.897.266-4.356 2.62-4.385 8.816.029 6.185.484 8.549 4.385 8.816 3.6.245 11.626.246 15.23 0 3.897-.266 4.356-2.62 4.385-8.816-.029-6.185-.484-8.549-4.385-8.816zm-10.615 12.816v-8l8 3.993-8 4.007z"/></svg>
+                    <a href="https://www.youtube.com/@PIVOT-vlsi" target="_blank" rel="noopener noreferrer"
+                        style="color: #ff0000; display: inline-flex; align-items: center; transition: 0.3s;"
+                        onmouseover="this.style.transform=\'scale(1.2)\'" onmouseout="this.style.transform=\'scale(1)\'"
+                        aria-label="YouTube">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+                            fill="currentColor">
+                            <path
+                                d="M19.615 3.184c-3.604-.246-11.631-.245-15.23 0-3.897.266-4.356 2.62-4.385 8.816.029 6.185.484 8.549 4.385 8.816 3.6.245 11.626.246 15.23 0 3.897-.266 4.356-2.62 4.385-8.816-.029-6.185-.484-8.549-4.385-8.816zm-10.615 12.816v-8l8 3.993-8 4.007z" />
+                        </svg>
                     </a>
-                    <a href="https://www.linkedin.com/company/pivot-vlsi/" target="_blank" rel="noopener noreferrer" style="color: #0077b5; display: inline-flex; align-items: center; transition: 0.3s;" onmouseover="this.style.transform=\'scale(1.2)\'" onmouseout="this.style.transform=\'scale(1)\'" aria-label="LinkedIn">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>
+                    <a href="https://www.linkedin.com/company/pivot-vlsi/" target="_blank" rel="noopener noreferrer"
+                        style="color: #0077b5; display: inline-flex; align-items: center; transition: 0.3s;"
+                        onmouseover="this.style.transform=\'scale(1.2)\'" onmouseout="this.style.transform=\'scale(1)\'"
+                        aria-label="LinkedIn">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+                            fill="currentColor">
+                            <path
+                                d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z" />
+                        </svg>
                     </a>
-                    <a href="https://github.com/pivotvlsi" target="_blank" rel="noopener noreferrer" style="color: #ffffff; display: inline-flex; align-items: center; transition: 0.3s;" onmouseover="this.style.transform=\'scale(1.2)\'" onmouseout="this.style.transform=\'scale(1)\'" aria-label="GitHub">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
+                    <a href="https://github.com/pivotvlsi" target="_blank" rel="noopener noreferrer"
+                        style="color: #ffffff; display: inline-flex; align-items: center; transition: 0.3s;"
+                        onmouseover="this.style.transform=\'scale(1.2)\'" onmouseout="this.style.transform=\'scale(1)\'"
+                        aria-label="GitHub">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+                            fill="currentColor">
+                            <path
+                                d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z" />
+                        </svg>
                     </a>
                 </div>
             </div>
@@ -256,10 +720,10 @@
     </footer>
 
     <!-- Arattai Floating Button -->
-    <a href="https://chat.arattai.in/groups/u43545f313436383531353034333735383534313038305f32303032393831373630372d47437c3031303032313133343232313137383734393339353938343430" class="arattai-float" target="_blank" rel="noopener noreferrer" title="Join our Arattai Group">
+    <a href="https://chat.arattai.in/groups/u43545f313436383531353034333735383534313038305f32303032393831373630372d47437c3031303032313133343232313137383734393339353938343430"
+        class="arattai-float" target="_blank" rel="noopener noreferrer" title="Join our Arattai Group">
         <img src="../../home_page/Arattai_logo.png" alt="Join Arattai Group" class="arattai-icon">
     </a>
 </body>
 
 </html>
-

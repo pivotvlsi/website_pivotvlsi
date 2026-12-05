@@ -281,6 +281,108 @@ body {
     padding: 16px;
     margin-bottom: 22px;
     text-align: left;
+    transition: all 0.4s ease;
+    outline: none;
+}
+
+.शुल्कविवरणपेटिका.उद्भासितम् {
+    border-color: #38bdf8 !important;
+    box-shadow: 0 0 25px rgba(56, 189, 248, 0.4), 0 8px 24px rgba(0, 0, 0, 0.45) !important;
+    background: rgba(56, 189, 248, 0.08) !important;
+}
+
+.शुल्कविवरणपेटिका.उद्भासितम् .शुल्कशीर्षकम् {
+    color: #38bdf8 !important;
+}
+
+/* --- Trust & Credibility Card --- */
+.विश्वासपेटिका {
+    background: linear-gradient(135deg, rgba(14, 165, 233, 0.08), rgba(0, 212, 255, 0.03));
+    border: 1px solid rgba(56, 189, 248, 0.35);
+    border-radius: 10px;
+    padding: 18px 20px;
+    margin-bottom: 22px;
+    text-align: left;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.25);
+    transition: all 0.3s ease;
+}
+
+.विश्वासशीर्षकम् {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: #38bdf8;
+    font-weight: 700;
+    font-size: 1.05rem;
+    margin-bottom: 12px;
+}
+
+.विश्वाससूचना {
+    font-size: 0.86rem;
+    color: #cbd5e1;
+    line-height: 1.6;
+}
+
+.विश्वाससूचना p {
+    margin: 0 0 10px;
+    color: #ffffff;
+}
+
+.विश्वाससूचना ul {
+    margin: 0 0 16px;
+    padding-left: 20px;
+}
+
+.विश्वाससूचना li {
+    margin-bottom: 8px;
+    color: #cbd5e1;
+}
+
+.विश्वाससूचना strong {
+    color: #ffffff;
+}
+
+.विश्वासकडी {
+    color: #38bdf8;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    font-weight: 600;
+    transition: color 0.2s ease;
+}
+
+.विश्वासकडी:hover {
+    color: #7dd3fc;
+}
+
+.विश्वास-क्रिया-पङ्क्ति {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-top: 14px;
+    padding-top: 14px;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.विश्वास-लघु-कुञ्चिका {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 16px;
+    background: rgba(56, 189, 248, 0.15);
+    border: 1px solid #38bdf8;
+    color: #38bdf8;
+    text-decoration: none;
+    border-radius: 6px;
+    font-size: 0.84rem;
+    font-weight: 600;
+    transition: all 0.25s ease;
+}
+
+.विश्वास-लघु-कुञ्चिका:hover {
+    background: rgba(56, 189, 248, 0.28);
+    color: #ffffff;
+    box-shadow: 0 0 15px rgba(56, 189, 248, 0.4);
+    transform: translateY(-1px);
 }
 
 .शुल्कशीर्षकम् {
@@ -332,23 +434,23 @@ body {
     gap: 12px;
     width: 100%;
     padding: 16px 28px;
-    background: linear-gradient(135deg, var(--accent-blue), #0088cc);
-    color: #060b1a;
+    background: linear-gradient(135deg, #0284c7, #0369a1);
+    color: #ffffff;
     text-decoration: none;
     border-radius: 8px;
-    font-weight: 800;
-    font-size: 1.1rem;
+    font-weight: 700;
+    font-size: 1.05rem;
     letter-spacing: 0.5px;
     transition: all 0.3s ease;
-    box-shadow: 0 4px 20px rgba(0, 212, 255, 0.4);
-    border: 2px solid var(--accent-blue);
+    box-shadow: 0 4px 18px rgba(2, 132, 199, 0.4);
+    border: 1.5px solid #38bdf8;
     cursor: pointer;
 }
 
 .स्थानआरक्षणकुञ्चिका:hover {
-    background: transparent;
-    color: #00d4ff;
-    box-shadow: 0 0 30px rgba(0, 212, 255, 0.7);
+    background: linear-gradient(135deg, #0369a1, #0284c7);
+    color: #ffffff;
+    box-shadow: 0 0 25px rgba(56, 189, 248, 0.65);
     transform: translateY(-2px);
 }
 
@@ -607,26 +709,266 @@ body {
     margin-bottom: 12px;
 }
 
+/* Professional White Pre-Screen QR Box */
+.क्यूआर-प्रदर्शन-पेटिका {
+    margin-top: 20px;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+}
+
+.क्यूआर-प्रतिमा-पात्रम् {
+    position: relative;
+    background: #ffffff;
+    padding: 16px;
+    border-radius: 16px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+    margin: 10px 0 14px;
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    width: 250px;
+    height: 250px;
+    border: 1px solid #e2e8f0;
+    transition: all 0.3s ease;
+    overflow: hidden;
+    cursor: default;
+}
+
+.क्यूआर-प्रतिमा {
+    width: 218px;
+    height: 218px;
+    display: block;
+    border-radius: 8px;
+    transition: opacity 0.35s ease, filter 0.35s ease, transform 0.35s ease;
+}
+
+/* Background QR state (thick, high-contrast, clearly visible behind refresh logo) */
+.क्यूआर-प्रतिमा.क्यूआर-पृष्ठभूमि-अवस्था {
+    opacity: 0.75;
+    filter: contrast(125%) brightness(95%);
+    transform: scale(1);
+}
+
+/* Active QR state (sharp, scannable foreground) */
+.क्यूआर-प्रतिमा.क्यूआर-सक्रिय-अवस्था {
+    opacity: 1;
+    filter: none;
+    transform: scale(1);
+}
+
+/* Center Refresh Logo & Official UPI Badge Container */
+.क्यूआर-केन्द्र-पटलम् {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    z-index: 5;
+    transition: all 0.3s ease;
+    pointer-events: auto;
+}
+
+/* Circular Blue Refresh Logo Button */
+.क्यूआर-पुनश्च-कुञ्चिका {
+    width: 58px;
+    height: 58px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #0284c7, #0369a1);
+    color: #ffffff;
+    border: 2px solid #38bdf8;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    cursor: pointer;
+    box-shadow: 0 4px 18px rgba(2, 132, 199, 0.5);
+    transition: all 0.3s ease;
+    outline: none;
+    padding: 0;
+}
+
+.क्यूआर-पुनश्च-कुञ्चिका:hover {
+    background: linear-gradient(135deg, #0369a1, #0284c7);
+    box-shadow: 0 0 25px rgba(56, 189, 248, 0.75);
+    transform: scale(1.08);
+}
+
+.युपीआई-मुद्रा-फलकम् {
+    background: #ffffff;
+    padding: 5px 12px;
+    border-radius: 8px;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.22);
+    border: 1.5px solid #cbd5e1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s ease;
+}
+
+.क्यूआर-केन्द्र-चित्रम् {
+    height: 28px;
+    width: auto;
+    display: block;
+    object-fit: contain;
+}
+
+/* Active QR code center badge: button is invisible, showing ONLY the UPI logo */
+.क्यूआर-केन्द्र-पटलम्.सक्रियम् {
+    flex-direction: row;
+    background: #ffffff;
+    padding: 5px 14px;
+    border-radius: 8px;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.22);
+    border: 1.5px solid #cbd5e1;
+}
+
+.क्यूआर-केन्द्र-पटलम्.सक्रियम् .क्यूआर-पुनश्च-कुञ्चिका {
+    display: none !important;
+}
+
+.क्यूआर-केन्द्र-पटलम्.सक्रियम् .युपीआई-मुद्रा-फलकम् {
+    background: transparent;
+    padding: 0;
+    box-shadow: none;
+    border: none;
+}
+
+.क्यूआर-केन्द्र-पटलम्.सक्रियम् .क्यूआर-केन्द्र-चित्रम् {
+    height: 28px;
+    width: auto;
+    display: block;
+}
+
+/* 5-Minute Expiry Countdown Timer */
+.क्यूआर-कालावधि-पेटिका {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin: 6px 0 10px;
+    padding: 6px 16px;
+    background: rgba(245, 158, 11, 0.12);
+    border: 1px solid rgba(245, 158, 11, 0.35);
+    border-radius: 20px;
+    font-size: 0.88rem;
+    color: #fbbf24;
+    font-weight: 500;
+}
+
+.क्यूआर-समय-गणना {
+    font-family: monospace;
+    font-size: 1rem;
+    font-weight: 700;
+    color: #fef08a;
+    letter-spacing: 0.5px;
+}
+
+.क्यूआर-निर्देश-पाठ {
+    font-size: 0.92rem;
+    color: #94a3b8;
+    font-weight: 500;
+    margin: 6px 0 16px;
+    text-align: center;
+    line-height: 1.4;
+}
+
+.क्यूआर-शीर्षक-पङ्क्ति {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    margin-bottom: 8px;
+    padding: 0 4px;
+}
+
+.क्यूआर-लघु-पुनश्च-कुञ्चिका {
+    background: transparent;
+    border: 1px solid rgba(56, 189, 248, 0.4);
+    color: #38bdf8;
+    padding: 4px 10px;
+    border-radius: 6px;
+    font-size: 0.78rem;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    transition: all 0.2s ease;
+}
+
+.क्यूआर-लघु-पुनश्च-कुञ्चिका:hover {
+    background: rgba(56, 189, 248, 0.15);
+    color: #ffffff;
+}
+
+.युपीआई-विवरण-सूची {
+    margin: 10px 0 16px;
+    font-size: 0.88rem;
+    color: #cbd5e1;
+}
+
+.युपीआई-विवरण-सूची strong {
+    color: #ffffff;
+}
+
+.भुगतान-स्थिति-पेटिका {
+    margin-top: 10px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.स्थिति-सङ्केतकः {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 16px;
+    background: rgba(56, 189, 248, 0.1);
+    border: 1px solid rgba(56, 189, 248, 0.3);
+    border-radius: 20px;
+    font-size: 0.85rem;
+    color: #38bdf8;
+    font-weight: 500;
+}
+
+.स्थिति-सङ्केतकः.स्थिति-सफलम् {
+    background: rgba(34, 197, 94, 0.15);
+    border-color: rgba(34, 197, 94, 0.4);
+    color: #4ade80;
+    font-weight: 600;
+}
+
 .युपीआई-सङ्केत-चिह्नानि {
     display: flex;
     justify-content: center;
     align-items: center;
     gap: 12px;
-    flex-wrap: wrap;
-    margin: 18px 0 8px;
+    margin: 16px 0 6px;
 }
 
 .युपीआई-चिह्न-पदम् {
     display: inline-flex;
     align-items: center;
-    gap: 6px;
-    background: rgba(255, 255, 255, 0.08);
-    border: 1px solid rgba(255, 255, 255, 0.15);
-    padding: 6px 12px;
-    border-radius: 6px;
-    font-size: 0.82rem;
-    font-weight: 600;
-    color: #f1f5f9;
+    gap: 8px;
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(56, 189, 248, 0.25);
+    padding: 7px 18px;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: #e2e8f0;
+    letter-spacing: 0.5px;
+}
+
+.युपीआई-मुद्रा-चित्रम् {
+    height: 18px;
+    width: auto;
+    vertical-align: middle;
 }
 
 .युपीआई-विवरण-पेटिका {
@@ -718,4 +1060,134 @@ body {
 .प्रपत्र-निवेश::placeholder {
     color: #64748b;
     font-size: 0.88rem;
+}
+
+/* Unfilled input highlight animation */
+@keyframes कम्प-कम्पनम् {
+    0%, 100% { transform: translateX(0); }
+    20%, 60% { transform: translateX(-6px); }
+    40%, 80% { transform: translateX(6px); }
+}
+
+.प्रपत्र-निवेश.रिक्ति-उद्भासनम् {
+    border-color: #f43f5e !important;
+    box-shadow: 0 0 16px rgba(244, 63, 94, 0.65) !important;
+    background: rgba(244, 63, 94, 0.12) !important;
+    animation: कम्प-कम्पनम् 0.4s ease-in-out;
+}
+
+/* --- Zoho Payments Secure Checkout Card --- */
+.जोहो-भुगतान-फलकम् {
+    width: 100%;
+    max-width: 440px;
+    background: rgba(6, 11, 26, 0.65);
+    border: 1px solid rgba(0, 212, 255, 0.3);
+    border-radius: 14px;
+    padding: 22px 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    box-shadow: 0 8px 28px rgba(0, 0, 0, 0.35);
+}
+
+.सुरक्षा-सूचना {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 0.78rem;
+    color: #94a3b8;
+    margin-top: 2px;
+}
+
+.सुरक्षा-सूचना i {
+    color: #4ade80;
+}
+
+.स्थिति-सङ्केतकः.स्थिति-त्रुटिः {
+    background: rgba(239, 68, 68, 0.14);
+    border-color: rgba(239, 68, 68, 0.45);
+    color: #fca5a5;
+    font-weight: 600;
+}
+
+.स्थानआरक्षणकुञ्चिका:disabled {
+    opacity: 0.65;
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: none;
+}
+
+.संदर्भ-प्रदर्शन-पेटिका {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 14px;
+    background: rgba(0, 212, 255, 0.1);
+    border: 1px solid rgba(0, 212, 255, 0.35);
+    border-radius: 8px;
+    font-size: 0.84rem;
+    color: #cbd5e1;
+    margin: 4px 0 8px;
+}
+
+.संदर्भ-प्रदर्शन-पेटिका strong {
+    font-family: monospace;
+    color: #38bdf8;
+    font-size: 0.9rem;
+    letter-spacing: 0.4px;
+}
+
+.मोबाइल-युपीआई-कडी {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 10px 18px;
+    background: rgba(34, 197, 94, 0.16);
+    border: 1px solid rgba(34, 197, 94, 0.5);
+    border-radius: 8px;
+    color: #4ade80;
+    text-decoration: none;
+    font-size: 0.9rem;
+    font-weight: 600;
+    margin: 6px 0 10px;
+    transition: all 0.25s ease;
+}
+
+.मोबाइल-युपीआई-कडी:hover {
+    background: rgba(34, 197, 94, 0.28);
+    color: #ffffff;
+    box-shadow: 0 0 16px rgba(34, 197, 94, 0.35);
+}
+
+.पुष्टि-सत्यापन-कुञ्चिका {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    width: 100%;
+    max-width: 380px;
+    padding: 14px 24px;
+    background: linear-gradient(135deg, #059669, #047857);
+    color: #ffffff;
+    border: 1.5px solid #34d399;
+    border-radius: 8px;
+    font-weight: 700;
+    font-size: 1rem;
+    cursor: pointer;
+    box-shadow: 0 4px 18px rgba(16, 185, 129, 0.35);
+    transition: all 0.25s ease;
+    margin: 4px 0 10px;
+}
+
+.पुष्टि-सत्यापन-कुञ्चिका:hover:not(:disabled) {
+    background: linear-gradient(135deg, #10b981, #059669);
+    box-shadow: 0 0 22px rgba(52, 211, 153, 0.55);
+    transform: translateY(-2px);
+}
+
+.पुष्टि-सत्यापन-कुञ्चिका:disabled {
+    opacity: 0.65;
+    cursor: not-allowed;
 }

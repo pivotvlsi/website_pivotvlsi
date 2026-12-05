@@ -47,3 +47,17 @@ test_output.log
 
 # Large media files (videos)
 *.mp4
+
+# Google Apps Script (GAS) & QR Generation
+.clasprc.json
+.clasp.json
+.gas/qr_codes/
+.gas/*.png
+.gas/*.svg
+
+# Local environment files & secrets
+.env
+.env.*
+
+# Private Catalyst Backend (hosted in separate private repository)
+workshop/catalyst_backend/
