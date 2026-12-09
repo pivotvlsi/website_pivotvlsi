@@ -111,8 +111,8 @@
                             </label>
                             <select id="प्रार्थी-सत्रसमयः" class="प्रपत्र-निवेश" required>
                                 <option value="">-- Select a Time Slot --</option>
-                                <option value="12:00 PM - 2:00 PM IST">12:00 PM &ndash; 2:00 PM IST</option>
-                                <option value="7:00 PM - 9:00 PM IST">7:00 PM &ndash; 9:00 PM IST</option>
+                                <option value="12:00 PM - 2:00 PM IST">13 Dec 2026 &bull; 12:00 PM &ndash; 2:00 PM IST</option>
+                                <option value="7:00 PM - 9:00 PM IST">13 Dec 2026 &bull; 7:00 PM &ndash; 9:00 PM IST</option>
                             </select>
                         </div>
                     </div>
@@ -139,21 +139,6 @@
                                     </div>
                                 </div>
                             </div>
-
-                            <button type="button" class="पुष्टि-सत्यापन-कुञ्चिका" id="पुष्टि-सत्यापन-कुञ्चिका"
-                                onclick="भुगतान_सत्यापनम्()" style="display: none;">
-                                <i class="fas fa-check-circle" id="सत्यापन-चिह्नम्"></i>
-                                <span id="सत्यापन-पाठः">I Have Paid — Verify &amp; Confirm Spot</span>
-                            </button>
-
-                            <div id="संदर्भ-प्रदर्शन-पेटिका" class="संदर्भ-प्रदर्शन-पेटिका" style="display: none;">
-                                <i class="fas fa-receipt" style="color: #38bdf8;"></i>
-                                <span>Reference ID: <strong id="संदर्भ-मान-पाठः"></strong></span>
-                            </div>
-
-                            <a id="मोबाइल-युपीआई-कडी" class="मोबाइल-युपीआई-कडी" href="#" style="display: none;">
-                                <i class="fas fa-mobile-alt"></i> Open Directly in UPI App (₹100)
-                            </a>
 
                             <!-- 5-Minute Expiry Countdown Timer -->
                             <div id="क्यूआर-कालावधि-पेटिका" class="क्यूआर-कालावधि-पेटिका" style="display: none;">
@@ -189,7 +174,10 @@
                                 bots and stops any single individual from reserving multiple seats. This guarantees that
                                 only deserving, committed participants get a spot.</li>
                             <li><strong>100% Refundable:</strong> The entire <strong>&#8377;100 will be refunded back to
-                                    your payment source</strong> once you attend the workshop session!</li>
+                                    your payment source</strong> within 15 days of the workshop!
+                                <a href="token_refund_policy.html" target="_blank" rel="noopener noreferrer"
+                                    style="color: #38bdf8; text-decoration: underline;">View Refund Policy</a>
+                            </li>
                         </ul>
                     </div>
                 </div>
@@ -259,17 +247,23 @@
 
                             const प्रातः_विकल्पः = चयनिका.querySelector('option[value="12:00 PM - 2:00 PM IST"]');
                             const सायं_विकल्पः = चयनिका.querySelector('option[value="7:00 PM - 9:00 PM IST"]');
-                            if (प्रातः_विकल्पः && दत्तांशः.fn && दत्तांशः.fn.full) {
+                            const प्रातः_पूर्णम् = दत्तांशः.fn && दत्तांशः.fn.full;
+                            const सायं_पूर्णम् = दत्तांशः.an && दत्तांशः.an.full;
+                            if (प्रातः_विकल्पः && प्रातः_पूर्णम्) {
                                 प्रातः_विकल्पः.disabled = true;
-                                प्रातः_विकल्पः.textContent = `12:00 PM - 2:00 PM IST (Full - ${दत्तांशः.maxPerSlot}/${दत्तांशः.maxPerSlot})`;
+                                प्रातः_विकल्पः.textContent = `13 Dec 2026 • 12:00 PM - 2:00 PM IST (Full - ${दत्तांशः.maxPerSlot}/${दत्तांशः.maxPerSlot})`;
                             }
-                            if (सायं_विकल्पः && दत्तांशः.an && दत्तांशः.an.full) {
+                            if (सायं_विकल्पः && सायं_पूर्णम्) {
                                 सायं_विकल्पः.disabled = true;
-                                सायं_विकल्पः.textContent = `7:00 PM - 9:00 PM IST (Full - ${दत्तांशः.maxPerSlot}/${दत्तांशः.maxPerSlot})`;
+                                सायं_विकल्पः.textContent = `13 Dec 2026 • 7:00 PM - 9:00 PM IST (Full - ${दत्तांशः.maxPerSlot}/${दत्तांशः.maxPerSlot})`;
                             }
-                            if (दत्तांशः.fn && दत्तांशः.fn.full && दत्तांशः.an && दत्तांशः.an.full) {
-                                स्थिति_सन्देश_प्रदर्शनम्('<i class="fas fa-ban"></i> Both workshop slots are full (75/75 seats booked).', 'स्थिति-त्रुटिः');
+                            if (प्रातः_पूर्णम् && सायं_पूर्णम्) {
+                                स्थिति_सन्देश_प्रदर्शनम्('<i class="fas fa-ban"></i> All workshop slots are full (' + दत्तांशः.maxPerSlot + '/' + दत्तांशः.maxPerSlot + ' seats each). Registration closed.', 'स्थिति-त्रुटिः');
                                 कुञ्चिका_अवस्था_नियन्त्रणम्(false, 'Registration Closed');
+                            } else if (प्रातः_पूर्णम्) {
+                                स्थिति_सन्देश_प्रदर्शनम्('<i class="fas fa-info-circle"></i> 12:00 PM - 2:00 PM slot is full (' + दत्तांशः.maxPerSlot + '/' + दत्तांशः.maxPerSlot + ' seats). Please select the evening slot.', 'स्थिति-त्रुटिः');
+                            } else if (सायं_पूर्णम्) {
+                                स्थिति_सन्देश_प्रदर्शनम्('<i class="fas fa-info-circle"></i> 7:00 PM - 9:00 PM slot is full (' + दत्तांशः.maxPerSlot + '/' + दत्तांशः.maxPerSlot + ' seats). Please select the morning slot.', 'स्थिति-त्रुटिः');
                             }
                         } catch (दोषः) {}
                     })();
@@ -332,6 +326,8 @@
                             क्यूआर_प्रतिमा.src = क्यूआर_स्रोतम्;
                             क्यूआर_प्रतिमा.classList.remove('क्यूआर-पृष्ठभूमि-अवस्था');
                             क्यूआर_प्रतिमा.classList.add('क्यूआर-सक्रिय-अवस्था');
+                            क्यूआर_प्रतिमा.style.opacity = '';
+                            क्यूआर_प्रतिमा.style.pointerEvents = '';
                         }
                         if (क्यूआर_केन्द्र) {
                             क्यूआर_केन्द्र.classList.add('सक्रियम्');
@@ -475,10 +471,11 @@
                             सत्यापन_कुञ्चिका.disabled = false;
                         }
 
-                        // Start 5-Minute QR Validity Countdown
-                        कालावधि_आरम्भः();
+                        // Start QR Validity Countdown using backend expiry
+                        कालावधि_आरम्भः(परिणामः.expiresInSeconds || 300);
+                        स्वचालित_सत्यापन_आरम्भः();
 
-                        स्थिति_सन्देश_प्रदर्शनम्('<i class="fas fa-info-circle"></i> Scan &amp; pay ₹100, then click <strong>I Have Paid — Verify &amp; Confirm Spot</strong>.');
+                        स्थिति_सन्देश_प्रदर्शनम्('<i class="fas fa-info-circle"></i> Scan &amp; pay ₹100 to complete your registration.');
                         कुञ्चिका_अवस्था_नियन्त्रणम्(true, 'Regenerate ₹100 UPI QR Code');
 
                         // Focus justification card gently for candidate reassurance
@@ -488,10 +485,40 @@
                         }
                     }
 
-                    // 3-Minute QR Display + 5-Minute Total Confirmation Window
                     let समय_गणकः = null;
-                    let कालावधि_सेकण्ड् = 300; // 5 minutes total confirmation window
-                    const क्यूआर_प्रदर्शन_अवधिः = 180; // 3 minutes QR visibility (remaining 120s for confirmation)
+                    let कालावधि_सेकण्ड् = 300;
+                    let कुल_वैधता_सेकण्ड् = 300;
+                    let क्यूआर_प्रदर्शन_अवधिः = 180;
+                    let स्वचालित_सत्यापन_गणकः = null;
+
+                    function स्वचालित_सत्यापन_आरम्भः() {
+                        स्वचालित_सत्यापन_विरामः();
+                        स्वचालित_सत्यापन_गणकः = setInterval(async () => {
+                            if (!सक्रिय_संदर्भ_क्रमाङ्कः) return;
+                            try {
+                                const सेवा_युआरएल = window.भुगतान_सेवा_युआरएल || '';
+                                if (!सेवा_युआरएल) return;
+                                const प्रत्युत्तरम् = await fetch(`${सेवा_युआरएल}/verify-mail-payment`, {
+                                    method: 'POST',
+                                    headers: { 'Content-Type': 'application/json' },
+                                    body: JSON.stringify({ transactionId: सक्रिय_संदर्भ_क्रमाङ्कः })
+                                });
+                                const परिणामः = await प्रत्युत्तरम्.json();
+                                if (प्रत्युत्तरम्.ok && परिणामः.paid) {
+                                    स्वचालित_सत्यापन_विरामः();
+                                    कालावधि_विरामः();
+                                    भुगतान_सफल_प्रदर्शनम्(परिणामः.slotNumber || '');
+                                }
+                            } catch (दोषः) {}
+                        }, 10000);
+                    }
+
+                    function स्वचालित_सत्यापन_विरामः() {
+                        if (स्वचालित_सत्यापन_गणकः) {
+                            clearInterval(स्वचालित_सत्यापन_गणकः);
+                            स्वचालित_सत्यापन_गणकः = null;
+                        }
+                    }
 
                     function कालावधि_विरामः() {
                         if (समय_गणकः) {
@@ -508,6 +535,8 @@
                         if (क्यूआर_प्रतिमा) {
                             क्यूआर_प्रतिमा.classList.remove('क्यूआर-सक्रिय-अवस्था');
                             क्यूआर_प्रतिमा.classList.add('क्यूआर-पृष्ठभूमि-अवस्था');
+                            क्यूआर_प्रतिमा.style.opacity = '0';
+                            क्यूआर_प्रतिमा.style.pointerEvents = 'none';
                         }
                         if (क्यूआर_केन्द्र) {
                             क्यूआर_केन्द्र.classList.remove('सक्रियम्');
@@ -517,16 +546,18 @@
                         }
                     }
 
-                    function कालावधि_आरम्भः() {
+                    function कालावधि_आरम्भः(अवधिः = 300) {
                         कालावधि_विरामः();
-                        कालावधि_सेकण्ड् = 300;
+                        कुल_वैधता_सेकण्ड् = अवधिः;
+                        कालावधि_सेकण्ड् = अवधिः;
+                        क्यूआर_प्रदर्शन_अवधिः = Math.floor(अवधिः * 0.6);
                         const कालावधि_पेटिका = document.getElementById('क्यूआर-कालावधि-पेटिका');
                         if (कालावधि_पेटिका) {
                             कालावधि_पेटिका.style.display = 'inline-flex';
                         }
 
                         function समय_नवीकरणम्() {
-                            const प्रदत्त_सेकण्ड् = 300 - कालावधि_सेकण्ड्;
+                            const प्रदत्त_सेकण्ड् = कुल_वैधता_सेकण्ड् - कालावधि_सेकण्ड्;
                             const क्यूआर_सक्रिय_अस्ति = प्रदत्त_सेकण्ड् < क्यूआर_प्रदर्शन_अवधिः;
 
                             if (क्यूआर_सक्रिय_अस्ति) {
@@ -540,7 +571,6 @@
                             } else {
                                 if (प्रदत्त_सेकण्ड् === क्यूआर_प्रदर्शन_अवधिः) {
                                     क्यूआर_निष्क्रिय_करणम्();
-                                    स्थिति_सन्देश_प्रदर्शनम्('<i class="fas fa-clock"></i> QR display ended (3 min). If you already paid, click <strong>I Have Paid — Verify &amp; Confirm Spot</strong> within 2 minutes.');
                                 }
                                 const निमेषाः = Math.floor(कालावधि_सेकण्ड् / 60);
                                 const अवशिष्ट_सेकण्ड् = कालावधि_सेकण्ड् % 60;
@@ -564,6 +594,7 @@
 
                     function कालावधि_समाप्तिः() {
                         कालावधि_विरामः();
+                        स्वचालित_सत्यापन_विरामः();
                         क्यूआर_निष्क्रिय_करणम्();
 
                         const कालावधि_पेटिका = document.getElementById('क्यूआर-कालावधि-पेटिका');
@@ -573,33 +604,41 @@
                             सत्यापन_कुञ्चिका.style.display = 'none';
                         }
                         if (कालावधि_पेटिका) {
-                            कालावधि_पेटिका.innerHTML = '<i class="fas fa-exclamation-triangle" style="color: #ef4444;"></i> <span style="color: #ef4444; font-weight: 600;">5-minute confirmation window expired. Click refresh for a new QR.</span>';
+                            कालावधि_पेटिका.innerHTML = '<i class="fas fa-exclamation-triangle" style="color: #ef4444;"></i> <span style="color: #ef4444; font-weight: 600;">Confirmation window expired. Click refresh for a new QR.</span>';
                         }
-                        स्थिति_सन्देश_प्रदर्शनम्('<i class="fas fa-times-circle"></i> 5-minute confirmation window expired.', 'स्थिति-त्रुटिः');
+                        स्थिति_सन्देश_प्रदर्शनम्('<i class="fas fa-times-circle"></i> Confirmation window expired.', 'स्थिति-त्रुटिः');
                         कुञ्चिका_अवस्था_नियन्त्रणम्(true, 'Generate Fresh ₹100 UPI QR');
                     }
 
                     function भुगतान_सफल_प्रदर्शनम्(सत्र_सङ्ख्या) {
-                        const कालावधि_पेटिका = document.getElementById('क्यूआर-कालावधि-पेटिका');
-                        const क्यूआर_निर्देशः = document.getElementById('क्यूआर-निर्देश-पाठ');
-                        const मोबाइल_कडी = document.getElementById('मोबाइल-युपीआई-कडी');
-                        const सत्यापन_कुञ्चिका = document.getElementById('पुष्टि-सत्यापन-कुञ्चिका');
-                        const सत्र_पाठः = सत्र_सङ्ख्या ? ` | Slot: <strong>${सत्र_सङ्ख्या}</strong>` : '';
+                        कालावधि_विरामः();
 
-                        स्थिति_सन्देश_प्रदर्शनम्(`<i class="fas fa-check-circle"></i> Payment Confirmed! Your spot is reserved.${सत्र_पाठः}`, 'स्थिति-सफलम्');
-                        if (कालावधि_पेटिका) {
-                            कालावधि_पेटिका.innerHTML = '<span style="color: #4ade80; font-weight: 600;"><i class="fas fa-check-double"></i> Spot Confirmed</span>';
-                        }
-                        if (क्यूआर_निर्देशः) {
-                            क्यूआर_निर्देशः.innerHTML = '<span style="color: #4ade80; font-weight: 600;"><i class="fas fa-check-circle"></i> &#8377;100 deposit confirmed. Your seat is reserved for the Jane Street Workshop.</span>';
-                        }
-                        if (मोबाइल_कडी) {
-                            मोबाइल_कडी.style.display = 'none';
-                        }
-                        if (सत्यापन_कुञ्चिका) {
-                            सत्यापन_कुञ्चिका.style.display = 'none';
-                        }
-                        कुञ्चिका_अवस्था_नियन्त्रणम्(false, 'Spot Confirmed');
+                        const भुगतान_पात्रम् = document.querySelector('.भुगतानपात्रम्');
+                        if (!भुगतान_पात्रम्) return;
+
+                        const विपत्रम् = (document.getElementById('प्रार्थी-विपत्रम्') || {}).value || '';
+                        const सत्र_पाठः = सत्र_सङ्ख्या ? `<p style="margin:8px 0 0;font-size:0.95rem;color:#94a3b8;">Workshop Slot: <strong style="color:#e2e8f0;">13 Dec 2026 &bull; ${सत्र_सङ्ख्या}</strong></p>` : '';
+
+                        भुगतान_पात्रम्.innerHTML = `
+                            <div class="सफलता-पात्रम्" style="text-align:center;padding:60px 30px;">
+                                <div style="width:80px;height:80px;border-radius:50%;background:linear-gradient(135deg,#22c55e,#16a34a);display:inline-flex;align-items:center;justify-content:center;margin-bottom:24px;box-shadow:0 0 40px rgba(34,197,94,0.3);">
+                                    <i class="fas fa-check" style="font-size:36px;color:#fff;"></i>
+                                </div>
+                                <h2 style="color:#4ade80;font-size:1.8rem;margin:0 0 12px;">Payment Successful! &#10003;</h2>
+                                <p style="color:#e2e8f0;font-size:1.1rem;margin:0 0 8px;">Your spot for the <strong>Jane Street Protocol Workshop</strong> is confirmed.</p>
+                                <p style="color:#38bdf8;font-size:1.05rem;margin:0 0 20px;">
+                                    <i class="fas fa-envelope"></i> The meeting link will be shared to <strong>${विपत्रम् || 'your registered email'}</strong>.
+                                </p>
+                                ${सत्र_पाठः}
+                                <hr style="border:none;border-top:1px solid rgba(255,255,255,0.1);margin:30px auto;max-width:300px;">
+                                <p style="color:#94a3b8;font-size:0.9rem;margin:0;">
+                                    <i class="fas fa-info-circle"></i> Your ₹100 deposit will be refunded within 15 days of attending the workshop.
+                                </p>
+                                <a href="workshop.html" style="display:inline-block;margin-top:28px;padding:12px 28px;background:linear-gradient(135deg,#2563eb,#1d4ed8);color:#fff;border-radius:10px;text-decoration:none;font-weight:600;font-size:1rem;transition:transform 0.2s;" onmouseover="this.style.transform='scale(1.05)'" onmouseout="this.style.transform='scale(1)'">
+                                    <i class="fas fa-arrow-left"></i> Back to Workshop Overview
+                                </a>
+                            </div>
+                        `;
                     }
 
                     async function भुगतान_सत्यापनम्() {

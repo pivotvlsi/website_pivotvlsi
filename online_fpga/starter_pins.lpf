@@ -1,0 +1,64 @@
+# =============================================================================
+# Lattice ECP5 Preference File (.lpf)
+# Starter Bitstream Pin Constraints: starter_counter_demo.bit
+# PivotVLSI Remote FPGA Lab Bench (https://pivotvlsi.in)
+# Active Inputs: SW[7:0] (P40..P47) | Active Outputs: LED[7:0] (P95..P102)
+# =============================================================================
+
+COMMERCIAL ;
+BLOCK RESETPATHS ;
+BLOCK ASYNCPATHS ;
+
+# -----------------------------------------------------------------------------
+# Input Switches SW[7:0] (Header P3.1 .. P3.8)
+# -----------------------------------------------------------------------------
+LOCATE COMP "SW0" SITE "P40" ;
+IOBUF PORT "SW0" IO_TYPE=LVCMOS33 PULLMODE=DOWN ;
+
+LOCATE COMP "SW1" SITE "P41" ;
+IOBUF PORT "SW1" IO_TYPE=LVCMOS33 PULLMODE=DOWN ;
+
+LOCATE COMP "SW2" SITE "P42" ;
+IOBUF PORT "SW2" IO_TYPE=LVCMOS33 PULLMODE=DOWN ;
+
+LOCATE COMP "SW3" SITE "P43" ;
+IOBUF PORT "SW3" IO_TYPE=LVCMOS33 PULLMODE=DOWN ;
+
+LOCATE COMP "SW4" SITE "P44" ;
+IOBUF PORT "SW4" IO_TYPE=LVCMOS33 PULLMODE=DOWN ;
+
+LOCATE COMP "SW5" SITE "P45" ;
+IOBUF PORT "SW5" IO_TYPE=LVCMOS33 PULLMODE=DOWN ;
+
+LOCATE COMP "SW6" SITE "P46" ;
+IOBUF PORT "SW6" IO_TYPE=LVCMOS33 PULLMODE=DOWN ;
+
+LOCATE COMP "SW7" SITE "P47" ;
+IOBUF PORT "SW7" IO_TYPE=LVCMOS33 PULLMODE=DOWN ;
+
+# -----------------------------------------------------------------------------
+# Output LEDs LED[7:0] (Header P5.4 .. P5.11)
+# -----------------------------------------------------------------------------
+LOCATE COMP "LED0" SITE "P95" ;
+IOBUF PORT "LED0" IO_TYPE=LVCMOS33 DRIVE=8 SLEWRATE=FAST ;
+
+LOCATE COMP "LED1" SITE "P96" ;
+IOBUF PORT "LED1" IO_TYPE=LVCMOS33 DRIVE=8 SLEWRATE=FAST ;
+
+LOCATE COMP "LED2" SITE "P97" ;
+IOBUF PORT "LED2" IO_TYPE=LVCMOS33 DRIVE=8 SLEWRATE=FAST ;
+
+LOCATE COMP "LED3" SITE "P98" ;
+IOBUF PORT "LED3" IO_TYPE=LVCMOS33 DRIVE=8 SLEWRATE=FAST ;
+
+LOCATE COMP "LED4" SITE "P99" ;
+IOBUF PORT "LED4" IO_TYPE=LVCMOS33 DRIVE=8 SLEWRATE=FAST ;
+
+LOCATE COMP "LED5" SITE "P100" ;
+IOBUF PORT "LED5" IO_TYPE=LVCMOS33 DRIVE=8 SLEWRATE=FAST ;
+
+LOCATE COMP "LED6" SITE "P101" ;
+IOBUF PORT "LED6" IO_TYPE=LVCMOS33 DRIVE=8 SLEWRATE=FAST ;
+
+LOCATE COMP "LED7" SITE "P102" ;
+IOBUF PORT "LED7" IO_TYPE=LVCMOS33 DRIVE=8 SLEWRATE=FAST ;

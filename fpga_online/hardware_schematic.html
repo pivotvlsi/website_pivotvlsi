@@ -1,0 +1,869 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Online FPGA Bench - Complete Pin-by-Pin Schematic (All 117 Connections)</title>
+  <style>
+    :root {
+      --bg-canvas: #090d16;
+      --bg-panel: #111827;
+      --bg-card: #0d121f;
+      --border: #374151;
+      --accent-blue: #38bdf8;
+      --accent-green: #34d399;
+      --accent-amber: #fbbf24;
+      --accent-rose: #f43f5e;
+      --accent-purple: #c084fc;
+      --accent-orange: #fb923c;
+      --text-main: #f9fafb;
+      --text-muted: #9ca3af;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Fira Code", monospace;
+      background: var(--bg-canvas);
+      color: var(--text-main);
+      padding: 24px;
+    }
+
+    .container {
+      max-width: 1550px;
+      margin: 0 auto;
+    }
+
+    header {
+      margin-bottom: 24px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    h1 {
+      font-size: 1.85rem;
+      color: var(--accent-blue);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .badge {
+      font-size: 0.75rem;
+      padding: 4px 10px;
+      border-radius: 9999px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .badge-blue {
+      background: rgba(56, 189, 248, 0.15);
+      color: var(--accent-blue);
+      border: 1px solid var(--accent-blue);
+    }
+
+    .badge-green {
+      background: rgba(52, 211, 153, 0.15);
+      color: var(--accent-green);
+      border: 1px solid var(--accent-green);
+    }
+
+    .badge-purple {
+      background: rgba(192, 132, 252, 0.15);
+      color: var(--accent-purple);
+      border: 1px solid var(--accent-purple);
+    }
+
+    .badge-amber {
+      background: rgba(251, 191, 36, 0.15);
+      color: var(--accent-amber);
+      border: 1px solid var(--accent-amber);
+    }
+
+    .subtitle {
+      color: var(--text-muted);
+      margin-top: 6px;
+      font-size: 0.95rem;
+    }
+
+    .method-callout {
+      background: rgba(56, 189, 248, 0.08);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      border-radius: 8px;
+      padding: 14px 20px;
+      margin: 18px 0;
+      font-size: 0.92rem;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    /* Sticky Quick Jump Bar */
+    .jump-nav {
+      position: sticky;
+      top: 10px;
+      z-index: 100;
+      background: rgba(17, 24, 39, 0.95);
+      backdrop-filter: blur(8px);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px 14px;
+      margin-bottom: 24px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+    }
+
+    .jump-title {
+      font-size: 0.85rem;
+      font-weight: bold;
+      color: var(--text-muted);
+      text-transform: uppercase;
+    }
+
+    .jump-btn {
+      padding: 6px 14px;
+      background: #1f2937;
+      border: 1px solid var(--border);
+      color: #fff;
+      border-radius: 6px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.2s;
+    }
+
+    .jump-btn:hover {
+      background: var(--accent-blue);
+      color: #000;
+      border-color: var(--accent-blue);
+    }
+
+    /* Schematic Card Sections */
+    .schematic-section {
+      background: var(--bg-card);
+      border: 2px solid var(--border);
+      border-radius: 8px;
+      padding: 24px;
+      margin-bottom: 30px;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+    }
+
+    .schematic-section.sec-p1 {
+      border-top: 4px solid var(--accent-blue);
+    }
+
+    .schematic-section.sec-p2 {
+      border-top: 4px solid var(--accent-purple);
+    }
+
+    .schematic-section.sec-p3 {
+      border-top: 4px solid var(--accent-green);
+    }
+
+    .schematic-section.sec-p4 {
+      border-top: 4px solid var(--accent-amber);
+    }
+
+    .schematic-section.sec-p5 {
+      border-top: 4px solid var(--accent-rose);
+    }
+
+    .schematic-section.sec-pwr {
+      border-top: 4px solid var(--accent-orange);
+    }
+
+    .section-title {
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: #fff;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+      padding-bottom: 10px;
+      border-bottom: 1px dashed var(--border);
+    }
+
+    .section-desc {
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      margin-bottom: 18px;
+    }
+
+    .svg-wrapper {
+      width: 100%;
+      overflow-x: auto;
+      background: #080c14;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 10px;
+    }
+
+    svg text {
+      font-family: "Fira Code", monospace, "Segoe UI";
+      user-select: none;
+    }
+
+    .wire:hover {
+      stroke: #ffffff !important;
+      stroke-width: 3.5 !important;
+      cursor: pointer;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="container">
+    <header>
+      <h1>
+        <span>⚡ Online FPGA Lab: Complete Master Schematic (All 117 Connections)</span>
+        <span class="badge badge-amber">Method 1: Internal 1.5kΩ Mode</span>
+        <span class="badge badge-blue">Dual P2 (128 Pins)</span>
+        <span class="badge badge-purple">ECP5 (106 GPIOs)</span>
+      </h1>
+      <div class="subtitle">
+        Full continuous schematic showing all 106 FPGA GPIOs, 4 JTAG pins, and 7 power/ground connections across all 5
+        headers simultaneously.
+      </div>
+
+      <div class="method-callout">
+        <span style="font-size: 1.5rem;">📋</span>
+        <div>
+          <strong>Pin Distribution Overview:</strong> All 117 pin connections are rendered below across 6 dedicated
+          schematic blocks:
+          <br>
+          <strong>P1 (28 pins)</strong> + <strong>P2 (30 pins)</strong> + <strong>P3 (24 pins)</strong> + <strong>P4 (15
+            pins)</strong> + <strong>P5 (20 pins)</strong> = <strong>117 Total Physical Pins</strong>.
+        </div>
+      </div>
+    </header>
+
+    <!-- Sticky Quick Jump Navigation -->
+    <div class="jump-nav">
+      <span class="jump-title">Jump to Header:</span>
+      <a href="#sec-p1" class="jump-btn">P1: JTAG + SW[0..15] + BTN[0..7] (28 Pins)</a>
+      <a href="#sec-p2" class="jump-btn">P2: MODE, DISK_IN, CLK, RST, IN (30 Pins)</a>
+      <a href="#sec-p3" class="jump-btn">P3: LEDR[0..15] + HEX_SEG[0..7] (24 Pins)</a>
+      <a href="#sec-p4" class="jump-btn">P4: HEX_AN, DISK_OUT, IRQ, UART (15 Pins)</a>
+      <a href="#sec-p5" class="jump-btn">P5: PROBE[0..19] Logic Probes (20 Pins)</a>
+      <a href="#sec-pwr" class="jump-btn">⚡ Power Rails & Ground Star (7 Pins)</a>
+    </div>
+
+    <!-- ======================================================== -->
+    <!-- SECTION 1: HEADER P1 (28 PINS)                           -->
+    <!-- ======================================================== -->
+    <div id="sec-p1" class="schematic-section sec-p1">
+      <div class="section-title">
+        <span>1. Header P1 (28 Pins): JTAG + 16 Switches + 8 Buttons</span>
+        <span class="badge badge-blue">FT232H + Parallax P2-A ➔ ECP5 Inputs</span>
+      </div>
+      <div class="section-desc">
+        Pins 1–4 are connected to the FT232H JTAG flasher. Pins 5–28 are driven directly by Parallax P2-A Smart Pins
+        (P0–P23) in internal 1.5 kΩ protection mode.
+      </div>
+      <div class="svg-wrapper">
+        <svg id="svg-p1" viewBox="0 0 1380 1340" width="100%" height="1340" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse">
+              <path d="M 20 0 L 0 0 0 20" fill="none" stroke="#131b2e" stroke-width="1" />
+            </pattern>
+          </defs>
+          <rect width="100%" height="100%" fill="url(#grid)" />
+
+          <!-- Source IC Box: FT232H (Top Left) -->
+          <g transform="translate(40, 40)">
+            <rect x="0" y="0" width="290" height="200" rx="6" fill="#182234" stroke="#fbbf24" stroke-width="2" />
+            <rect x="0" y="0" width="290" height="34" rx="6" fill="#fbbf24" />
+            <text x="145" y="23" fill="#000" font-weight="bold" font-size="14" text-anchor="middle">FT232H JTAG
+              PROGRAMMER</text>
+
+            <text x="270" y="68" fill="#fbbf24" font-size="12" text-anchor="end">AD0 (TCK)</text>
+            <line x1="275" y1="64" x2="290" y2="64" stroke="#fbbf24" stroke-width="2" />
+
+            <text x="270" y="108" fill="#fbbf24" font-size="12" text-anchor="end">AD1 (TDI)</text>
+            <line x1="275" y1="104" x2="290" y2="104" stroke="#fbbf24" stroke-width="2" />
+
+            <text x="270" y="148" fill="#fbbf24" font-size="12" text-anchor="end">AD2 (TDO)</text>
+            <line x1="275" y1="144" x2="290" y2="144" stroke="#fbbf24" stroke-width="2" />
+
+            <text x="270" y="188" fill="#fbbf24" font-size="12" text-anchor="end">AD3 (TMS)</text>
+            <line x1="275" y1="184" x2="290" y2="184" stroke="#fbbf24" stroke-width="2" />
+          </g>
+
+          <!-- Source IC Box: Parallax P2-A (Bottom Left) -->
+          <g transform="translate(40, 270)">
+            <rect x="0" y="0" width="290" height="1030" rx="6" fill="#132338" stroke="#38bdf8" stroke-width="2" />
+            <rect x="0" y="0" width="290" height="34" rx="6" fill="#38bdf8" />
+            <text x="145" y="23" fill="#000" font-weight="bold" font-size="13" text-anchor="middle">PARALLAX P2-A
+              (INTERNAL 1.5kΩ)</text>
+            <g id="p2a-pins"></g>
+          </g>
+
+          <!-- Destination Connector Box: Header P1 (Right) -->
+          <g transform="translate(1040, 40)">
+            <rect x="0" y="0" width="300" height="1260" rx="6" fill="#1a142e" stroke="#c084fc" stroke-width="2" />
+            <rect x="0" y="0" width="300" height="34" rx="6" fill="#c084fc" />
+            <text x="150" y="23" fill="#000" font-weight="bold" font-size="14" text-anchor="middle">COLORLIGHT HEADER P1
+              (28 PINS)</text>
+            <g id="header-p1-pins"></g>
+          </g>
+
+          <g id="sheet-p1-wiring"></g>
+        </svg>
+      </div>
+    </div>
+
+    <!-- ======================================================== -->
+    <!-- SECTION 2: HEADER P2 (30 PINS)                           -->
+    <!-- ======================================================== -->
+    <div id="sec-p2" class="schematic-section sec-p2">
+      <div class="section-title">
+        <span>2. Header P2 (30 Pins): MODE, VirtIO Storage In, Clock, Reset, General Inputs</span>
+        <span class="badge badge-purple">Parallax P2-A ➔ ECP5 Inputs</span>
+      </div>
+      <div class="section-desc">
+        Pins 1–8 carry mode switches, Pins 9–16 carry the VirtIO byte bus, Pin 17 is external NCO clock, Pin 18 is
+        active-low reset, and Pins 19–30 carry 12 general inputs.
+      </div>
+      <div class="svg-wrapper">
+        <svg id="svg-p2" viewBox="0 0 1380 1340" width="100%" height="1340" xmlns="http://www.w3.org/2000/svg">
+          <rect width="100%" height="100%" fill="url(#grid)" />
+
+          <!-- Source IC Box: Parallax P2-A (P24..P53) -->
+          <g transform="translate(40, 40)">
+            <rect x="0" y="0" width="290" height="1260" rx="6" fill="#132338" stroke="#38bdf8" stroke-width="2" />
+            <rect x="0" y="0" width="290" height="34" rx="6" fill="#38bdf8" />
+            <text x="145" y="23" fill="#000" font-weight="bold" font-size="13" text-anchor="middle">PARALLAX P2-A (P24 -
+              P53)</text>
+            <g id="p2a-p2-pins"></g>
+          </g>
+
+          <!-- Destination Connector Box: Header P2 (Right) -->
+          <g transform="translate(1040, 40)">
+            <rect x="0" y="0" width="300" height="1260" rx="6" fill="#1a142e" stroke="#c084fc" stroke-width="2" />
+            <rect x="0" y="0" width="300" height="34" rx="6" fill="#c084fc" />
+            <text x="150" y="23" fill="#000" font-weight="bold" font-size="14" text-anchor="middle">COLORLIGHT HEADER P2
+              (30 PINS)</text>
+            <g id="header-p2-pins"></g>
+          </g>
+
+          <g id="sheet-p2-wiring"></g>
+        </svg>
+      </div>
+    </div>
+
+    <!-- ======================================================== -->
+    <!-- SECTION 3: HEADER P3 (24 PINS)                           -->
+    <!-- ======================================================== -->
+    <div id="sec-p3" class="schematic-section sec-p3">
+      <div class="section-title">
+        <span>3. Header P3 (24 Pins): Status LEDs (LEDR0..15) & 7-Segment (HEX_SEG0..7)</span>
+        <span class="badge badge-green">ECP5 Outputs ➔ Parallax P2-B Sampler</span>
+      </div>
+      <div class="section-desc">
+        Outputs from the Lattice ECP5 FPGA (Status LEDs LEDR0–LEDR15 and 7-Segment cathode segments CA..CG, DP) sampled
+        in parallel by P2-B in &lt;10ns.
+      </div>
+      <div class="svg-wrapper">
+        <svg id="svg-p3" viewBox="0 0 1380 1100" width="100%" height="1100" xmlns="http://www.w3.org/2000/svg">
+          <rect width="100%" height="100%" fill="url(#grid)" />
+
+          <!-- Source Connector Box: Header P3 (Left) -->
+          <g transform="translate(40, 40)">
+            <rect x="0" y="0" width="300" height="1020" rx="6" fill="#1a142e" stroke="#c084fc" stroke-width="2" />
+            <rect x="0" y="0" width="300" height="34" rx="6" fill="#c084fc" />
+            <text x="150" y="23" fill="#000" font-weight="bold" font-size="14" text-anchor="middle">COLORLIGHT HEADER P3
+              (OUTPUTS)</text>
+            <g id="header-p3-pins"></g>
+          </g>
+
+          <!-- Destination IC Box: Parallax P2-B (Right) -->
+          <g transform="translate(1040, 40)">
+            <rect x="0" y="0" width="300" height="1020" rx="6" fill="#0e231b" stroke="#34d399" stroke-width="2" />
+            <rect x="0" y="0" width="300" height="34" rx="6" fill="#34d399" />
+            <text x="150" y="23" fill="#000" font-weight="bold" font-size="14" text-anchor="middle">PARALLAX P2-B
+              (SAMPLER COG)</text>
+            <g id="p2b-p3-pins"></g>
+          </g>
+
+          <g id="sheet-p3-wiring"></g>
+        </svg>
+      </div>
+    </div>
+
+    <!-- ======================================================== -->
+    <!-- SECTION 4: HEADER P4 (15 PINS)                           -->
+    <!-- ======================================================== -->
+    <div id="sec-p4" class="schematic-section sec-p4">
+      <div class="section-title">
+        <span>4. Header P4 (15 Pins): Digit Anodes, VirtIO Outbound Bus, IRQ, Console UART</span>
+        <span class="badge badge-amber">ECP5 ➔ P2-B + Zoho Terminal RX/TX</span>
+      </div>
+      <div class="section-desc">
+        Carries 7-Segment digit enables, high-speed outbound disk blocks, asynchronous storage IRQ line, and
+        bi-directional serial console UART for Zoho Remote Terminal.
+      </div>
+      <div class="svg-wrapper">
+        <svg id="svg-p4" viewBox="0 0 1380 750" width="100%" height="750" xmlns="http://www.w3.org/2000/svg">
+          <rect width="100%" height="100%" fill="url(#grid)" />
+
+          <!-- Source Connector Box: Header P4 (Left) -->
+          <g transform="translate(40, 40)">
+            <rect x="0" y="0" width="300" height="660" rx="6" fill="#1a142e" stroke="#c084fc" stroke-width="2" />
+            <rect x="0" y="0" width="300" height="34" rx="6" fill="#c084fc" />
+            <text x="150" y="23" fill="#000" font-weight="bold" font-size="14" text-anchor="middle">COLORLIGHT HEADER P4
+              (15 PINS)</text>
+            <g id="header-p4-pins"></g>
+          </g>
+
+          <!-- Destination IC Box: Parallax P2-B (Right) -->
+          <g transform="translate(1040, 40)">
+            <rect x="0" y="0" width="300" height="660" rx="6" fill="#0e231b" stroke="#34d399" stroke-width="2" />
+            <rect x="0" y="0" width="300" height="34" rx="6" fill="#34d399" />
+            <text x="150" y="23" fill="#000" font-weight="bold" font-size="14" text-anchor="middle">PARALLAX P2-B (P24 -
+              P38)</text>
+            <g id="p2b-p4-pins"></g>
+          </g>
+
+          <g id="sheet-p4-wiring"></g>
+        </svg>
+      </div>
+    </div>
+
+    <!-- ======================================================== -->
+    <!-- SECTION 5: HEADER P5 (20 PINS)                           -->
+    <!-- ======================================================== -->
+    <div id="sec-p5" class="schematic-section sec-p5">
+      <div class="section-title">
+        <span>5. Header P5 (20 Pins): Logic Analyzer Probes (PROBE0..19)</span>
+        <span class="badge badge-rose">Direct Ribbon: 20x Logic Probes</span>
+      </div>
+      <div class="section-desc">
+        20-pin female-to-female Dupont ribbon connecting ECP5 internal signals to P2-B pins P39–P58 (200 MSPS circular
+        DMA engine).
+      </div>
+      <div class="svg-wrapper">
+        <svg id="svg-p5" viewBox="0 0 1380 920" width="100%" height="920" xmlns="http://www.w3.org/2000/svg">
+          <rect width="100%" height="100%" fill="url(#grid)" />
+
+          <!-- Source Connector Box: Header P5 (Left) -->
+          <g transform="translate(40, 40)">
+            <rect x="0" y="0" width="300" height="840" rx="6" fill="#1a142e" stroke="#c084fc" stroke-width="2" />
+            <rect x="0" y="0" width="300" height="34" rx="6" fill="#c084fc" />
+            <text x="150" y="23" fill="#000" font-weight="bold" font-size="14" text-anchor="middle">COLORLIGHT HEADER P5
+              (20 PINS)</text>
+            <g id="header-p5-pins"></g>
+          </g>
+
+          <!-- Destination IC Box: Parallax P2-B (Right) -->
+          <g transform="translate(1040, 40)">
+            <rect x="0" y="0" width="300" height="840" rx="6" fill="#0e231b" stroke="#34d399" stroke-width="2" />
+            <rect x="0" y="0" width="300" height="34" rx="6" fill="#34d399" />
+            <text x="150" y="23" fill="#000" font-weight="bold" font-size="14" text-anchor="middle">PARALLAX P2-B (P39 -
+              P58)</text>
+            <g id="p2b-p5-pins"></g>
+          </g>
+
+          <g id="sheet-p5-wiring"></g>
+        </svg>
+      </div>
+    </div>
+
+    <!-- ======================================================== -->
+    <!-- SECTION 6: POWER & COMMON GROUND STAR (7 PINS)           -->
+    <!-- ======================================================== -->
+    <div id="sec-pwr" class="schematic-section sec-pwr">
+      <div class="section-title">
+        <span>6. Power Delivery Network & Common Star Ground Strap</span>
+        <span class="badge badge-rose">5V DC Power Rails & 0V Ground Bonding</span>
+      </div>
+      <div class="section-desc">
+        Dual power rails and common star ground bus preventing ground offset voltage across high-speed digital buses.
+      </div>
+      <div class="svg-wrapper">
+        <svg id="svg-p6" viewBox="0 0 1380 650" width="100%" height="650" xmlns="http://www.w3.org/2000/svg">
+          <rect width="100%" height="100%" fill="url(#grid)" />
+
+          <!-- Power Supply 1 -->
+          <g transform="translate(60, 60)">
+            <rect x="0" y="0" width="220" height="120" rx="6" fill="#241a20" stroke="#f43f5e" stroke-width="2" />
+            <text x="110" y="35" fill="#f43f5e" font-weight="bold" font-size="14" text-anchor="middle">AC/DC ADAPTER
+              1</text>
+            <text x="110" y="65" fill="#fff" font-size="16" font-weight="bold" text-anchor="middle">5.1V @ 3.0A
+              DC</text>
+            <text x="110" y="90" fill="#9ca3af" font-size="12" text-anchor="middle">USB-C Power Output</text>
+          </g>
+
+          <!-- Raspberry Pi 4 Block -->
+          <g transform="translate(420, 60)">
+            <rect x="0" y="0" width="280" height="240" rx="8" fill="#182236" stroke="#f43f5e" stroke-width="2" />
+            <text x="140" y="35" fill="#f43f5e" font-weight="bold" font-size="16" text-anchor="middle">RASPBERRY PI
+              4</text>
+            <text x="140" y="65" fill="#38bdf8" font-size="13" text-anchor="middle">USB VBUS 5V Out (x3 Ports)</text>
+
+            <rect x="20" y="95" width="240" height="35" fill="#111827" stroke="#374151" />
+            <text x="30" y="118" fill="#38bdf8" font-size="12">USB 3.0 Port A ➔ FT232H (5V)</text>
+
+            <rect x="20" y="140" width="240" height="35" fill="#111827" stroke="#374151" />
+            <text x="30" y="163" fill="#38bdf8" font-size="12">USB 3.0 Port B ➔ P2-A (5V VBUS)</text>
+
+            <rect x="20" y="185" width="240" height="35" fill="#111827" stroke="#374151" />
+            <text x="30" y="208" fill="#34d399" font-size="12">USB 2.0 Port C ➔ P2-B (5V VBUS)</text>
+          </g>
+
+          <!-- Power Supply 2 -->
+          <g transform="translate(60, 420)">
+            <rect x="0" y="0" width="220" height="120" rx="6" fill="#261c14" stroke="#fb923c" stroke-width="2" />
+            <text x="110" y="35" fill="#fb923c" font-weight="bold" font-size="14" text-anchor="middle">AC/DC ADAPTER
+              2</text>
+            <text x="110" y="65" fill="#fff" font-size="16" font-weight="bold" text-anchor="middle">5.0V @ 4.0A
+              DC</text>
+            <text x="110" y="90" fill="#9ca3af" font-size="12" text-anchor="middle">5.5x2.1mm Barrel Jack</text>
+          </g>
+
+          <!-- Colorlight Ext Board Power Block -->
+          <g transform="translate(420, 420)">
+            <rect x="0" y="0" width="280" height="150" rx="8" fill="#201538" stroke="#c084fc" stroke-width="2" />
+            <text x="140" y="35" fill="#c084fc" font-weight="bold" font-size="15" text-anchor="middle">COLORLIGHT
+              EXTENSION</text>
+            <text x="140" y="65" fill="#fff" font-size="13" text-anchor="middle">Dual DC Regulators</text>
+            <text x="140" y="95" fill="#38bdf8" font-size="12" text-anchor="middle">Onboard 3.3V LDO ➔ VCCIO (106
+              Pins)</text>
+            <text x="140" y="120" fill="#facc15" font-size="12" text-anchor="middle">Onboard 1.1V LDO ➔ ECP5 Core
+              VCC</text>
+          </g>
+
+          <!-- Common Star Ground Strap Bus (Right side) -->
+          <g transform="translate(860, 60)">
+            <rect x="0" y="0" width="460" height="510" rx="8" fill="#111827" stroke="#9ca3af" stroke-width="2" />
+            <text x="230" y="35" fill="#9ca3af" font-weight="bold" font-size="15" text-anchor="middle">COMMON STAR
+              GROUND REFERENCE (0V)</text>
+
+            <rect x="210" y="70" width="40" height="400" rx="4" fill="#374151" stroke="#9ca3af" stroke-width="2" />
+            <text x="230" y="270" fill="#fff" font-size="14" font-weight="bold" text-anchor="middle"
+              transform="rotate(-90 230 270)">SOLID COPPER BUS BAR</text>
+
+            <circle cx="230" cy="110" r="7" fill="#22c55e" />
+            <text x="190" y="115" fill="#fff" font-size="12" text-anchor="end">Raspberry Pi 4 GND</text>
+            <line x1="20" y1="110" x2="223" y2="110" stroke="#22c55e" stroke-width="2.5" stroke-dasharray="4,4" />
+
+            <circle cx="230" cy="190" r="7" fill="#22c55e" />
+            <text x="190" y="195" fill="#fff" font-size="12" text-anchor="end">Parallax P2-A GND Pin</text>
+            <line x1="20" y1="190" x2="223" y2="190" stroke="#22c55e" stroke-width="2.5" stroke-dasharray="4,4" />
+
+            <circle cx="230" cy="270" r="7" fill="#22c55e" />
+            <text x="190" y="275" fill="#fff" font-size="12" text-anchor="end">Parallax P2-B GND Pin</text>
+            <line x1="20" y1="270" x2="223" y2="270" stroke="#22c55e" stroke-width="2.5" stroke-dasharray="4,4" />
+
+            <circle cx="230" cy="350" r="7" fill="#22c55e" />
+            <text x="190" y="355" fill="#fff" font-size="12" text-anchor="end">FT232H GND Header</text>
+            <line x1="20" y1="350" x2="223" y2="350" stroke="#22c55e" stroke-width="2.5" stroke-dasharray="4,4" />
+
+            <circle cx="230" cy="430" r="7" fill="#22c55e" />
+            <text x="190" y="435" fill="#fff" font-size="12" text-anchor="end">Colorlight Ext GND Bus</text>
+            <line x1="20" y1="430" x2="223" y2="430" stroke="#22c55e" stroke-width="2.5" stroke-dasharray="4,4" />
+          </g>
+
+          <!-- Connecting Lines for Power -->
+          <line x1="280" y1="120" x2="420" y2="120" stroke="#f43f5e" stroke-width="3" />
+          <line x1="280" y1="480" x2="420" y2="480" stroke="#fb923c" stroke-width="3" />
+        </svg>
+      </div>
+    </div>
+  </div>
+
+  <!-- JAVASCRIPT RENDERING MASTER ROUTINE -->
+  <script>
+    // RENDER P1 (28 PINS)
+    (function renderP1() {
+      const p2aContainer = document.getElementById('p2a-pins');
+      const hdrContainer = document.getElementById('header-p1-pins');
+      const wireContainer = document.getElementById('sheet-p1-wiring');
+
+      let p2aHtml = '';
+      let hdrHtml = '';
+      let wireHtml = '';
+
+      const jtag = [
+        { pin: 1, name: "TCK", color: "#fbbf24", srcY: 104, desc: "Test Clock (30MHz)" },
+        { pin: 2, name: "TDI", color: "#fbbf24", srcY: 144, desc: "Test Data In" },
+        { pin: 3, name: "TDO", color: "#fbbf24", srcY: 184, desc: "Test Data Out (ECP5->FT)" },
+        { pin: 4, name: "TMS", color: "#fbbf24", srcY: 224, desc: "Test Mode Select" }
+      ];
+
+      jtag.forEach((j, i) => {
+        const destY = 80 + i * 42;
+        hdrHtml += `
+        <line x1="0" y1="${destY}" x2="15" y2="${destY}" stroke="${j.color}" stroke-width="2"/>
+        <text x="25" y="${destY + 4}" fill="${j.color}" font-size="12" font-weight="bold">Pin ${j.pin}: ${j.name}</text>
+        <text x="280" y="${destY + 4}" fill="#9ca3af" font-size="10" text-anchor="end">${j.desc}</text>
+      `;
+
+        if (j.name === "TDO") {
+          wireHtml += `
+          <path class="wire" d="M 1040 ${destY + 40} L 330 184" fill="none" stroke="${j.color}" stroke-width="2" stroke-dasharray="5,3"/>
+          <polygon points="335,180 330,184 335,188" fill="${j.color}"/>
+        `;
+        } else {
+          const srcY = 104 + i * 40;
+          wireHtml += `
+          <path class="wire" d="M 330 ${srcY} L 600 ${srcY} L 750 ${destY + 40} L 1040 ${destY + 40}" fill="none" stroke="${j.color}" stroke-width="2"/>
+          <polygon points="1035,${destY + 36} 1040,${destY + 40} 1035,${destY + 44}" fill="${j.color}"/>
+        `;
+        }
+      });
+
+      for (let i = 0; i < 16; i++) {
+        const pinNum = i + 5;
+        const p2Pin = i;
+        const yP2 = 50 + i * 40;
+        const yHdr = 250 + i * 40;
+
+        p2aHtml += `
+        <line x1="275" y1="${yP2}" x2="290" y2="${yP2}" stroke="#38bdf8" stroke-width="2"/>
+        <text x="265" y="${yP2 + 4}" fill="#38bdf8" font-size="12" text-anchor="end">Smart Pin P${p2Pin} [1.5kΩ]</text>
+      `;
+
+        hdrHtml += `
+        <line x1="0" y1="${yHdr}" x2="15" y2="${yHdr}" stroke="#38bdf8" stroke-width="2"/>
+        <text x="25" y="${yHdr + 4}" fill="#38bdf8" font-size="12" font-weight="bold">Pin ${pinNum}: SW${i}</text>
+        <text x="280" y="${yHdr + 4}" fill="#9ca3af" font-size="10" text-anchor="end">Slide Switch bit ${i}</text>
+      `;
+
+        const absYP2 = 270 + yP2;
+        const absYHdr = 40 + yHdr;
+
+        wireHtml += `
+        <path class="wire" d="M 330 ${absYP2} L 650 ${absYP2} L 730 ${absYHdr} L 1040 ${absYHdr}" fill="none" stroke="#38bdf8" stroke-width="2"/>
+        <polygon points="1035,${absYHdr - 4} 1040,${absYHdr} 1035,${absYHdr + 4}" fill="#38bdf8"/>
+      `;
+      }
+
+      for (let i = 0; i < 8; i++) {
+        const pinNum = i + 21;
+        const p2Pin = i + 16;
+        const yP2 = 50 + (i + 16) * 40;
+        const yHdr = 250 + (i + 16) * 40;
+
+        p2aHtml += `
+        <line x1="275" y1="${yP2}" x2="290" y2="${yP2}" stroke="#fb7185" stroke-width="2"/>
+        <text x="265" y="${yP2 + 4}" fill="#fb7185" font-size="12" text-anchor="end">Smart Pin P${p2Pin} [1.5kΩ]</text>
+      `;
+
+        hdrHtml += `
+        <line x1="0" y1="${yHdr}" x2="15" y2="${yHdr}" stroke="#fb7185" stroke-width="2"/>
+        <text x="25" y="${yHdr + 4}" fill="#fb7185" font-size="12" font-weight="bold">Pin ${pinNum}: BTN${i}</text>
+        <text x="280" y="${yHdr + 4}" fill="#9ca3af" font-size="10" text-anchor="end">Push Button bit ${i}</text>
+      `;
+
+        const absYP2 = 270 + yP2;
+        const absYHdr = 40 + yHdr;
+
+        wireHtml += `
+        <path class="wire" d="M 330 ${absYP2} L 650 ${absYP2} L 730 ${absYHdr} L 1040 ${absYHdr}" fill="none" stroke="#fb7185" stroke-width="2"/>
+        <polygon points="1035,${absYHdr - 4} 1040,${absYHdr} 1035,${absYHdr + 4}" fill="#fb7185"/>
+      `;
+      }
+
+      p2aContainer.innerHTML = p2aHtml;
+      hdrContainer.innerHTML = hdrHtml;
+      wireContainer.innerHTML = wireHtml;
+    })();
+
+    // RENDER P2 (30 PINS)
+    (function renderP2() {
+      const p2aContainer = document.getElementById('p2a-p2-pins');
+      const hdrContainer = document.getElementById('header-p2-pins');
+      const wireContainer = document.getElementById('sheet-p2-wiring');
+
+      let p2aHtml = '';
+      let hdrHtml = '';
+      let wireHtml = '';
+
+      const p2Signals = [];
+      for (let i = 0; i < 8; i++) p2Signals.push({ name: `MODE[${i}]`, desc: `Mode Select bit ${i}`, color: "#38bdf8" });
+      for (let i = 0; i < 8; i++) p2Signals.push({ name: `DISK_IN[${i}]`, desc: `VirtIO Inbound Bus [${i}]`, color: "#a78bfa" });
+      p2Signals.push({ name: "CLK_EXT", desc: "Clock In (10-50MHz NCO)", color: "#facc15" });
+      p2Signals.push({ name: "RST_N", desc: "SoC Active-Low Master Reset", color: "#f43f5e" });
+      for (let i = 0; i < 12; i++) p2Signals.push({ name: `IN[${i}]`, desc: `User Input channel #${i}`, color: "#34d399" });
+
+      p2Signals.forEach((sig, i) => {
+        const pinNum = i + 1;
+        const p2Pin = i + 24;
+        const y = 50 + i * 40;
+
+        p2aHtml += `
+        <line x1="275" y1="${y}" x2="290" y2="${y}" stroke="${sig.color}" stroke-width="2"/>
+        <text x="265" y="${y + 4}" fill="${sig.color}" font-size="12" text-anchor="end">Smart Pin P${p2Pin} [1.5kΩ]</text>
+      `;
+
+        hdrHtml += `
+        <line x1="0" y1="${y}" x2="15" y2="${y}" stroke="${sig.color}" stroke-width="2"/>
+        <text x="25" y="${y + 4}" fill="${sig.color}" font-size="12" font-weight="bold">Pin ${pinNum}: ${sig.name}</text>
+        <text x="280" y="${y + 4}" fill="#9ca3af" font-size="10" text-anchor="end">${sig.desc}</text>
+      `;
+
+        const absY = 40 + y;
+        wireHtml += `
+        <path class="wire" d="M 330 ${absY} L 1040 ${absY}" fill="none" stroke="${sig.color}" stroke-width="2"/>
+        <polygon points="1035,${absY - 4} 1040,${absY} 1035,${absY + 4}" fill="${sig.color}"/>
+      `;
+      });
+
+      p2aContainer.innerHTML = p2aHtml;
+      hdrContainer.innerHTML = hdrHtml;
+      wireContainer.innerHTML = wireHtml;
+    })();
+
+    // RENDER P3 (24 PINS)
+    (function renderP3() {
+      const hdrContainer = document.getElementById('header-p3-pins');
+      const p2bContainer = document.getElementById('p2b-p3-pins');
+      const wireContainer = document.getElementById('sheet-p3-wiring');
+
+      let hdrHtml = '';
+      let p2bHtml = '';
+      let wireHtml = '';
+
+      const p3Signals = [];
+      for (let i = 0; i < 16; i++) p3Signals.push({ name: `LEDR[${i}]`, desc: `Status LED bit ${i}`, color: "#4ade80" });
+      const segs = ["CA (a)", "CB (b)", "CC (c)", "CD (d)", "CE (e)", "CF (f)", "CG (g)", "DP (dot)"];
+      for (let i = 0; i < 8; i++) p3Signals.push({ name: `HEX_SEG[${i}]`, desc: `Segment ${segs[i]}`, color: "#38bdf8" });
+
+      p3Signals.forEach((sig, i) => {
+        const pinNum = i + 1;
+        const p2Pin = i;
+        const y = 50 + i * 40;
+
+        hdrHtml += `
+        <line x1="285" y1="${y}" x2="300" y2="${y}" stroke="${sig.color}" stroke-width="2"/>
+        <text x="25" y="${y + 4}" fill="${sig.color}" font-size="12" font-weight="bold">Pin ${pinNum}: ${sig.name}</text>
+        <text x="260" y="${y + 4}" fill="#9ca3af" font-size="10" text-anchor="end">${sig.desc}</text>
+      `;
+
+        p2bHtml += `
+        <line x1="0" y1="${y}" x2="15" y2="${y}" stroke="${sig.color}" stroke-width="2"/>
+        <text x="25" y="${y + 4}" fill="${sig.color}" font-size="12">Smart Pin P${p2Pin} (Sampling)</text>
+        <text x="280" y="${y + 4}" fill="#9ca3af" font-size="10" text-anchor="end">&lt;10ns</text>
+      `;
+
+        const absY = 40 + y;
+        wireHtml += `
+        <path class="wire" d="M 340 ${absY} L 1040 ${absY}" fill="none" stroke="${sig.color}" stroke-width="2"/>
+        <polygon points="1035,${absY - 4} 1040,${absY} 1035,${absY + 4}" fill="${sig.color}"/>
+      `;
+      });
+
+      hdrContainer.innerHTML = hdrHtml;
+      p2bContainer.innerHTML = p2bHtml;
+      wireContainer.innerHTML = wireHtml;
+    })();
+
+    // RENDER P4 (15 PINS)
+    (function renderP4() {
+      const hdrContainer = document.getElementById('header-p4-pins');
+      const p2bContainer = document.getElementById('p2b-p4-pins');
+      const wireContainer = document.getElementById('sheet-p4-wiring');
+
+      let hdrHtml = '';
+      let p2bHtml = '';
+      let wireHtml = '';
+
+      const p4Signals = [];
+      for (let i = 0; i < 4; i++) p4Signals.push({ name: `HEX_AN[${i}]`, desc: `7-Seg Anode Digit ${i}`, color: "#facc15", isOut: true });
+      for (let i = 0; i < 8; i++) p4Signals.push({ name: `DISK_OUT[${i}]`, desc: `VirtIO Out Sector byte [${i}]`, color: "#a78bfa", isOut: true });
+      p4Signals.push({ name: "VIRTIO_IRQ", desc: "Disk Storage Interrupt", color: "#f43f5e", isOut: true });
+      p4Signals.push({ name: "RISCV_UART_TX", desc: "Console TX ➔ Zoho Terminal", color: "#38bdf8", isOut: true });
+      p4Signals.push({ name: "RISCV_UART_RX", desc: "Console RX  Zoho Keypress", color: "#34d399", isOut: false });
+
+      p4Signals.forEach((sig, i) => {
+        const pinNum = i + 1;
+        const p2Pin = i + 24;
+        const y = 50 + i * 40;
+
+        hdrHtml += `
+        <line x1="285" y1="${y}" x2="300" y2="${y}" stroke="${sig.color}" stroke-width="2"/>
+        <text x="25" y="${y + 4}" fill="${sig.color}" font-size="12" font-weight="bold">Pin ${pinNum}: ${sig.name}</text>
+        <text x="260" y="${y + 4}" fill="#9ca3af" font-size="10" text-anchor="end">${sig.desc}</text>
+      `;
+
+        p2bHtml += `
+        <line x1="0" y1="${y}" x2="15" y2="${y}" stroke="${sig.color}" stroke-width="2"/>
+        <text x="25" y="${y + 4}" fill="${sig.color}" font-size="12">Smart Pin P${p2Pin} (${sig.isOut ? 'In' : 'Out'})</text>
+      `;
+
+        const absY = 40 + y;
+        if (sig.isOut) {
+          wireHtml += `
+          <path class="wire" d="M 340 ${absY} L 1040 ${absY}" fill="none" stroke="${sig.color}" stroke-width="2"/>
+          <polygon points="1035,${absY - 4} 1040,${absY} 1035,${absY + 4}" fill="${sig.color}"/>
+        `;
+        } else {
+          wireHtml += `
+          <path class="wire" d="M 1040 ${absY} L 340 ${absY}" fill="none" stroke="${sig.color}" stroke-width="2" stroke-dasharray="4,4"/>
+          <polygon points="345,${absY - 4} 340,${absY} 345,${absY + 4}" fill="${sig.color}"/>
+        `;
+        }
+      });
+
+      hdrContainer.innerHTML = hdrHtml;
+      p2bContainer.innerHTML = p2bHtml;
+      wireContainer.innerHTML = wireHtml;
+    })();
+
+    // RENDER P5 (20 PINS)
+    (function renderP5() {
+      const hdrContainer = document.getElementById('header-p5-pins');
+      const p2bContainer = document.getElementById('p2b-p5-pins');
+      const wireContainer = document.getElementById('sheet-p5-wiring');
+
+      let hdrHtml = '';
+      let p2bHtml = '';
+      let wireHtml = '';
+
+      for (let i = 0; i < 20; i++) {
+        const pinNum = i + 1;
+        const p2Pin = i + 39;
+        const y = 50 + i * 39;
+
+        hdrHtml += `
+        <line x1="285" y1="${y}" x2="300" y2="${y}" stroke="#f472b6" stroke-width="2"/>
+        <text x="25" y="${y + 4}" fill="#f472b6" font-size="12" font-weight="bold">Pin ${pinNum}: PROBE[${i}]</text>
+        <text x="260" y="${y + 4}" fill="#9ca3af" font-size="10" text-anchor="end">Logic Probe Channel #${i}</text>
+      `;
+
+        p2bHtml += `
+        <line x1="0" y1="${y}" x2="15" y2="${y}" stroke="#f472b6" stroke-width="2"/>
+        <text x="25" y="${y + 4}" fill="#f472b6" font-size="12">Smart Pin P${p2Pin} (200MSPS DMA)</text>
+      `;
+
+        const absY = 40 + y;
+        wireHtml += `
+        <path class="wire" d="M 340 ${absY} L 1040 ${absY}" fill="none" stroke="#f472b6" stroke-width="2"/>
+        <polygon points="1035,${absY - 4} 1040,${absY} 1035,${absY + 4}" fill="#f472b6"/>
+      `;
+      }
+
+      hdrContainer.innerHTML = hdrHtml;
+      p2bContainer.innerHTML = p2bHtml;
+      wireContainer.innerHTML = wireHtml;
+    })();
+  </script>
+
+</body>
+
+</html>

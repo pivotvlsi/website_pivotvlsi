@@ -1,0 +1,658 @@
+<mxfile host="65bd71144e">
+    <diagram id="fpga-online-api-sequence" name="Sequential API Workflow Diagram">
+        <mxGraphModel dx="369" dy="482" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1654" pageHeight="1850" math="0" shadow="0">
+            <root>
+                <mxCell id="0"/>
+                <mxCell id="1" parent="0"/>
+                <mxCell id="title" value="&lt;b style=&quot;font-size:22px;&quot;&gt;FPGA ONLINE PLATFORM - REST API &amp;amp; HARDWARE EXECUTION SEQUENCE&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:13px; color:#94a3b8;&quot;&gt;Explicit REST API Endpoints: Session Connect -&gt; POST /api/flash -&gt; POST /api/io/pin -&gt; GET /api/io/status -&gt; POST /api/io/stream&lt;/span&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#0f172a;strokeColor=#334155;fontColor=#f8fafc;align=center;" parent="1" vertex="1">
+                    <mxGeometry x="50" y="30" width="1550" height="70" as="geometry"/>
+                </mxCell>
+                <mxCell id="part_user" value="&lt;b style=&quot;font-size:15px; color:#c084fc;&quot;&gt;1. STUDENT CLIENT&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:11px; color:#94a3b8;&quot;&gt;Browser / Web Portal&lt;/span&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#1e1b4b;strokeColor=#a855f7;fontColor=#ffffff;" parent="1" vertex="1">
+                    <mxGeometry x="60" y="130" width="180" height="60" as="geometry"/>
+                </mxCell>
+                <mxCell id="part_zoho" value="&lt;b style=&quot;font-size:15px; color:#38bdf8;&quot;&gt;2. ZOHO ASSIST API&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:11px; color:#94a3b8;&quot;&gt;assist.zoho.com/api/v2&lt;/span&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#0c4a6e;strokeColor=#0284c7;fontColor=#ffffff;" parent="1" vertex="1">
+                    <mxGeometry x="340" y="130" width="180" height="60" as="geometry"/>
+                </mxCell>
+                <mxCell id="part_pi_api" value="&lt;b style=&quot;font-size:15px; color:#4ade80;&quot;&gt;3. PI REST API SERVER&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:11px; color:#94a3b8;&quot;&gt;FastAPI / Flask (:5000)&lt;/span&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#064e3b;strokeColor=#10b981;fontColor=#ffffff;" parent="1" vertex="1">
+                    <mxGeometry x="630" y="130" width="200" height="60" as="geometry"/>
+                </mxCell>
+                <mxCell id="part_flasher" value="&lt;b style=&quot;font-size:15px; color:#f97316;&quot;&gt;4. FLASHER DAEMON&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:11px; color:#94a3b8;&quot;&gt;openFPGALoader (JTAG)&lt;/span&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#431407;strokeColor=#f97316;fontColor=#ffffff;" parent="1" vertex="1">
+                    <mxGeometry x="940" y="130" width="180" height="60" as="geometry"/>
+                </mxCell>
+                <mxCell id="part_p2" value="&lt;b style=&quot;font-size:15px; color:#facc15;&quot;&gt;5. PARALLAX P2&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:11px; color:#94a3b8;&quot;&gt;Co-Processor (2 Mbps)&lt;/span&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#713f12;strokeColor=#eab308;fontColor=#ffffff;" parent="1" vertex="1">
+                    <mxGeometry x="1220" y="130" width="180" height="60" as="geometry"/>
+                </mxCell>
+                <mxCell id="part_fpga" value="&lt;b style=&quot;font-size:15px; color:#22d3ee;&quot;&gt;6. LATTICE FPGA&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:11px; color:#94a3b8;&quot;&gt;Hardware Under Test&lt;/span&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#164e63;strokeColor=#06b6d4;fontColor=#ffffff;" parent="1" vertex="1">
+                    <mxGeometry x="1470" y="130" width="130" height="60" as="geometry"/>
+                </mxCell>
+                <mxCell id="line_user" value="" style="endArrow=none;dashed=1;html=1;strokeColor=#475569;strokeWidth=2;" parent="1" edge="1">
+                    <mxGeometry width="50" height="50" relative="1" as="geometry">
+                        <mxPoint x="150" y="1750" as="sourcePoint"/>
+                        <mxPoint x="150" y="190" as="targetPoint"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="line_zoho" value="" style="endArrow=none;dashed=1;html=1;strokeColor=#475569;strokeWidth=2;" parent="1" edge="1">
+                    <mxGeometry width="50" height="50" relative="1" as="geometry">
+                        <mxPoint x="430" y="1750" as="sourcePoint"/>
+                        <mxPoint x="430" y="190" as="targetPoint"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="line_pi_api" value="" style="endArrow=none;dashed=1;html=1;strokeColor=#475569;strokeWidth=2;" parent="1" edge="1">
+                    <mxGeometry width="50" height="50" relative="1" as="geometry">
+                        <mxPoint x="730" y="1750" as="sourcePoint"/>
+                        <mxPoint x="730" y="190" as="targetPoint"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="line_flasher" value="" style="endArrow=none;dashed=1;html=1;strokeColor=#475569;strokeWidth=2;" parent="1" edge="1">
+                    <mxGeometry width="50" height="50" relative="1" as="geometry">
+                        <mxPoint x="1030" y="1750" as="sourcePoint"/>
+                        <mxPoint x="1030" y="190" as="targetPoint"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="line_p2" value="" style="endArrow=none;dashed=1;html=1;strokeColor=#475569;strokeWidth=2;" parent="1" edge="1">
+                    <mxGeometry width="50" height="50" relative="1" as="geometry">
+                        <mxPoint x="1310" y="1750" as="sourcePoint"/>
+                        <mxPoint x="1310" y="190" as="targetPoint"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="line_fpga" value="" style="endArrow=none;dashed=1;html=1;strokeColor=#475569;strokeWidth=2;" parent="1" edge="1">
+                    <mxGeometry width="50" height="50" relative="1" as="geometry">
+                        <mxPoint x="1535" y="1750" as="sourcePoint"/>
+                        <mxPoint x="1535" y="190" as="targetPoint"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="sec1_box" value="PHASE 1: SESSION CREATION &amp;amp; REMOTE DESKTOP / TERMINAL API" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#1e293b;strokeColor=#3b82f6;fontColor=#93c5fd;fontStyle=1;align=left;spacingLeft=15;" parent="1" vertex="1">
+                    <mxGeometry x="60" y="215" width="1540" height="30" as="geometry"/>
+                </mxCell>
+                <mxCell id="msg1_1" value="1. POST /api/v2/unattended/{device_id}/connect (Auth Token)" style="html=1;verticalAlign=bottom;endArrow=block;edgeStyle=elbowEdgeStyle;elbow=vertical;rounded=0;strokeColor=#c084fc;strokeWidth=2;fontColor=#c084fc;fontStyle=1;" parent="1" edge="1">
+                    <mxGeometry relative="1" as="geometry">
+                        <mxPoint x="150" y="270" as="sourcePoint"/>
+                        <mxPoint x="430" y="270" as="targetPoint"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="msg1_2" value="2. 200 OK: { &quot;session_key&quot;: &quot;608821&quot;, &quot;technician_uri&quot;: &quot;https://assist.zoho.com/assist-start?...&quot; }" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;endSize=8;edgeStyle=elbowEdgeStyle;elbow=vertical;rounded=0;strokeColor=#38bdf8;strokeWidth=2;fontColor=#38bdf8;fontStyle=1;" parent="1" edge="1">
+                    <mxGeometry relative="1" as="geometry">
+                        <mxPoint x="430" y="310" as="sourcePoint"/>
+                        <mxPoint x="150" y="310" as="targetPoint"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="msg1_3" value="3. Embeds technician_uri in iFrame -&gt; Connects to Pi remote desktop &amp;amp; hardware terminal" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;endSize=8;edgeStyle=elbowEdgeStyle;elbow=vertical;rounded=0;strokeColor=#22d3ee;strokeWidth=2;fontColor=#22d3ee;" parent="1" edge="1">
+                    <mxGeometry relative="1" as="geometry">
+                        <mxPoint x="430" y="350" as="sourcePoint"/>
+                        <mxPoint x="150" y="350" as="targetPoint"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="sec2_box" value="PHASE 2: BITSTREAM FLASHING API (POST /api/flash)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#1e293b;strokeColor=#f97316;fontColor=#fdba74;fontStyle=1;align=left;spacingLeft=15;" parent="1" vertex="1">
+                    <mxGeometry x="60" y="400" width="1540" height="30" as="geometry"/>
+                </mxCell>
+                <mxCell id="msg2_1" value="4. POST /api/flash (multipart/form-data: file=user_design.bit, board=&quot;ecp5_5g&quot;)" style="html=1;verticalAlign=bottom;endArrow=block;edgeStyle=elbowEdgeStyle;elbow=vertical;rounded=0;strokeColor=#c084fc;strokeWidth=2;fontColor=#c084fc;fontStyle=1;" parent="1" edge="1">
+                    <mxGeometry relative="1" as="geometry">
+                        <mxPoint x="150" y="455" as="sourcePoint"/>
+                        <mxPoint x="730" y="455" as="targetPoint"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="msg2_2" value="5. Subprocess exec: openFPGALoader --board ecp5_5g /tmp/user_design.bit" style="html=1;verticalAlign=bottom;endArrow=block;edgeStyle=elbowEdgeStyle;elbow=vertical;rounded=0;strokeColor=#f97316;strokeWidth=2;fontColor=#f97316;fontStyle=1;" parent="1" edge="1">
+                    <mxGeometry relative="1" as="geometry">
+                        <mxPoint x="730" y="495" as="sourcePoint"/>
+                        <mxPoint x="1030" y="495" as="targetPoint"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="msg2_3" value="6. JTAG bitstream configuration via FTDI SPI" style="html=1;verticalAlign=bottom;endArrow=block;edgeStyle=elbowEdgeStyle;elbow=vertical;rounded=0;strokeColor=#f97316;strokeWidth=2;fontColor=#f97316;fontStyle=1;" parent="1" edge="1">
+                    <mxGeometry relative="1" as="geometry">
+                        <mxPoint x="1030" y="535" as="sourcePoint"/>
+                        <mxPoint x="1535" y="535" as="targetPoint"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="msg2_4" value="7. FPGA asserts DONE = HIGH" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;endSize=8;edgeStyle=elbowEdgeStyle;elbow=vertical;rounded=0;strokeColor=#4ade80;strokeWidth=2;fontColor=#4ade80;fontStyle=1;" parent="1" edge="1">
+                    <mxGeometry relative="1" as="geometry">
+                        <mxPoint x="1535" y="570" as="sourcePoint"/>
+                        <mxPoint x="1030" y="570" as="targetPoint"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="msg2_5" value="8. Process returncode: 0, stdout: &quot;Done in 1.42s&quot;" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;endSize=8;edgeStyle=elbowEdgeStyle;elbow=vertical;rounded=0;strokeColor=#4ade80;strokeWidth=2;fontColor=#4ade80;" parent="1" edge="1">
+                    <mxGeometry relative="1" as="geometry">
+                        <mxPoint x="1030" y="605" as="sourcePoint"/>
+                        <mxPoint x="730" y="605" as="targetPoint"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="msg2_6" value="9. 200 OK: { &quot;status&quot;: &quot;success&quot;, &quot;board&quot;: &quot;ecp5_5g&quot;, &quot;duration_sec&quot;: 1.42, &quot;done&quot;: true }" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;endSize=8;edgeStyle=elbowEdgeStyle;elbow=vertical;rounded=0;strokeColor=#4ade80;strokeWidth=2;fontColor=#4ade80;fontStyle=1;" parent="1" edge="1">
+                    <mxGeometry relative="1" as="geometry">
+                        <mxPoint x="730" y="645" as="sourcePoint"/>
+                        <mxPoint x="150" y="645" as="targetPoint"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="sec3_box" value="PHASE 3: FEEDING INPUTS API (POST /api/io/pin)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#1e293b;strokeColor=#eab308;fontColor=#fef08a;fontStyle=1;align=left;spacingLeft=15;" parent="1" vertex="1">
+                    <mxGeometry x="60" y="690" width="1540" height="30" as="geometry"/>
+                </mxCell>
+                <mxCell id="msg3_1" value="10. POST /api/io/pin { &quot;pin&quot;: 2, &quot;value&quot;: 1, &quot;mode&quot;: &quot;SWITCH&quot; }" style="html=1;verticalAlign=bottom;endArrow=block;edgeStyle=elbowEdgeStyle;elbow=vertical;rounded=0;strokeColor=#c084fc;strokeWidth=2;fontColor=#c084fc;fontStyle=1;" parent="1" edge="1">
+                    <mxGeometry relative="1" as="geometry">
+                        <mxPoint x="150" y="745" as="sourcePoint"/>
+                        <mxPoint x="730" y="745" as="targetPoint"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="msg3_2" value="11. ser.write(bytes([0xAA, 0x01, 0x02, 0x01])) over USB @ 2 Mbps (&lt; 15 µs)" style="html=1;verticalAlign=bottom;endArrow=block;edgeStyle=elbowEdgeStyle;elbow=vertical;rounded=0;strokeColor=#38bdf8;strokeWidth=2;fontColor=#38bdf8;fontStyle=1;" parent="1" edge="1">
+                    <mxGeometry relative="1" as="geometry">
+                        <mxPoint x="730" y="785" as="sourcePoint"/>
+                        <mxPoint x="1310" y="785" as="targetPoint"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="msg3_3" value="12. P2 Cog 1 drives PMOD Pin P2 = 3.3V (1.5k current protection)" style="html=1;verticalAlign=bottom;endArrow=block;edgeStyle=elbowEdgeStyle;elbow=vertical;rounded=0;strokeColor=#facc15;strokeWidth=2;fontColor=#facc15;fontStyle=1;" parent="1" edge="1">
+                    <mxGeometry relative="1" as="geometry">
+                        <mxPoint x="1310" y="825" as="sourcePoint"/>
+                        <mxPoint x="1535" y="825" as="targetPoint"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="msg3_4" value="13. P2 returns ACK: [0xAA, 0x06, 0x02, 0x01]" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;endSize=8;edgeStyle=elbowEdgeStyle;elbow=vertical;rounded=0;strokeColor=#facc15;strokeWidth=2;fontColor=#facc15;" parent="1" edge="1">
+                    <mxGeometry relative="1" as="geometry">
+                        <mxPoint x="1310" y="860" as="sourcePoint"/>
+                        <mxPoint x="730" y="860" as="targetPoint"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="msg3_5" value="14. 200 OK: { &quot;status&quot;: &quot;success&quot;, &quot;pin&quot;: 2, &quot;driven_voltage&quot;: &quot;3.3V&quot;, &quot;latency_us&quot;: 18 }" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;endSize=8;edgeStyle=elbowEdgeStyle;elbow=vertical;rounded=0;strokeColor=#4ade80;strokeWidth=2;fontColor=#4ade80;fontStyle=1;" parent="1" edge="1">
+                    <mxGeometry relative="1" as="geometry">
+                        <mxPoint x="730" y="895" as="sourcePoint"/>
+                        <mxPoint x="150" y="895" as="targetPoint"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="sec4_box" value="PHASE 4: GETTING OUTPUTS API (GET /api/io/status OR Server-Sent Events /api/io/events)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#1e293b;strokeColor=#10b981;fontColor=#a7f3d0;fontStyle=1;align=left;spacingLeft=15;" parent="1" vertex="1">
+                    <mxGeometry x="60" y="945" width="1540" height="30" as="geometry"/>
+                </mxCell>
+                <mxCell id="msg4_1" value="15. FPGA logic evaluates: asserts Output PMOD pin LED[2] = 3.3V &amp;amp; DATA_READY = 1" style="html=1;verticalAlign=bottom;endArrow=block;edgeStyle=elbowEdgeStyle;elbow=vertical;rounded=0;strokeColor=#22d3ee;strokeWidth=2;fontColor=#22d3ee;fontStyle=1;" parent="1" edge="1">
+                    <mxGeometry relative="1" as="geometry">
+                        <mxPoint x="1535" y="1000" as="sourcePoint"/>
+                        <mxPoint x="1310" y="1000" as="targetPoint"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="msg4_2" value="16. P2 Cog 3 samples change in &lt; 10 ns -&gt; streams to Pi: [0xBB, 0x04, 0x5B, 0x41]" style="html=1;verticalAlign=bottom;endArrow=block;edgeStyle=elbowEdgeStyle;elbow=vertical;rounded=0;strokeColor=#facc15;strokeWidth=2;fontColor=#facc15;fontStyle=1;" parent="1" edge="1">
+                    <mxGeometry relative="1" as="geometry">
+                        <mxPoint x="1310" y="1040" as="sourcePoint"/>
+                        <mxPoint x="730" y="1040" as="targetPoint"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="msg4_3" value="17. GET /api/io/status (or real-time SSE stream /api/io/events)" style="html=1;verticalAlign=bottom;endArrow=block;edgeStyle=elbowEdgeStyle;elbow=vertical;rounded=0;strokeColor=#c084fc;strokeWidth=2;fontColor=#c084fc;fontStyle=1;" parent="1" edge="1">
+                    <mxGeometry relative="1" as="geometry">
+                        <mxPoint x="150" y="1085" as="sourcePoint"/>
+                        <mxPoint x="730" y="1085" as="targetPoint"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="msg4_4" value="18. 200 OK: { &quot;leds&quot;: [0,0,1,0,0,0,0,0], &quot;seven_seg&quot;: &quot;2&quot;, &quot;uart_rx&quot;: &quot;A&quot;, &quot;timestamp&quot;: 1773738821.05 }" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;endSize=8;edgeStyle=elbowEdgeStyle;elbow=vertical;rounded=0;strokeColor=#4ade80;strokeWidth=2;fontColor=#4ade80;fontStyle=1;" parent="1" edge="1">
+                    <mxGeometry relative="1" as="geometry">
+                        <mxPoint x="730" y="1125" as="sourcePoint"/>
+                        <mxPoint x="150" y="1125" as="targetPoint"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="msg4_5" value="19. Telemetry Verification: GUI virtual LEDs update in real time via P2 sampled status" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;endSize=8;edgeStyle=elbowEdgeStyle;elbow=vertical;rounded=0;strokeColor=#22d3ee;strokeWidth=2;fontColor=#22d3ee;" parent="1" edge="1">
+                    <mxGeometry relative="1" as="geometry">
+                        <mxPoint x="1535" y="1165" as="sourcePoint"/>
+                        <mxPoint x="150" y="1165" as="targetPoint"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="sec5_box" value="PHASE 5: FILE STREAMING &amp;amp; DOWNLOAD API (POST /api/io/stream &amp;amp; GET /api/io/download)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#1e293b;strokeColor=#a855f7;fontColor=#e9d5ff;fontStyle=1;align=left;spacingLeft=15;" parent="1" vertex="1">
+                    <mxGeometry x="60" y="1215" width="1540" height="30" as="geometry"/>
+                </mxCell>
+                <mxCell id="msg5_1" value="20. POST /api/io/stream (multipart: file=input.bmp, mode=&quot;BURST&quot;, clock_mhz=10)" style="html=1;verticalAlign=bottom;endArrow=block;edgeStyle=elbowEdgeStyle;elbow=vertical;rounded=0;strokeColor=#c084fc;strokeWidth=2;fontColor=#c084fc;fontStyle=1;" parent="1" edge="1">
+                    <mxGeometry relative="1" as="geometry">
+                        <mxPoint x="150" y="1270" as="sourcePoint"/>
+                        <mxPoint x="730" y="1270" as="targetPoint"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="msg5_2" value="21. Streams 1KB chunks over USB to P2 Hub RAM buffer @ 12 Mbps" style="html=1;verticalAlign=bottom;endArrow=block;edgeStyle=elbowEdgeStyle;elbow=vertical;rounded=0;strokeColor=#38bdf8;strokeWidth=2;fontColor=#38bdf8;fontStyle=1;" parent="1" edge="1">
+                    <mxGeometry relative="1" as="geometry">
+                        <mxPoint x="730" y="1310" as="sourcePoint"/>
+                        <mxPoint x="1310" y="1310" as="targetPoint"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="msg5_3" value="22. P2 Cog 1 drives 8-bit bus + pulses Write CLK into Lattice FPGA BRAM/FIFO" style="html=1;verticalAlign=bottom;endArrow=block;edgeStyle=elbowEdgeStyle;elbow=vertical;rounded=0;strokeColor=#facc15;strokeWidth=2;fontColor=#facc15;fontStyle=1;" parent="1" edge="1">
+                    <mxGeometry relative="1" as="geometry">
+                        <mxPoint x="1310" y="1350" as="sourcePoint"/>
+                        <mxPoint x="1535" y="1350" as="targetPoint"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="msg5_4" value="23. FPGA accelerator completes computation -&gt; raises DATA_READY" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;endSize=8;edgeStyle=elbowEdgeStyle;elbow=vertical;rounded=0;strokeColor=#22d3ee;strokeWidth=2;fontColor=#22d3ee;" parent="1" edge="1">
+                    <mxGeometry relative="1" as="geometry">
+                        <mxPoint x="1535" y="1390" as="sourcePoint"/>
+                        <mxPoint x="1310" y="1390" as="targetPoint"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="msg5_5" value="24. P2 pulses RD_CLK to drain FPGA Output FIFO and streams result bytes over USB to Pi" style="html=1;verticalAlign=bottom;endArrow=block;edgeStyle=elbowEdgeStyle;elbow=vertical;rounded=0;strokeColor=#facc15;strokeWidth=2;fontColor=#facc15;fontStyle=1;" parent="1" edge="1">
+                    <mxGeometry relative="1" as="geometry">
+                        <mxPoint x="1310" y="1430" as="sourcePoint"/>
+                        <mxPoint x="730" y="1430" as="targetPoint"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="msg5_6" value="25. 200 OK: { &quot;status&quot;: &quot;completed&quot;, &quot;bytes_processed&quot;: 65536, &quot;download_url&quot;: &quot;/api/io/download/output.bmp&quot; }" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;endSize=8;edgeStyle=elbowEdgeStyle;elbow=vertical;rounded=0;strokeColor=#4ade80;strokeWidth=2;fontColor=#4ade80;fontStyle=1;" parent="1" edge="1">
+                    <mxGeometry relative="1" as="geometry">
+                        <mxPoint x="730" y="1475" as="sourcePoint"/>
+                        <mxPoint x="150" y="1475" as="targetPoint"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="msg5_7" value="26. GET /api/io/download/output.bmp (Binary download of processed image / results)" style="html=1;verticalAlign=bottom;endArrow=block;edgeStyle=elbowEdgeStyle;elbow=vertical;rounded=0;strokeColor=#c084fc;strokeWidth=2;fontColor=#c084fc;fontStyle=1;" parent="1" edge="1">
+                    <mxGeometry relative="1" as="geometry">
+                        <mxPoint x="150" y="1520" as="sourcePoint"/>
+                        <mxPoint x="730" y="1520" as="targetPoint"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="msg5_8" value="27. 200 OK (Content-Type: image/bmp, payload bytes) -&gt; Saved to student's PC" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;endSize=8;edgeStyle=elbowEdgeStyle;elbow=vertical;rounded=0;strokeColor=#4ade80;strokeWidth=2;fontColor=#4ade80;fontStyle=1;" parent="1" edge="1">
+                    <mxGeometry relative="1" as="geometry">
+                        <mxPoint x="730" y="1560" as="sourcePoint"/>
+                        <mxPoint x="150" y="1560" as="targetPoint"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="summary_card" value="&lt;b style=&quot;color:#facc15;&quot;&gt;REST API REFERENCE SUMMARY:&lt;/b&gt;&lt;br&gt;&lt;b&gt;1. Flash Bitstream:&lt;/b&gt; POST /api/flash &amp;nbsp;|&amp;nbsp; &lt;b&gt;2. Drive Pin:&lt;/b&gt; POST /api/io/pin {&quot;pin&quot;:2, &quot;value&quot;:1} &amp;nbsp;|&amp;nbsp; &lt;b&gt;3. Read Output:&lt;/b&gt; GET /api/io/status (or SSE: /api/io/events)&lt;br&gt;&lt;b&gt;4. Stream File:&lt;/b&gt; POST /api/io/stream &amp;nbsp;|&amp;nbsp; &lt;b&gt;5. Download Output:&lt;/b&gt; GET /api/io/download/{filename} " style="shape=note;whiteSpace=wrap;html=1;backgroundOutline=1;darkOpacity=0.05;fillColor=#1e293b;strokeColor=#64748b;fontColor=#f8fafc;fontSize=12;align=left;spacingLeft=10;" parent="1" vertex="1">
+                    <mxGeometry x="60" y="1610" width="1540" height="70" as="geometry"/>
+                </mxCell>
+            </root>
+        </mxGraphModel>
+    </diagram>
+    <diagram id="riscv-remote-os-sequence" name="RISC-V Remote OS Architecture">
+        <mxGraphModel dx="369" dy="482" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1654" pageHeight="1850" background="#ffffff" math="0" shadow="0">
+            <root>
+                <mxCell id="r0"/>
+                <mxCell id="r1" parent="r0"/>
+                <mxCell id="rtitle" value="&lt;b style=&quot;font-size:22px;&quot;&gt;REMOTE OS EXECUTION ON RISC-V SOFT-CORE (LATTICE FPGA)&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:13px; color:#94a3b8;&quot;&gt;Architecture: Remote User Console &lt;--&gt; Zoho / WebSSH &lt;--&gt; Raspberry Pi (Virtual Disk &amp;amp; Network Server) &lt;--&gt; Parallax P2 Bridge &lt;--&gt; RISC-V Core &amp;amp; DDR RAM&lt;/span&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#0f172a;strokeColor=#334155;fontColor=#f8fafc;align=center;" parent="r1" vertex="1">
+                    <mxGeometry x="50" y="30" width="1550" height="70" as="geometry"/>
+                </mxCell>
+                <mxCell id="rpart_user" value="&lt;b style=&quot;font-size:15px; color:#c084fc;&quot;&gt;1. REMOTE USER&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:11px; color:#94a3b8;&quot;&gt;Web SSH / Serial Terminal&lt;/span&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#1e1b4b;strokeColor=#a855f7;fontColor=#ffffff;" parent="r1" vertex="1">
+                    <mxGeometry x="60" y="130" width="180" height="60" as="geometry"/>
+                </mxCell>
+                <mxCell id="rpart_zoho" value="&lt;b style=&quot;font-size:15px; color:#38bdf8;&quot;&gt;2. ZOHO / WEB GATEWAY&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:11px; color:#94a3b8;&quot;&gt;Encrypted Tunnel / WebRTC&lt;/span&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#0c4a6e;strokeColor=#0284c7;fontColor=#ffffff;" parent="r1" vertex="1">
+                    <mxGeometry x="340" y="130" width="180" height="60" as="geometry"/>
+                </mxCell>
+                <mxCell id="rpart_pi" value="&lt;b style=&quot;font-size:15px; color:#4ade80;&quot;&gt;3. RASPBERRY PI (HOST)&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:11px; color:#94a3b8;&quot;&gt;VirtIO Disk / Net Server&lt;/span&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#064e3b;strokeColor=#10b981;fontColor=#ffffff;" parent="r1" vertex="1">
+                    <mxGeometry x="630" y="130" width="200" height="60" as="geometry"/>
+                </mxCell>
+                <mxCell id="rpart_p2" value="&lt;b style=&quot;font-size:15px; color:#facc15;&quot;&gt;4. PARALLAX P2 BRIDGE&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:11px; color:#94a3b8;&quot;&gt;Smart Pin Bus &amp;amp; JTAG Server&lt;/span&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#713f12;strokeColor=#eab308;fontColor=#ffffff;" parent="r1" vertex="1">
+                    <mxGeometry x="930" y="130" width="200" height="60" as="geometry"/>
+                </mxCell>
+                <mxCell id="rpart_fpga_soc" value="&lt;b style=&quot;font-size:15px; color:#22d3ee;&quot;&gt;5. RISC-V SoC (FPGA)&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:11px; color:#94a3b8;&quot;&gt;VexRiscv / LiteX SoC&lt;/span&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#164e63;strokeColor=#06b6d4;fontColor=#ffffff;" parent="r1" vertex="1">
+                    <mxGeometry x="1220" y="130" width="190" height="60" as="geometry"/>
+                </mxCell>
+                <mxCell id="rpart_mem" value="&lt;b style=&quot;font-size:15px; color:#f97316;&quot;&gt;6. DDR3 RAM &amp;amp; PERIPH&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:11px; color:#94a3b8;&quot;&gt;SDRAM / Timer / UART&lt;/span&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#431407;strokeColor=#f97316;fontColor=#ffffff;" parent="r1" vertex="1">
+                    <mxGeometry x="1460" y="130" width="140" height="60" as="geometry"/>
+                </mxCell>
+                <mxCell id="rline_user" value="" style="endArrow=none;dashed=1;html=1;strokeColor=#475569;strokeWidth=2;" parent="r1" edge="1">
+                    <mxGeometry width="50" height="50" relative="1" as="geometry">
+                        <mxPoint x="150" y="1750" as="sourcePoint"/>
+                        <mxPoint x="150" y="190" as="targetPoint"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="rline_zoho" value="" style="endArrow=none;dashed=1;html=1;strokeColor=#475569;strokeWidth=2;" parent="r1" edge="1">
+                    <mxGeometry width="50" height="50" relative="1" as="geometry">
+                        <mxPoint x="430" y="1750" as="sourcePoint"/>
+                        <mxPoint x="430" y="190" as="targetPoint"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="rline_pi" value="" style="endArrow=none;dashed=1;html=1;strokeColor=#475569;strokeWidth=2;" parent="r1" edge="1">
+                    <mxGeometry width="50" height="50" relative="1" as="geometry">
+                        <mxPoint x="730" y="1750" as="sourcePoint"/>
+                        <mxPoint x="730" y="190" as="targetPoint"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="rline_p2" value="" style="endArrow=none;dashed=1;html=1;strokeColor=#475569;strokeWidth=2;" parent="r1" edge="1">
+                    <mxGeometry width="50" height="50" relative="1" as="geometry">
+                        <mxPoint x="1030" y="1750" as="sourcePoint"/>
+                        <mxPoint x="1030" y="190" as="targetPoint"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="rline_fpga" value="" style="endArrow=none;dashed=1;html=1;strokeColor=#475569;strokeWidth=2;" parent="r1" edge="1">
+                    <mxGeometry width="50" height="50" relative="1" as="geometry">
+                        <mxPoint x="1315" y="1750" as="sourcePoint"/>
+                        <mxPoint x="1315" y="190" as="targetPoint"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="rline_mem" value="" style="endArrow=none;dashed=1;html=1;strokeColor=#475569;strokeWidth=2;" parent="r1" edge="1">
+                    <mxGeometry width="50" height="50" relative="1" as="geometry">
+                        <mxPoint x="1530" y="1750" as="sourcePoint"/>
+                        <mxPoint x="1530" y="190" as="targetPoint"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="rsec1_box" value="PHASE 1: FLASHING RISC-V SoC BITSTREAM &amp;amp; FIRMWARE (LiteX / VexRiscv / OpenSBI)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#1e293b;strokeColor=#3b82f6;fontColor=#93c5fd;fontStyle=1;align=left;spacingLeft=15;" parent="r1" vertex="1">
+                    <mxGeometry x="60" y="215" width="1540" height="30" as="geometry"/>
+                </mxCell>
+                <mxCell id="rmsg1_1" value="1. User initiates Boot: POST /api/riscv/flash { &quot;soc_bit&quot;: &quot;riscv_litex.bit&quot;, &quot;bios&quot;: &quot;opensbi.bin&quot; }" style="html=1;verticalAlign=bottom;endArrow=block;edgeStyle=elbowEdgeStyle;elbow=vertical;rounded=0;strokeColor=#c084fc;strokeWidth=2;fontColor=#c084fc;fontStyle=1;" parent="r1" edge="1">
+                    <mxGeometry relative="1" as="geometry">
+                        <mxPoint x="150" y="270" as="sourcePoint"/>
+                        <mxPoint x="730" y="270" as="targetPoint"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="rmsg1_2" value="2. Pi runs openFPGALoader: configures Lattice FPGA with RV32IMA / RV64GC soft-core" style="html=1;verticalAlign=bottom;endArrow=block;edgeStyle=elbowEdgeStyle;elbow=vertical;rounded=0;strokeColor=#f97316;strokeWidth=2;fontColor=#f97316;fontStyle=1;" parent="r1" edge="1">
+                    <mxGeometry relative="1" as="geometry">
+                        <mxPoint x="730" y="310" as="sourcePoint"/>
+                        <mxPoint x="1315" y="310" as="targetPoint"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="rmsg1_3" value="3. RISC-V SoC initializes internal Wishbone / AXI interconnect &amp;amp; DDR3 Memory Controller" style="html=1;verticalAlign=bottom;endArrow=block;edgeStyle=elbowEdgeStyle;elbow=vertical;rounded=0;strokeColor=#22d3ee;strokeWidth=2;fontColor=#22d3ee;fontStyle=1;" parent="r1" edge="1">
+                    <mxGeometry relative="1" as="geometry">
+                        <mxPoint x="1315" y="350" as="sourcePoint"/>
+                        <mxPoint x="1530" y="350" as="targetPoint"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="rmsg1_4" value="4. DDR3 Calibration Successful (64MB - 1GB RAM Ready at 0x40000000)" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;endSize=8;edgeStyle=elbowEdgeStyle;elbow=vertical;rounded=0;strokeColor=#4ade80;strokeWidth=2;fontColor=#4ade80;fontStyle=1;" parent="r1" edge="1">
+                    <mxGeometry relative="1" as="geometry">
+                        <mxPoint x="1530" y="380" as="sourcePoint"/>
+                        <mxPoint x="1315" y="380" as="targetPoint"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="rsec2_box" value="PHASE 2: OS KERNEL (Linux Image / FreeRTOS / Zephyr) STREAMING INTO DDR RAM" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#1e293b;strokeColor=#f97316;fontColor=#fdba74;fontStyle=1;align=left;spacingLeft=15;" parent="r1" vertex="1">
+                    <mxGeometry x="60" y="420" width="1540" height="30" as="geometry"/>
+                </mxCell>
+                <mxCell id="rmsg2_1" value="5. Pi OS Daemon loads Linux Kernel (Image / vmlinux) &amp;amp; Device Tree (.dtb) into memory" style="html=1;verticalAlign=bottom;endArrow=none;strokeColor=#4ade80;strokeWidth=2;fontColor=#4ade80;fontStyle=1;" parent="r1" edge="1">
+                    <mxGeometry relative="1" as="geometry">
+                        <mxPoint x="730" y="470" as="sourcePoint"/>
+                        <mxPoint x="730" y="470" as="targetPoint"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="rmsg2_2" value="6. High-Speed USB DMA Stream: Pi pushes Kernel binary (8MB) to Parallax P2 Hub RAM @ 12 Mbps" style="html=1;verticalAlign=bottom;endArrow=block;edgeStyle=elbowEdgeStyle;elbow=vertical;rounded=0;strokeColor=#38bdf8;strokeWidth=2;fontColor=#38bdf8;fontStyle=1;" parent="r1" edge="1">
+                    <mxGeometry relative="1" as="geometry">
+                        <mxPoint x="730" y="505" as="sourcePoint"/>
+                        <mxPoint x="1030" y="505" as="targetPoint"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="rmsg2_3" value="7. P2 Cog 1 &amp;amp; 2: Acts as Wishbone Master Bridge -&gt; bursts kernel bytes into DDR3 RAM @ 0x40000000" style="html=1;verticalAlign=bottom;endArrow=block;edgeStyle=elbowEdgeStyle;elbow=vertical;rounded=0;strokeColor=#facc15;strokeWidth=2;fontColor=#facc15;fontStyle=1;" parent="r1" edge="1">
+                    <mxGeometry relative="1" as="geometry">
+                        <mxPoint x="1030" y="545" as="sourcePoint"/>
+                        <mxPoint x="1530" y="545" as="targetPoint"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="rmsg2_4" value="8. Kernel Ingestion Complete: P2 releases RISC-V Reset Line (Pin P10 = HIGH)" style="html=1;verticalAlign=bottom;endArrow=block;edgeStyle=elbowEdgeStyle;elbow=vertical;rounded=0;strokeColor=#facc15;strokeWidth=2;fontColor=#facc15;fontStyle=1;" parent="r1" edge="1">
+                    <mxGeometry relative="1" as="geometry">
+                        <mxPoint x="1030" y="585" as="sourcePoint"/>
+                        <mxPoint x="1315" y="585" as="targetPoint"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="rsec3_box" value="PHASE 3: RISC-V OS BOOT EXECUTION &amp;amp; INTERACTIVE SERIAL CONSOLE (TTY)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#1e293b;strokeColor=#eab308;fontColor=#fef08a;fontStyle=1;align=left;spacingLeft=15;" parent="r1" vertex="1">
+                    <mxGeometry x="60" y="630" width="1540" height="30" as="geometry"/>
+                </mxCell>
+                <mxCell id="rmsg3_1" value="9. RISC-V Program Counter jumps to 0x40000000: Executes OpenSBI / Linux Kernel entry point" style="html=1;verticalAlign=bottom;endArrow=block;edgeStyle=elbowEdgeStyle;elbow=vertical;rounded=0;strokeColor=#22d3ee;strokeWidth=2;fontColor=#22d3ee;fontStyle=1;" parent="r1" edge="1">
+                    <mxGeometry relative="1" as="geometry">
+                        <mxPoint x="1315" y="685" as="sourcePoint"/>
+                        <mxPoint x="1530" y="685" as="targetPoint"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="rmsg3_2" value="10. Linux Kernel initializes MMU, Timer (CLINT), Interrupts (PLIC), and prints boot banners" style="html=1;verticalAlign=bottom;endArrow=none;strokeColor=#22d3ee;strokeWidth=2;fontColor=#22d3ee;fontStyle=1;" parent="r1" edge="1">
+                    <mxGeometry relative="1" as="geometry">
+                        <mxPoint x="1315" y="725" as="sourcePoint"/>
+                        <mxPoint x="1315" y="725" as="targetPoint"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="rmsg3_3" value="11. RISC-V UART Core transmits boot log characters: &quot;Linux version 6.x (riscv64)...&quot;" style="html=1;verticalAlign=bottom;endArrow=block;edgeStyle=elbowEdgeStyle;elbow=vertical;rounded=0;strokeColor=#22d3ee;strokeWidth=2;fontColor=#22d3ee;fontStyle=1;" parent="r1" edge="1">
+                    <mxGeometry relative="1" as="geometry">
+                        <mxPoint x="1315" y="765" as="sourcePoint"/>
+                        <mxPoint x="1030" y="765" as="targetPoint"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="rmsg3_4" value="12. P2 Cog 3 (UART Passthrough Cog) forwards serial bytes directly over USB to Pi (/dev/ttyUSB0)" style="html=1;verticalAlign=bottom;endArrow=block;edgeStyle=elbowEdgeStyle;elbow=vertical;rounded=0;strokeColor=#facc15;strokeWidth=2;fontColor=#facc15;fontStyle=1;" parent="r1" edge="1">
+                    <mxGeometry relative="1" as="geometry">
+                        <mxPoint x="1030" y="805" as="sourcePoint"/>
+                        <mxPoint x="730" y="805" as="targetPoint"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="rmsg3_5" value="13. Pi WebSSH / WebSocket / Zoho Terminal displays live Linux login prompt to user: &quot;buildroot login: &quot;" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;endSize=8;edgeStyle=elbowEdgeStyle;elbow=vertical;rounded=0;strokeColor=#c084fc;strokeWidth=2;fontColor=#c084fc;fontStyle=1;" parent="r1" edge="1">
+                    <mxGeometry relative="1" as="geometry">
+                        <mxPoint x="730" y="845" as="sourcePoint"/>
+                        <mxPoint x="150" y="845" as="targetPoint"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="rsec4_box" value="PHASE 4: REMOTE DISK &amp;amp; ROOT FILESYSTEM I/O (VirtIO Block Over P2 High-Speed Bus)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#1e293b;strokeColor=#10b981;fontColor=#a7f3d0;fontStyle=1;align=left;spacingLeft=15;" parent="r1" vertex="1">
+                    <mxGeometry x="60" y="890" width="1540" height="30" as="geometry"/>
+                </mxCell>
+                <mxCell id="rmsg4_1" value="14. Remote User types Linux command: &quot;ls -la /root&quot; in terminal" style="html=1;verticalAlign=bottom;endArrow=block;edgeStyle=elbowEdgeStyle;elbow=vertical;rounded=0;strokeColor=#c084fc;strokeWidth=2;fontColor=#c084fc;fontStyle=1;" parent="r1" edge="1">
+                    <mxGeometry relative="1" as="geometry">
+                        <mxPoint x="150" y="945" as="sourcePoint"/>
+                        <mxPoint x="730" y="945" as="targetPoint"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="rmsg4_2" value="15. RISC-V OS executes sys_read(): requests disk block #4096 (rootfs on SD/eMMC)" style="html=1;verticalAlign=bottom;endArrow=block;edgeStyle=elbowEdgeStyle;elbow=vertical;rounded=0;strokeColor=#22d3ee;strokeWidth=2;fontColor=#22d3ee;fontStyle=1;" parent="r1" edge="1">
+                    <mxGeometry relative="1" as="geometry">
+                        <mxPoint x="1315" y="985" as="sourcePoint"/>
+                        <mxPoint x="1030" y="985" as="targetPoint"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="rmsg4_3" value="16. P2 forwards VirtIO Block Read request over USB to Pi daemon: [VIRTIO_BLK_READ, Sector 4096, 512B]" style="html=1;verticalAlign=bottom;endArrow=block;edgeStyle=elbowEdgeStyle;elbow=vertical;rounded=0;strokeColor=#facc15;strokeWidth=2;fontColor=#facc15;fontStyle=1;" parent="r1" edge="1">
+                    <mxGeometry relative="1" as="geometry">
+                        <mxPoint x="1030" y="1025" as="sourcePoint"/>
+                        <mxPoint x="730" y="1025" as="targetPoint"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="rmsg4_4" value="17. Pi host server reads 512B sector from /var/fpga/rootfs.ext4 on Pi NVMe / SD card" style="html=1;verticalAlign=bottom;endArrow=none;strokeColor=#4ade80;strokeWidth=2;fontColor=#4ade80;fontStyle=1;" parent="r1" edge="1">
+                    <mxGeometry relative="1" as="geometry">
+                        <mxPoint x="730" y="1065" as="sourcePoint"/>
+                        <mxPoint x="730" y="1065" as="targetPoint"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="rmsg4_5" value="18. Pi returns 512 Bytes sector data payload to P2 over USB @ 12 Mbps (&lt; 400 microseconds)" style="html=1;verticalAlign=bottom;endArrow=block;edgeStyle=elbowEdgeStyle;elbow=vertical;rounded=0;strokeColor=#38bdf8;strokeWidth=2;fontColor=#38bdf8;fontStyle=1;" parent="r1" edge="1">
+                    <mxGeometry relative="1" as="geometry">
+                        <mxPoint x="730" y="1105" as="sourcePoint"/>
+                        <mxPoint x="1030" y="1105" as="targetPoint"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="rmsg4_6" value="19. P2 bursts sector into RISC-V SoC VirtIO DMA buffer &amp;amp; asserts interrupt (PLIC IRQ 4)" style="html=1;verticalAlign=bottom;endArrow=block;edgeStyle=elbowEdgeStyle;elbow=vertical;rounded=0;strokeColor=#facc15;strokeWidth=2;fontColor=#facc15;fontStyle=1;" parent="r1" edge="1">
+                    <mxGeometry relative="1" as="geometry">
+                        <mxPoint x="1030" y="1145" as="sourcePoint"/>
+                        <mxPoint x="1315" y="1145" as="targetPoint"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="rmsg4_7" value="20. RISC-V OS reads files &amp;amp; prints directory listing to user console via UART/SSH" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;endSize=8;edgeStyle=elbowEdgeStyle;elbow=vertical;rounded=0;strokeColor=#c084fc;strokeWidth=2;fontColor=#c084fc;fontStyle=1;" parent="r1" edge="1">
+                    <mxGeometry relative="1" as="geometry">
+                        <mxPoint x="1315" y="1185" as="sourcePoint"/>
+                        <mxPoint x="150" y="1185" as="targetPoint"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="rsec5_box" value="PHASE 5: OS PERIPHERAL CONTROL (Linux sysfs GPIO / PWM / LEDs on FPGA)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#1e293b;strokeColor=#a855f7;fontColor=#e9d5ff;fontStyle=1;align=left;spacingLeft=15;" parent="r1" vertex="1">
+                    <mxGeometry x="60" y="1230" width="1540" height="30" as="geometry"/>
+                </mxCell>
+                <mxCell id="rmsg5_1" value="21. User runs command in RISC-V Linux shell: &quot;echo 1 &gt; /sys/class/gpio/gpio2/value&quot;" style="html=1;verticalAlign=bottom;endArrow=block;edgeStyle=elbowEdgeStyle;elbow=vertical;rounded=0;strokeColor=#c084fc;strokeWidth=2;fontColor=#c084fc;fontStyle=1;" parent="r1" edge="1">
+                    <mxGeometry relative="1" as="geometry">
+                        <mxPoint x="150" y="1285" as="sourcePoint"/>
+                        <mxPoint x="1315" y="1285" as="targetPoint"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="rmsg5_2" value="22. RISC-V GPIO driver writes 0x01 to Memory-Mapped GPIO Register (0xF0002000)" style="html=1;verticalAlign=bottom;endArrow=block;edgeStyle=elbowEdgeStyle;elbow=vertical;rounded=0;strokeColor=#22d3ee;strokeWidth=2;fontColor=#22d3ee;fontStyle=1;" parent="r1" edge="1">
+                    <mxGeometry relative="1" as="geometry">
+                        <mxPoint x="1315" y="1325" as="sourcePoint"/>
+                        <mxPoint x="1530" y="1325" as="targetPoint"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="rmsg5_3" value="23. Physical Lattice FPGA LED lights up GREEN &amp;amp; physical PMOD pin is driven HIGH" style="html=1;verticalAlign=bottom;endArrow=none;strokeColor=#4ade80;strokeWidth=2;fontColor=#4ade80;fontStyle=1;" parent="r1" edge="1">
+                    <mxGeometry relative="1" as="geometry">
+                        <mxPoint x="1530" y="1365" as="sourcePoint"/>
+                        <mxPoint x="1530" y="1365" as="targetPoint"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="rmsg5_4" value="24. Digital Telemetry: P2 immediately samples the GPIO state change and updates the web dashboard in real time" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;endSize=8;edgeStyle=elbowEdgeStyle;elbow=vertical;rounded=0;strokeColor=#22d3ee;strokeWidth=2;fontColor=#22d3ee;" parent="r1" edge="1">
+                    <mxGeometry relative="1" as="geometry">
+                        <mxPoint x="1530" y="1405" as="sourcePoint"/>
+                        <mxPoint x="150" y="1405" as="targetPoint"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="rsec6_box" value="PHASE 6: REMOTE GDB HARDWARE DEBUGGING (GDB Server &lt;--&gt; OpenOCD &lt;--&gt; JTAG)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#1e293b;strokeColor=#ef4444;fontColor=#fca5a5;fontStyle=1;align=left;spacingLeft=15;" parent="r1" vertex="1">
+                    <mxGeometry x="60" y="1450" width="1540" height="30" as="geometry"/>
+                </mxCell>
+                <mxCell id="rmsg6_1" value="25. Remote Developer connects: riscv64-unknown-elf-gdb -&gt; target remote pi.lab:3333" style="html=1;verticalAlign=bottom;endArrow=block;edgeStyle=elbowEdgeStyle;elbow=vertical;rounded=0;strokeColor=#c084fc;strokeWidth=2;fontColor=#c084fc;fontStyle=1;" parent="r1" edge="1">
+                    <mxGeometry relative="1" as="geometry">
+                        <mxPoint x="150" y="1505" as="sourcePoint"/>
+                        <mxPoint x="730" y="1505" as="targetPoint"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="rmsg6_2" value="26. Pi OpenOCD Server connects via P2 JTAG Cog: halts RISC-V core at breakpoint" style="html=1;verticalAlign=bottom;endArrow=block;edgeStyle=elbowEdgeStyle;elbow=vertical;rounded=0;strokeColor=#facc15;strokeWidth=2;fontColor=#facc15;fontStyle=1;" parent="r1" edge="1">
+                    <mxGeometry relative="1" as="geometry">
+                        <mxPoint x="730" y="1545" as="sourcePoint"/>
+                        <mxPoint x="1315" y="1545" as="targetPoint"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="rmsg6_3" value="27. Developer steps instructions, reads CPU registers (a0, sp, pc), and inspects RAM contents live" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;endSize=8;edgeStyle=elbowEdgeStyle;elbow=vertical;rounded=0;strokeColor=#ef4444;strokeWidth=2;fontColor=#ef4444;fontStyle=1;" parent="r1" edge="1">
+                    <mxGeometry relative="1" as="geometry">
+                        <mxPoint x="1315" y="1585" as="sourcePoint"/>
+                        <mxPoint x="150" y="1585" as="targetPoint"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="rsummary_card" value="&lt;b style=&quot;color:#facc15;&quot;&gt;RISC-V REMOTE OS ARCHITECTURE HIGHLIGHTS:&lt;/b&gt;&lt;br&gt;&lt;b&gt;1. CPU in FPGA:&lt;/b&gt; Soft-Core (RV32IMA / RV64GC LiteX SoC) runs actual OS kernel instructions.&lt;br&gt;&lt;b&gt;2. Parallax P2 as Virtual Peripherals:&lt;/b&gt; P2 acts as fast DMA bridge feeding VirtIO disk blocks and serial console.&lt;br&gt;&lt;b&gt;3. Pi Host as Storage &amp;amp; Network Gateway:&lt;/b&gt; Pi serves root filesystem image (.ext4) and bridges Internet network packets to the FPGA SoC.&lt;br&gt;&lt;b&gt;4. Remote User Access:&lt;/b&gt; Full Linux bash shell access via WebSSH / Zoho Assist + remote GDB hardware debugging on port 3333." style="shape=note;whiteSpace=wrap;html=1;backgroundOutline=1;darkOpacity=0.05;fillColor=#1e293b;strokeColor=#64748b;fontColor=#f8fafc;fontSize=12;align=left;spacingLeft=10;" parent="r1" vertex="1">
+                    <mxGeometry x="60" y="1630" width="1540" height="90" as="geometry"/>
+                </mxCell>
+            </root>
+        </mxGraphModel>
+    </diagram>
+    <diagram id="bench-rig-bom" name="Bench Rig &amp; BOM">
+        <mxGraphModel dx="1600" dy="1200" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1654" pageHeight="1450" math="0" shadow="0">
+            <root>
+                <mxCell id="b0"/>
+                <mxCell id="b1" parent="b0"/>
+
+                <!-- HEADER -->
+                <mxCell id="btitle" value="&lt;b style=&quot;font-size:22px;&quot;&gt;PHYSICAL LAB BENCH: DUAL PARALLAX P2 + COLORLIGHT LATTICE ECP5 (106 GPIOs)&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:13px; color:#94a3b8;&quot;&gt;100% Commercial Off-The-Shelf Hardware - 128 Smart Pins Total - Drives and Samples all 106 FPGA Header Pins&lt;/span&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#0f172a;strokeColor=#334155;fontColor=#f8fafc;align=center;" vertex="1" parent="b1">
+                    <mxGeometry x="50" y="30" width="1550" height="70" as="geometry"/>
+                </mxCell>
+
+                <!-- ================= 1. PHYSICAL BENCH SCHEMATIC ================= -->
+                <mxCell id="bzone1" value="1. PHYSICAL BENCHTOP LAYOUT &amp;amp; CABLING SCHEMATIC (DUAL P2 CO-PROCESSOR TIER)" style="swimlane;whiteSpace=wrap;html=1;fillColor=#0f172a;strokeColor=#38bdf8;fontColor=#38bdf8;fontStyle=1;startSize=30;rounded=1;arcSize=3;" vertex="1" parent="b1">
+                    <mxGeometry x="50" y="120" width="1550" height="540" as="geometry"/>
+                </mxCell>
+
+                <!-- Box 1: Raspberry Pi 4 Model B -->
+                <mxCell id="b_pi" value="&lt;b style=&quot;font-size:16px; color:#4ade80;&quot;&gt;HOST: Raspberry Pi 4 Model B (4GB RAM)&lt;/b&gt;&lt;hr&gt;&lt;ul style=&quot;text-align:left; margin:0; padding-left:18px;&quot;&gt;&lt;li&gt;Broadcom BCM2711 quad-core Cortex-A72 @ 1.8 GHz&lt;/li&gt;&lt;li&gt;Official 15W USB-C Power Supply&lt;/li&gt;&lt;li&gt;SanDisk 64GB MicroSD (Pi OS 64-bit Bookworm)&lt;/li&gt;&lt;li&gt;Zoho Assist Linux Unattended Agent (Systemd)&lt;/li&gt;&lt;li&gt;openFPGALoader &amp;amp; dual serial drivers (/dev/ttyUSB0, /dev/ttyUSB1)&lt;/li&gt;&lt;li&gt;&lt;b&gt;Average CPU load: &amp;lt; 3%&lt;/b&gt; (No camera encoding)&lt;/li&gt;&lt;/ul&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#1e293b;strokeColor=#4ade80;fontColor=#f8fafc;" vertex="1" parent="bzone1">
+                    <mxGeometry x="30" y="50" width="400" height="230" as="geometry"/>
+                </mxCell>
+
+                <!-- Box 2: Parallax P2-A (Inbound Controller) -->
+                <mxCell id="b_p2a" value="&lt;b style=&quot;font-size:16px; color:#facc15;&quot;&gt;CO-PROCESSOR A: Parallax P2 (Inbound Controller)&lt;/b&gt;&lt;hr&gt;&lt;ul style=&quot;text-align:left; margin:0; padding-left:18px;&quot;&gt;&lt;li&gt;Part #64000 (Rev C Eval Board, 8 Cogs @ 200 MHz)&lt;/li&gt;&lt;li&gt;Connected via USB 3.0 Port 1 (/dev/ttyUSB0 @ 2 Mbps)&lt;/li&gt;&lt;li&gt;&lt;b&gt;Drives 54 Inputs to Lattice FPGA:&lt;/b&gt;&lt;br&gt;* 32-bit Ingest Data Bus (D[0..31])&lt;br&gt;* Write Strobe, Write Enable &amp;amp; Reset Lines&lt;br&gt;* 16x Virtual Switches (SW[0..15])&lt;br&gt;* 4x Pushbuttons &amp;amp; Injectable System Clock (NCO)&lt;/li&gt;&lt;li&gt;Smart Pins configured with 1.5 kΩ series protection&lt;/li&gt;&lt;/ul&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#1e293b;strokeColor=#facc15;fontColor=#f8fafc;" vertex="1" parent="bzone1">
+                    <mxGeometry x="480" y="50" width="500" height="230" as="geometry"/>
+                </mxCell>
+
+                <!-- Box 3: Parallax P2-B (Outbound Monitor) -->
+                <mxCell id="b_p2b" value="&lt;b style=&quot;font-size:16px; color:#facc15;&quot;&gt;CO-PROCESSOR B: Parallax P2 (Outbound Monitor)&lt;/b&gt;&lt;hr&gt;&lt;ul style=&quot;text-align:left; margin:0; padding-left:18px;&quot;&gt;&lt;li&gt;Part #64000 (Rev C Eval Board, 8 Cogs @ 200 MHz)&lt;/li&gt;&lt;li&gt;Connected via USB 3.0 Port 2 (/dev/ttyUSB1 @ 2 Mbps)&lt;/li&gt;&lt;li&gt;&lt;b&gt;Samples 52 Outputs from Lattice FPGA:&lt;/b&gt;&lt;br&gt;* 32-bit Result Data Bus (Q[0..31])&lt;br&gt;* DATA_READY &amp;amp; VirtIO Disk IRQ lines in &amp;lt; 10 ns&lt;br&gt;* 16x Digital Status Lines (LEDs, 7-Segments)&lt;br&gt;* Hardware TTY Console UART RX/TX (115200 baud)&lt;/li&gt;&lt;li&gt;Streams real-time telemetry back to Pi / Zoho terminal&lt;/li&gt;&lt;/ul&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#1e293b;strokeColor=#facc15;fontColor=#f8fafc;" vertex="1" parent="bzone1">
+                    <mxGeometry x="1020" y="50" width="500" height="230" as="geometry"/>
+                </mxCell>
+
+                <!-- Box 4: Lattice FPGA Target (Colorlight 106 GPIOs) -->
+                <mxCell id="b_fpga" value="&lt;b style=&quot;font-size:16px; color:#4ade80;&quot;&gt;TARGET: Colorlight i5/i9 Module (Lattice ECP5-25F/45F) + Extension Baseboard&lt;/b&gt;&lt;hr&gt;&lt;ul style=&quot;text-align:left; margin:0; padding-left:18px;&quot;&gt;&lt;li&gt;&lt;b&gt;106 Physical FPGA GPIO Pins&lt;/b&gt; broken out onto standard 0.1&quot; (2.54mm) headers (P1, P2, P3, P4, P5)&lt;/li&gt;&lt;li&gt;Programmed via JTAG USB-C cable directly from Pi 4 (openFPGALoader in 1.4s)&lt;/li&gt;&lt;li&gt;Onboard 32 MB to 64 MB SDRAM: Runs full RISC-V Linux OS / RTOS kernel&lt;/li&gt;&lt;li&gt;&lt;b&gt;Headers P1 &amp;amp; P2 &amp;amp; P3 (Inputs from P2-A):&lt;/b&gt; 54 digital input lines latching data &amp;amp; switches&lt;/li&gt;&lt;li&gt;&lt;b&gt;Headers P4 &amp;amp; P5 (Outputs to P2-B):&lt;/b&gt; 52 digital output lines returning results, flags &amp;amp; console TTY&lt;/li&gt;&lt;/ul&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#1e293b;strokeColor=#4ade80;fontColor=#f8fafc;" vertex="1" parent="bzone1">
+                    <mxGeometry x="480" y="320" width="1040" height="200" as="geometry"/>
+                </mxCell>
+
+                <!-- Connecting Lines -->
+                <mxCell id="b_c1" value="USB 3.0 Port 1 (/dev/ttyUSB0 @ 2 Mbps)" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#facc15;strokeWidth=3;fontColor=#facc15;fontStyle=1;" edge="1" parent="bzone1" source="b_pi" target="b_p2a">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="b_c2" value="USB 3.0 Port 2 (/dev/ttyUSB1 @ 2 Mbps)" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#facc15;strokeWidth=3;fontColor=#facc15;fontStyle=1;" edge="1" parent="bzone1" source="b_pi" target="b_p2b">
+                    <mxGeometry relative="1" as="geometry">
+                        <Array as="points">
+                            <mxPoint x="230" y="20"/>
+                            <mxPoint x="1270" y="20"/>
+                        </Array>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="b_c3" value="USB 2.0 Port 3 (JTAG Program)" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#f97316;strokeWidth=3;fontColor=#f97316;fontStyle=1;" edge="1" parent="bzone1" source="b_pi" target="b_fpga">
+                    <mxGeometry relative="1" as="geometry">
+                        <Array as="points">
+                            <mxPoint x="230" y="420"/>
+                        </Array>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="b_c4" value="54x Ingest Dupont Jumpers (0.1&quot;, 3.3V)" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#fb923c;strokeWidth=4;fontColor=#fb923c;fontStyle=1;" edge="1" parent="bzone1" source="b_p2a" target="b_fpga">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="b_c5" value="52x Output Dupont Jumpers (0.1&quot;, 3.3V)" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#4ade80;strokeWidth=4;fontColor=#4ade80;fontStyle=1;" edge="1" parent="bzone1" source="b_fpga" target="b_p2b">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+
+                <!-- ================= 2. BILL OF MATERIALS (BOM) ================= -->
+                <mxCell id="bzone2" value="2. COMPLETE BILL OF MATERIALS (BOM) - DUAL P2 + COLORLIGHT 106-PIN RIG" style="swimlane;whiteSpace=wrap;html=1;fillColor=#0f172a;strokeColor=#facc15;fontColor=#facc15;fontStyle=1;startSize=30;rounded=1;arcSize=3;" vertex="1" parent="b1">
+                    <mxGeometry x="50" y="680" width="1550" height="660" as="geometry"/>
+                </mxCell>
+
+                <!-- Table Header -->
+                <mxCell id="th_1" value="&lt;b&gt;ITEM #&lt;/b&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#1e293b;strokeColor=#475569;fontColor=#38bdf8;" vertex="1" parent="bzone2"><mxGeometry x="20" y="50" width="70" height="35" as="geometry"/></mxCell>
+                <mxCell id="th_2" value="&lt;b&gt;COMPONENT DESCRIPTION&lt;/b&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#1e293b;strokeColor=#475569;fontColor=#38bdf8;align=left;spacingLeft=10;" vertex="1" parent="bzone2"><mxGeometry x="90" y="50" width="460" height="35" as="geometry"/></mxCell>
+                <mxCell id="th_3" value="&lt;b&gt;EXACT PART NUMBER&lt;/b&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#1e293b;strokeColor=#475569;fontColor=#38bdf8;align=left;spacingLeft=10;" vertex="1" parent="bzone2"><mxGeometry x="550" y="50" width="340" height="35" as="geometry"/></mxCell>
+                <mxCell id="th_4" value="&lt;b&gt;AUTHORIZED DISTRIBUTOR / VENDOR&lt;/b&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#1e293b;strokeColor=#475569;fontColor=#38bdf8;align=left;spacingLeft=10;" vertex="1" parent="bzone2"><mxGeometry x="890" y="50" width="380" height="35" as="geometry"/></mxCell>
+                <mxCell id="th_5" value="&lt;b&gt;QTY&lt;/b&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#1e293b;strokeColor=#475569;fontColor=#38bdf8;align=center;" vertex="1" parent="bzone2"><mxGeometry x="1270" y="50" width="80" height="35" as="geometry"/></mxCell>
+                <mxCell id="th_6" value="&lt;b&gt;EST. PRICE (USD)&lt;/b&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#1e293b;strokeColor=#475569;fontColor=#38bdf8;align=center;" vertex="1" parent="bzone2"><mxGeometry x="1350" y="50" width="180" height="35" as="geometry"/></mxCell>
+
+                <!-- Row 1 -->
+                <mxCell id="r1_1" value="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#0f172a;strokeColor=#334155;fontColor=#94a3b8;" vertex="1" parent="bzone2"><mxGeometry x="20" y="85" width="70" height="35" as="geometry"/></mxCell>
+                <mxCell id="r1_2" value="Host Workstation: Raspberry Pi 4 Model B (4GB RAM)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#0f172a;strokeColor=#334155;fontColor=#f8fafc;align=left;spacingLeft=10;" vertex="1" parent="bzone2"><mxGeometry x="90" y="85" width="460" height="35" as="geometry"/></mxCell>
+                <mxCell id="r1_3" value="RPI4-MODBP-4GB" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#0f172a;strokeColor=#334155;fontColor=#4ade80;align=left;spacingLeft=10;" vertex="1" parent="bzone2"><mxGeometry x="550" y="85" width="340" height="35" as="geometry"/></mxCell>
+                <mxCell id="r1_4" value="Raspberry Pi Authorized Dealers / DigiKey / Mouser" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#0f172a;strokeColor=#334155;fontColor=#cbd5e1;align=left;spacingLeft=10;" vertex="1" parent="bzone2"><mxGeometry x="890" y="85" width="380" height="35" as="geometry"/></mxCell>
+                <mxCell id="r1_5" value="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#0f172a;strokeColor=#334155;fontColor=#f8fafc;align=center;" vertex="1" parent="bzone2"><mxGeometry x="1270" y="85" width="80" height="35" as="geometry"/></mxCell>
+                <mxCell id="r1_6" value="$55.00" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#0f172a;strokeColor=#334155;fontColor=#facc15;align=center;" vertex="1" parent="bzone2"><mxGeometry x="1350" y="85" width="180" height="35" as="geometry"/></mxCell>
+
+                <!-- Row 2 -->
+                <mxCell id="r2_1" value="2" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#0f172a;strokeColor=#334155;fontColor=#94a3b8;" vertex="1" parent="bzone2"><mxGeometry x="20" y="120" width="70" height="35" as="geometry"/></mxCell>
+                <mxCell id="r2_2" value="Official Raspberry Pi 15W USB-C Power Supply" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#0f172a;strokeColor=#334155;fontColor=#f8fafc;align=left;spacingLeft=10;" vertex="1" parent="bzone2"><mxGeometry x="90" y="120" width="460" height="35" as="geometry"/></mxCell>
+                <mxCell id="r2_3" value="KSA-15E-051300HU (15W)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#0f172a;strokeColor=#334155;fontColor=#4ade80;align=left;spacingLeft=10;" vertex="1" parent="bzone2"><mxGeometry x="550" y="120" width="340" height="35" as="geometry"/></mxCell>
+                <mxCell id="r2_4" value="Raspberry Pi Dealers / DigiKey" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#0f172a;strokeColor=#334155;fontColor=#cbd5e1;align=left;spacingLeft=10;" vertex="1" parent="bzone2"><mxGeometry x="890" y="120" width="380" height="35" as="geometry"/></mxCell>
+                <mxCell id="r2_5" value="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#0f172a;strokeColor=#334155;fontColor=#f8fafc;align=center;" vertex="1" parent="bzone2"><mxGeometry x="1270" y="120" width="80" height="35" as="geometry"/></mxCell>
+                <mxCell id="r2_6" value="$8.00" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#0f172a;strokeColor=#334155;fontColor=#facc15;align=center;" vertex="1" parent="bzone2"><mxGeometry x="1350" y="120" width="180" height="35" as="geometry"/></mxCell>
+
+                <!-- Row 3 -->
+                <mxCell id="r3_1" value="3" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#0f172a;strokeColor=#334155;fontColor=#94a3b8;" vertex="1" parent="bzone2"><mxGeometry x="20" y="155" width="70" height="35" as="geometry"/></mxCell>
+                <mxCell id="r3_2" value="SanDisk Ultra 64GB MicroSD Card (A1 Class)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#0f172a;strokeColor=#334155;fontColor=#f8fafc;align=left;spacingLeft=10;" vertex="1" parent="bzone2"><mxGeometry x="90" y="155" width="460" height="35" as="geometry"/></mxCell>
+                <mxCell id="r3_3" value="SDSQUNC-064G" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#0f172a;strokeColor=#334155;fontColor=#4ade80;align=left;spacingLeft=10;" vertex="1" parent="bzone2"><mxGeometry x="550" y="155" width="340" height="35" as="geometry"/></mxCell>
+                <mxCell id="r3_4" value="Amazon / Any Retailer" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#0f172a;strokeColor=#334155;fontColor=#cbd5e1;align=left;spacingLeft=10;" vertex="1" parent="bzone2"><mxGeometry x="890" y="155" width="380" height="35" as="geometry"/></mxCell>
+                <mxCell id="r3_5" value="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#0f172a;strokeColor=#334155;fontColor=#f8fafc;align=center;" vertex="1" parent="bzone2"><mxGeometry x="1270" y="155" width="80" height="35" as="geometry"/></mxCell>
+                <mxCell id="r3_6" value="$10.00" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#0f172a;strokeColor=#334155;fontColor=#facc15;align=center;" vertex="1" parent="bzone2"><mxGeometry x="1350" y="155" width="180" height="35" as="geometry"/></mxCell>
+
+                <!-- Row 4 -->
+                <mxCell id="r4_1" value="4" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#0f172a;strokeColor=#334155;fontColor=#94a3b8;" vertex="1" parent="bzone2"><mxGeometry x="20" y="190" width="70" height="35" as="geometry"/></mxCell>
+                <mxCell id="r4_2" value="Co-Processor A (Inbound): Parallax P2 Eval Board" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#0f172a;strokeColor=#334155;fontColor=#f8fafc;align=left;spacingLeft=10;" vertex="1" parent="bzone2"><mxGeometry x="90" y="190" width="460" height="35" as="geometry"/></mxCell>
+                <mxCell id="r4_3" value="Parallax #64000 (Rev C)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#0f172a;strokeColor=#334155;fontColor=#4ade80;align=left;spacingLeft=10;" vertex="1" parent="bzone2"><mxGeometry x="550" y="190" width="340" height="35" as="geometry"/></mxCell>
+                <mxCell id="r4_4" value="Parallax.com / DigiKey / Mouser" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#0f172a;strokeColor=#334155;fontColor=#cbd5e1;align=left;spacingLeft=10;" vertex="1" parent="bzone2"><mxGeometry x="890" y="190" width="380" height="35" as="geometry"/></mxCell>
+                <mxCell id="r4_5" value="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#0f172a;strokeColor=#334155;fontColor=#f8fafc;align=center;" vertex="1" parent="bzone2"><mxGeometry x="1270" y="190" width="80" height="35" as="geometry"/></mxCell>
+                <mxCell id="r4_6" value="$99.00" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#0f172a;strokeColor=#334155;fontColor=#facc15;align=center;" vertex="1" parent="bzone2"><mxGeometry x="1350" y="190" width="180" height="35" as="geometry"/></mxCell>
+
+                <!-- Row 5 -->
+                <mxCell id="r5_1" value="5" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#0f172a;strokeColor=#334155;fontColor=#94a3b8;" vertex="1" parent="bzone2"><mxGeometry x="20" y="225" width="70" height="35" as="geometry"/></mxCell>
+                <mxCell id="r5_2" value="Co-Processor B (Outbound): Parallax P2 Eval Board" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#0f172a;strokeColor=#334155;fontColor=#f8fafc;align=left;spacingLeft=10;" vertex="1" parent="bzone2"><mxGeometry x="90" y="225" width="460" height="35" as="geometry"/></mxCell>
+                <mxCell id="r5_3" value="Parallax #64000 (Rev C)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#0f172a;strokeColor=#334155;fontColor=#4ade80;align=left;spacingLeft=10;" vertex="1" parent="bzone2"><mxGeometry x="550" y="225" width="340" height="35" as="geometry"/></mxCell>
+                <mxCell id="r5_4" value="Parallax.com / DigiKey / Mouser" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#0f172a;strokeColor=#334155;fontColor=#cbd5e1;align=left;spacingLeft=10;" vertex="1" parent="bzone2"><mxGeometry x="890" y="225" width="380" height="35" as="geometry"/></mxCell>
+                <mxCell id="r5_5" value="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#0f172a;strokeColor=#334155;fontColor=#f8fafc;align=center;" vertex="1" parent="bzone2"><mxGeometry x="1270" y="225" width="80" height="35" as="geometry"/></mxCell>
+                <mxCell id="r5_6" value="$99.00" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#0f172a;strokeColor=#334155;fontColor=#facc15;align=center;" vertex="1" parent="bzone2"><mxGeometry x="1350" y="225" width="180" height="35" as="geometry"/></mxCell>
+
+                <!-- Row 6 -->
+                <mxCell id="r6_1" value="6" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#0f172a;strokeColor=#334155;fontColor=#94a3b8;" vertex="1" parent="bzone2"><mxGeometry x="20" y="260" width="70" height="35" as="geometry"/></mxCell>
+                <mxCell id="r6_2" value="Target FPGA Module: Colorlight i5 (Lattice ECP5-25F/45F + SDRAM)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#0f172a;strokeColor=#334155;fontColor=#f8fafc;align=left;spacingLeft=10;" vertex="1" parent="bzone2"><mxGeometry x="90" y="260" width="460" height="35" as="geometry"/></mxCell>
+                <mxCell id="r6_3" value="Colorlight i5-v7.0" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#0f172a;strokeColor=#334155;fontColor=#4ade80;align=left;spacingLeft=10;" vertex="1" parent="bzone2"><mxGeometry x="550" y="260" width="340" height="35" as="geometry"/></mxCell>
+                <mxCell id="r6_4" value="AliExpress / MuseLab / Tindie" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#0f172a;strokeColor=#334155;fontColor=#cbd5e1;align=left;spacingLeft=10;" vertex="1" parent="bzone2"><mxGeometry x="890" y="260" width="380" height="35" as="geometry"/></mxCell>
+                <mxCell id="r6_5" value="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#0f172a;strokeColor=#334155;fontColor=#f8fafc;align=center;" vertex="1" parent="bzone2"><mxGeometry x="1270" y="260" width="80" height="35" as="geometry"/></mxCell>
+                <mxCell id="r6_6" value="$22.00" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#0f172a;strokeColor=#334155;fontColor=#facc15;align=center;" vertex="1" parent="bzone2"><mxGeometry x="1350" y="260" width="180" height="35" as="geometry"/></mxCell>
+
+                <!-- Row 7 -->
+                <mxCell id="r7_1" value="7" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#0f172a;strokeColor=#334155;fontColor=#94a3b8;" vertex="1" parent="bzone2"><mxGeometry x="20" y="295" width="70" height="35" as="geometry"/></mxCell>
+                <mxCell id="r7_2" value="FPGA Baseboard: Colorlight Extension Board (106 GPIO Headers)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#0f172a;strokeColor=#334155;fontColor=#f8fafc;align=left;spacingLeft=10;" vertex="1" parent="bzone2"><mxGeometry x="90" y="295" width="460" height="35" as="geometry"/></mxCell>
+                <mxCell id="r7_3" value="i5-ext-board" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#0f172a;strokeColor=#334155;fontColor=#4ade80;align=left;spacingLeft=10;" vertex="1" parent="bzone2"><mxGeometry x="550" y="295" width="340" height="35" as="geometry"/></mxCell>
+                <mxCell id="r7_4" value="AliExpress / MuseLab / Tindie" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#0f172a;strokeColor=#334155;fontColor=#cbd5e1;align=left;spacingLeft=10;" vertex="1" parent="bzone2"><mxGeometry x="890" y="295" width="380" height="35" as="geometry"/></mxCell>
+                <mxCell id="r7_5" value="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#0f172a;strokeColor=#334155;fontColor=#f8fafc;align=center;" vertex="1" parent="bzone2"><mxGeometry x="1270" y="295" width="80" height="35" as="geometry"/></mxCell>
+                <mxCell id="r7_6" value="$16.00" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#0f172a;strokeColor=#334155;fontColor=#facc15;align=center;" vertex="1" parent="bzone2"><mxGeometry x="1350" y="295" width="180" height="35" as="geometry"/></mxCell>
+
+                <!-- Row 8 -->
+                <mxCell id="r8_1" value="8" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#0f172a;strokeColor=#334155;fontColor=#94a3b8;" vertex="1" parent="bzone2"><mxGeometry x="20" y="330" width="70" height="35" as="geometry"/></mxCell>
+                <mxCell id="r8_2" value="USB-A to USB-C 1-meter Cables (3-Pack)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#0f172a;strokeColor=#334155;fontColor=#f8fafc;align=left;spacingLeft=10;" vertex="1" parent="bzone2"><mxGeometry x="90" y="330" width="460" height="35" as="geometry"/></mxCell>
+                <mxCell id="r8_3" value="Standard USB-C 3.0 Cables" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#0f172a;strokeColor=#334155;fontColor=#4ade80;align=left;spacingLeft=10;" vertex="1" parent="bzone2"><mxGeometry x="550" y="330" width="340" height="35" as="geometry"/></mxCell>
+                <mxCell id="r8_4" value="Amazon / Any Retailer" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#0f172a;strokeColor=#334155;fontColor=#cbd5e1;align=left;spacingLeft=10;" vertex="1" parent="bzone2"><mxGeometry x="890" y="330" width="380" height="35" as="geometry"/></mxCell>
+                <mxCell id="r8_5" value="1 pack" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#0f172a;strokeColor=#334155;fontColor=#f8fafc;align=center;" vertex="1" parent="bzone2"><mxGeometry x="1270" y="330" width="80" height="35" as="geometry"/></mxCell>
+                <mxCell id="r8_6" value="$9.00" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#0f172a;strokeColor=#334155;fontColor=#facc15;align=center;" vertex="1" parent="bzone2"><mxGeometry x="1350" y="330" width="180" height="35" as="geometry"/></mxCell>
+
+                <!-- Row 9 -->
+                <mxCell id="r9_1" value="9" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#0f172a;strokeColor=#334155;fontColor=#94a3b8;" vertex="1" parent="bzone2"><mxGeometry x="20" y="365" width="70" height="35" as="geometry"/></mxCell>
+                <mxCell id="r9_2" value="Female-to-Female Dupont Jumper Ribbon Wires (40-pin, 10cm, 3-pack = 120 wires)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#0f172a;strokeColor=#334155;fontColor=#f8fafc;align=left;spacingLeft=10;" vertex="1" parent="bzone2"><mxGeometry x="90" y="365" width="460" height="35" as="geometry"/></mxCell>
+                <mxCell id="r9_3" value="0.1&quot; (2.54mm) Dupont Ribbon" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#0f172a;strokeColor=#334155;fontColor=#4ade80;align=left;spacingLeft=10;" vertex="1" parent="bzone2"><mxGeometry x="550" y="365" width="340" height="35" as="geometry"/></mxCell>
+                <mxCell id="r9_4" value="Amazon / DigiKey / Adafruit" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#0f172a;strokeColor=#334155;fontColor=#cbd5e1;align=left;spacingLeft=10;" vertex="1" parent="bzone2"><mxGeometry x="890" y="365" width="380" height="35" as="geometry"/></mxCell>
+                <mxCell id="r9_5" value="3 packs" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#0f172a;strokeColor=#334155;fontColor=#f8fafc;align=center;" vertex="1" parent="bzone2"><mxGeometry x="1270" y="365" width="80" height="35" as="geometry"/></mxCell>
+                <mxCell id="r9_6" value="$12.00" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#0f172a;strokeColor=#334155;fontColor=#facc15;align=center;" vertex="1" parent="bzone2"><mxGeometry x="1350" y="365" width="180" height="35" as="geometry"/></mxCell>
+
+                <!-- Total Row -->
+                <mxCell id="rtot_1" value="&lt;b style=&quot;font-size:14px; color:#facc15;&quot;&gt;TOTAL ESTIMATED RIG HARDWARE COST (DUAL P2 + 106 GPIOs)&lt;/b&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#1e293b;strokeColor=#facc15;fontColor=#facc15;align=left;spacingLeft=20;" vertex="1" parent="bzone2">
+                    <mxGeometry x="20" y="405" width="1330" height="40" as="geometry"/>
+                </mxCell>
+                <mxCell id="rtot_2" value="&lt;b style=&quot;font-size:15px; color:#4ade80;&quot;&gt;~ $330.00 USD&lt;/b&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#1e293b;strokeColor=#facc15;fontColor=#4ade80;align=center;" vertex="1" parent="bzone2">
+                    <mxGeometry x="1350" y="405" width="180" height="40" as="geometry"/>
+                </mxCell>
+
+                <!-- Summary Note -->
+                <mxCell id="bom_note" value="&lt;b style=&quot;color:#facc15;&quot;&gt;DUAL-P2 ARCHITECTURE BENEFIT:&lt;/b&gt; P2-A dedicated 100% to driving 54 inputs; P2-B dedicated 100% to sampling 52 outputs and handling RISC-V console UART. Full 106-pin hardware testbed running entirely off Raspberry Pi 4 Model B USB power." style="shape=note;whiteSpace=wrap;html=1;backgroundOutline=1;darkOpacity=0.05;fillColor=#1e293b;strokeColor=#64748b;fontColor=#f8fafc;fontSize=12;align=left;spacingLeft=10;" vertex="1" parent="bzone2">
+                    <mxGeometry x="20" y="465" width="1510" height="50" as="geometry"/>
+                </mxCell>
+
+            </root>
+        </mxGraphModel>
+    </diagram>
+</mxfile>

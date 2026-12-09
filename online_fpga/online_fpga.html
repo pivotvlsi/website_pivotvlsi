@@ -1,0 +1,652 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PivotVLSI Remote FPGA Lab Bench — Online Portal</title>
+  <link rel="stylesheet" href="online_fpga.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;700;800&family=Inter:wght@300;400;500;600;700;800&display=swap"
+    rel="stylesheet">
+</head>
+
+<body>
+  <!-- Top Navigation Bar (Identical to pivotvlsi.in glass-nav) -->
+  <header class="काचपट्टिका नौकापट्टिका">
+    <nav class="नौकाकलेवरम्">
+      <div class="नौकावामसमूहः">
+        <a href="https://pivotvlsi.in/" class="मुद्रापेटिका" title="PIVOT VLSI Home">
+          <img src="company_logo.png" alt="PIVOT Logo" class="नौकामुद्रा">
+        </a>
+      </div>
+
+      <ul class="नौकासम्पर्काः">
+        <li><a href="https://pivotvlsi.in/">Home</a></li>
+        <li><a href="https://pivotvlsi.in/coming-soon.html">Courses</a></li>
+        <li><a href="https://pivotvlsi.in/coming-soon.html">Services</a></li>
+        <li><a href="#" class="सक्रियम्">FPGA Bench</a></li>
+        <li><a href="https://pivotvlsi.in/contact.html">Contact us</a></li>
+      </ul>
+
+      <div class="नौकास्थितिसमूहः">
+        <div class="सत्रसमयमापकः" title="Active Lab Session">
+          <span class="स्थितिबिन्दुः स्पन्दनम्"></span>
+          <span id="सत्रसमयमापकः" class="समयमानम्">44:32</span>
+        </div>
+        <button class="नुत्तकम् नुत्तकसङ्कटरूपरेखा नुत्तकलघु" id="नुत्तकपीठविमोचनम्">Exit</button>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Clean Bench Telemetry & Mode Selector Ribbon -->
+  <div class="पीठमापनपट्टिका">
+    <div class="पीठमापनाभ्यन्तरम्">
+      <div class="दूरमापनघटकम्">
+        <span class="स्थितिबिन्दुः स्पन्दनम्"></span>
+        <span id="पीठस्थितिपाठ्यम्">BENCH #1 ONLINE</span>
+      </div>
+
+      <!-- Mode Switcher: Beginner vs Expert -->
+      <div class="विधिचयनधारकः">
+        <button class="विधिचयननुत्तकम् सक्रियविधिः" id="नुत्तकप्रारम्भिकविधिः">
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5" />
+          </svg>
+          Beginner UI (Switches & LEDs)
+        </button>
+        <button class="विधिचयननुत्तकम्" id="नुत्तकविशेषज्ञविधिः">
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2">
+            <polyline points="16 18 22 12 16 6" />
+            <polyline points="8 6 2 12 8 18" />
+          </svg>
+          Expert UI (Parallax File Ingest & Values)
+        </button>
+      </div>
+
+      <!-- Live Bench Telemetry Strip -->
+      <div class="दूरमापनसमूहः">
+        <div class="दूरमापनघटकम्">
+          <span class="दूरमापनाभिधानम्">HOST:</span>
+          <span class="दूरमापनमानम्" id="आतिथेयकेन्द्रीयसंसाधकः">Pi 4B: 2.1%</span>
+        </div>
+        <div class="दूरमापनघटकम्">
+          <span class="दूरमापनाभिधानम्">CLOCK:</span>
+          <span class="दूरमापनमानम् पीतपाठ्यम्" id="आवृत्तिमानम्">10.00 MHz</span>
+        </div>
+        <div class="दूरमापनघटकम्">
+          <span class="दूरमापनाभिधानम्">LATENCY:</span>
+          <span class="दूरमापनमानम् हरितपाठ्यम्" id="विलम्बतामानम्">14 ms</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================================================================
+       1. BEGINNER UI MODE WORKSPACE (प्रारम्भिककर्मपीठम्)
+       Step 1: Upload Bitstream (Gate) -> Step 2: Configure & Control (Unlocked)
+       ====================================================================== -->
+  <main class="कर्मपीठविन्यासः" id="प्रारम्भिककर्मपीठम्">
+
+    <!-- STEP 1: BITSTREAM UPLOAD GATE CARD (Active initially) -->
+    <section class="पटलम् पूर्णविस्तारपटलम्" id="द्व्यंशप्रवाहद्वारपटलम्">
+      <div class="पत्रकम् द्वारपत्रकम्">
+        <div class="पत्रकशीर्षकम्">
+          <div class="सचिह्नशीर्षकम्">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+              <polyline points="17 8 12 3 7 8" />
+              <line x1="12" y1="3" x2="12" y2="15" />
+            </svg>
+            <span style="font-size: 1.15rem; font-weight: 700;">Step 1: Program Target FPGA Bitstream</span>
+          </div>
+          <span class="खण्डकसूचकम्">Lattice ECP5-25F</span>
+        </div>
+
+        <div class="द्वारविवरणपाठ्यम्">
+          <p>Please upload or drop your synthesized FPGA bitstream (<code>.bit</code>, <code>.bin</code>, or
+            <code>.svf</code>). The hardware control bench (Switches, LEDs & Pin Matrix) will unlock automatically once
+            programming succeeds.</p>
+        </div>
+
+        <div class="उपारोपणक्षेत्रम्" id="निक्षेपस्थलम्">
+          <input type="file" id="द्व्यंशप्रवाहनिवेशः" accept=".bit,.bin,.svf" style="display:none;">
+          <svg class="उपारोपणचिह्नम्" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+            <polyline points="17 8 12 3 7 8" />
+            <line x1="12" y1="3" x2="12" y2="15" />
+          </svg>
+          <div class="उपारोपणपाठ्यम्">
+            <strong>Choose or drop .bit / .bin file</strong>
+            <span>Lattice Diamond or Yosys+NextPNR bitstream output</span>
+          </div>
+          <button class="नुत्तकम् नुत्तकप्रधानम् नुत्तकलघु" id="नुत्तकसञ्चिकान्वेषणम्">Select Bitstream File</button>
+        </div>
+
+        <!-- JTAG Flashing Progress Bar -->
+        <div class="संस्कारप्रगतिपट्टिका" id="संस्कारप्रगतिधारकः" style="display: none;">
+          <div class="प्रगतिपथम्">
+            <div class="प्रगतिपूरकम्" id="संस्कारप्रगतिदण्डः" style="width: 0%"></div>
+          </div>
+          <div class="प्रगतिमापनम्">
+            <span id="संस्कारस्थितिपाठ्यम्">Connecting to JTAG (FT232H)...</span>
+            <span id="संस्कारप्रतिशतपाठ्यम्">0%</span>
+          </div>
+        </div>
+
+        <div class="संस्कारकक्रियाः" style="margin-top: 15px;">
+          <button class="नुत्तकम् नुत्तकहरिताभनीलरूपरेखा" id="नुत्तकप्रात्यक्षिककम्पनम्">Load Starter Demo
+            (.bit)</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- STEP 2: ACTIVE FPGA INTERACTION BENCH (Locked until bitstream uploaded) -->
+    <div class="कर्मपीठअवरोधवेष्टनम्" id="कर्मपीठअवरोधकः" style="display: none; width: 100%; grid-column: 1 / -1;">
+
+      <!-- Loaded Bitstream File Banner in GUI -->
+      <div class="लोडकृतद्व्यंशप्रवाहपट्टिका" id="लोडकृतद्व्यंशप्रवाहपट्टिका">
+        <div class="लोडकृतद्व्यंशवामभागः">
+          <span class="लोडकृतद्व्यंशचिह्नम्">
+            <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.5">
+              <polyline points="20 6 9 17 4 12" />
+            </svg>
+            .BIT ACTIVE
+          </span>
+          <span class="लोडकृतद्व्यंशनाम" id="लोडकृतद्व्यंशनाम">
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+              <polyline points="14 2 14 8 20 8" />
+            </svg>
+            <strong id="लोडकृतद्व्यंशसञ्चिकानाम">starter_counter_demo.bit</strong>
+          </span>
+          <span class="लोडकृतद्व्यंशपरिमाणम्" id="लोडकृतद्व्यंशपरिमाणम्">(64.2 KB)</span>
+        </div>
+        <div class="लोडकृतद्व्यंशदक्षिणभागः">
+          <span class="लोडकृतद्व्यंशअभिलेखसूचकः">
+            <span class="स्थितिबिन्दुः स्पन्दनम्"></span>
+            Hardware Programmed &amp; Running
+          </span>
+          <button class="नुत्तकम् नुत्तकातिलघु नुत्तकसचेतनारूपरेखा" id="नुत्तकद्व्यंशपरिवर्तनम्"
+            title="Upload a different bitstream">Change Bitstream</button>
+        </div>
+      </div>
+
+      <div class="कर्मपीठद्विस्तम्भग्रिड्">
+        <!-- LEFT COLUMN: Pure Pin Configuration (Default: Input) -->
+        <section class="पटलम् वामपटलम्">
+          <div class="पटलशीर्षकम्">
+            <div class="प्रधानशीर्षकम्">
+              <span class="बिन्दुविशेषकः हरिताभनीलविन्दुः"></span>
+              <h2>FPGA Pin Configuration (Inputs &amp; Outputs)</h2>
+            </div>
+            <span class="चिह्नम् हरिताभनीलचिह्नम्">106 GPIO Pins</span>
+          </div>
+
+          <!-- In-Page GPIO Matrix Configuration Card -->
+          <div class="पत्रकम्">
+            <div class="पत्रकशीर्षकम्">
+              <span>Configure each pin as Input (Switch) or Output (LED)</span>
+              <div class="पिनमात्रिकासङ्ख्यासूचना">
+                Inputs (SW): <strong id="पिनसक्रियकुञ्चिकासङ्ख्या" class="हरिताभनीलपाठ्यम्">106</strong> &bull; Outputs
+                (LED): <strong id="पिनसक्रियप्रदीपसङ्ख्या" class="हरितपाठ्यम्">0</strong>
+              </div>
+            </div>
+
+            <!-- Starter Pin Configuration Strip with Direct Import / Export -->
+            <div class="पिनमात्रिकाप्राक्कल्पनाः">
+              <span class="प्राक्कल्पनाभिधानम्">Starter Bitstream (.bit):</span>
+              <button class="नुत्तकम् नुत्तकातिलघु नुत्तकहरिताभनीलम्" id="नुत्तकप्राक्कल्पना८८"
+                title="Configure 8 Input Switches &amp; 8 Output LEDs for starter_counter_demo.bit">Starter Preset (8 SW
+                + 8 LED)</button>
+              <span class="विभाजकः" style="margin: 0 4px; color: var(--सीमा-विशेषकः);">&#124;</span>
+              <input type="file" id="पिनमात्रिकानिर्गमनिवेशः" accept=".json" style="display: none;">
+              <input type="file" id="पिनएलपीएफनिवेशः" accept=".lpf,.txt" style="display: none;">
+              <button class="नुत्तकम् नुत्तकातिलघु नुत्तकहरिताभनीलरूपरेखा" id="नुत्तकपिनएलपीएफआयातम्"
+                title="Import Lattice Diamond / NextPNR .lpf Pin Constraints">
+                <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.2">
+                  <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                  <polyline points="14 2 14 8 20 8" />
+                  <line x1="12" y1="18" x2="12" y2="12" />
+                  <line x1="9" y1="15" x2="12" y2="12" />
+                  <line x1="15" y1="15" x2="12" y2="12" />
+                </svg>
+                Import .LPF
+              </button>
+              <button class="नुत्तकम् नुत्तकातिलघु नुत्तकसचेतनारूपरेखा" id="नुत्तकपिनएलपीएफनिर्यातम्"
+                title="Export as Lattice Preference File (.lpf) for Synthesis &amp; PnR">
+                <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.2">
+                  <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                  <polyline points="14 2 14 8 20 8" />
+                  <line x1="12" y1="12" x2="12" y2="18" />
+                  <line x1="9" y1="15" x2="12" y2="18" />
+                  <line x1="15" y1="15" x2="12" y2="18" />
+                </svg>
+                Export .LPF
+              </button>
+              <span class="विभाजकः" style="margin: 0 4px; color: var(--सीमा-विशेषकः);">&#124;</span>
+              <button class="नुत्तकम् नुत्तकातिलघु नुत्तकगौणरूपरेखा" id="नुत्तकपिनआयातम्"
+                title="Import Pin Map from JSON file">
+                <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.2">
+                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                  <polyline points="7 10 12 15 17 10" />
+                  <line x1="12" y1="15" x2="12" y2="3" />
+                </svg>
+                Import JSON
+              </button>
+              <button class="नुत्तकम् नुत्तकातिलघु नुत्तकगौणरूपरेखा" id="नुत्तकपिननिर्यातम्"
+                title="Export Pin Map as JSON file">
+                <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.2">
+                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                  <polyline points="17 8 12 3 7 8" />
+                  <line x1="12" y1="3" x2="12" y2="15" />
+                </svg>
+                Export JSON
+              </button>
+            </div>
+
+            <!-- Filter Row -->
+            <div class="पिनमात्रिकान्वेषणपङ्क्तिः">
+              <input type="text" id="पिनमात्रिकान्वेषणम्" class="पिनशोधकक्षेत्रम्"
+                placeholder="Filter by Pin (e.g. P1, P3, P5) or Signal Name...">
+            </div>
+
+            <!-- Scrollable Pin-Role Mapping Table -->
+            <div class="पिनमात्रिकासारिणीधारकः" style="max-height: 520px;">
+              <table class="पिनमात्रिकासारिणी">
+                <thead>
+                  <tr>
+                    <th style="width: 14%;">Pin #</th>
+                    <th style="width: 32%;">Hardware Pin &amp; Header</th>
+                    <th style="width: 26%;">Signal Name</th>
+                    <th style="width: 28%;">Role (Default: Input)</th>
+                  </tr>
+                </thead>
+                <tbody id="पिनमात्रिकाकलेवरम्">
+                  <!-- Dynamically populated GPIO pin rows -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- RIGHT COLUMN: Active Physical Inputs (Switches) & Outputs (LEDs) -->
+        <section class="पटलम् दक्षिणपटलम्">
+          <div class="पटलशीर्षकम्">
+            <div class="प्रधानशीर्षकम्">
+              <span class="बिन्दुविशेषकः हरितबिन्दुः"></span>
+              <h2>Live Physical GUI (Switches &amp; LEDs)</h2>
+            </div>
+            <div style="display: flex; gap: 8px; align-items: center;">
+              <span class="चिह्नम् हरितचिह्नम्">FPGA Online</span>
+              <button class="नुत्तकम् नुत्तकातिलघु नुत्तकसचेतनारूपरेखा" id="नुत्तकपुनरारम्भः"
+                title="Program another bitstream">Change Bitstream</button>
+            </div>
+          </div>
+
+          <!-- Configured Input Switches Card -->
+          <div class="पत्रकम्" id="कुञ्चिकापत्रकम्">
+            <div class="पत्रकशीर्षकम्">
+              <div class="सङ्ख्यावरणवेष्टनम्">
+                <span id="कुञ्चिकाशीर्षकपाठ्यम्">Configured Input Switches</span>
+              </div>
+              <div class="कुञ्चिकाक्रियाः">
+                <button class="नुत्तकसम्पर्कः" id="नुत्तककुञ्चिकासर्वशून्यम्">Clear All (0)</button>
+                <span class="विभाजकः">•</span>
+                <button class="नुत्तकसम्पर्कः" id="नुत्तककुञ्चिकासर्वैकम्">Set All (1)</button>
+                <span class="विभाजकः">•</span>
+                <span class="षोडशवाचनम्" id="कुञ्चिकाषोडशमानम्">HEX: 0x00</span>
+              </div>
+            </div>
+            <div class="कुञ्चिकाजालकम्" id="कुञ्चिकाधारकः">
+              <!-- Slide switches dynamically shown based on configured Inputs -->
+            </div>
+          </div>
+
+          <!-- Configured Output LEDs Card -->
+          <div class="पत्रकम्" id="प्रदीपपत्रकम्">
+            <div class="पत्रकशीर्षकम्">
+              <span id="प्रदीपशीर्षकपाठ्यम्">Configured Output LEDs</span>
+              <span class="षोडशवाचनम्" id="प्रदीपषोडशमानम्">HEX: 0x00</span>
+            </div>
+            <div class="प्रदीपजालकम्" id="प्रदीपधारकः">
+              <!-- Output LEDs dynamically shown based on configured Outputs -->
+            </div>
+          </div>
+
+          <!-- Live State Summary Card -->
+          <div class="पत्रकम्">
+            <div class="पत्रकशीर्षकम्">
+              <div class="सचिह्नशीर्षकम्">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" />
+                  <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" />
+                </svg>
+                <span>Logic State Summary</span>
+              </div>
+              <span class="चिह्नम् हरिताभनीलचिह्नम्">Live Telemetry</span>
+            </div>
+            <div class="सुलभसूचनाफलकम्">
+              <div class="सुलभघटकम्">
+                <span class="सुलभशीर्षकम्">SWITCH INPUT MASK:</span>
+                <span class="सुलभमानम् हरिताभनीलपाठ्यम्" id="सुलभकुञ्चिकामानम्">0x00</span>
+              </div>
+              <div class="सुलभघटकम्">
+                <span class="सुलभशीर्षकम्">ACTIVE LED OUTPUT:</span>
+                <span class="सुलभमानम् हरितपाठ्यम्" id="सुलभप्रदीपमानम्">0x00</span>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <!-- ======================================================================
+       2. EXPERT UI MODE WORKSPACE (विशेषज्ञकर्मपीठम्)
+       High-Speed Parallax File Ingest, DMA Streaming, Value Inspector & Scope
+       ====================================================================== -->
+  <main class="कर्मपीठविन्यासः" id="विशेषज्ञकर्मपीठम्" style="display: none;">
+
+    <!-- LEFT COLUMN: Expert Ingest (Direct Parallax File Loader & 32-bit DMA Bus) -->
+    <section class="पटलम् वामपटलम्">
+      <div class="पटलशीर्षकम्">
+        <div class="प्रधानशीर्षकम्">
+          <span class="बिन्दुविशेषकः हरिताभनीलविन्दुः"></span>
+          <h2>Parallax P2-A Direct DMA Ingest Engine</h2>
+        </div>
+        <span class="चिह्नम् धूम्रचिह्नम्">Expert Mode</span>
+      </div>
+
+      <!-- Direct Parallax P2 File Loader Card -->
+      <div class="पत्रकम्">
+        <div class="पत्रकशीर्षकम्">
+          <span>Direct File Ingest into Parallax P2-A Hub RAM</span>
+          <span class="खण्डकसूचकम्">P2-A DMA D[31:0]</span>
+        </div>
+
+        <div class="उपारोपणक्षेत्रम्" id="पैरलेक्ससञ्चिकानिक्षेपस्थलम्">
+          <input type="file" id="पैरलेक्ससञ्चिकानिवेशः" accept=".bin,.dat,.hex,.csv,.txt" style="display:none;">
+          <svg class="उपारोपणचिह्नम्" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+            <polyline points="14 2 14 8 20 8" />
+            <line x1="12" y1="18" x2="12" y2="12" />
+            <line x1="9" y1="15" x2="15" y2="15" />
+          </svg>
+          <div class="उपारोपणपाठ्यम्">
+            <strong>Choose or drop Data File (.bin / .hex / .dat / .csv)</strong>
+            <span>Directly stream test vectors or stimulus into Parallax P2-A</span>
+          </div>
+          <button class="नुत्तकम् नुत्तकप्रधानम् नुत्तकलघु" id="नुत्तकपैरलेक्ससञ्चिकान्वेषणम्">Select Data File</button>
+        </div>
+
+        <!-- File Details Metadata Pill -->
+        <div class="पैरलेक्ससञ्चिकाविवरणम्" id="पैरलेक्सविवरणधारकः" style="display: none;">
+          <div class="विवरणपङ्क्तिः">
+            <span>FILE: <strong id="पैरलेक्ससञ्चिकानामपाठ्यम्"
+                class="हरिताभनीलपाठ्यम्">sample_vectors.dat</strong></span>
+            <span>SIZE: <strong id="पैरलेक्ससञ्चिकापरिमाणपाठ्यम्">0.0 KB</strong></span>
+            <span>WORDS: <strong id="पैरलेक्ससञ्चिकाशब्दसङ्ख्यापाठ्यम्" class="पीतपाठ्यम्">0 Words</strong></span>
+          </div>
+        </div>
+
+        <!-- Ingest Progress Bar -->
+        <div class="संस्कारप्रगतिपट्टिका" id="पैरलेक्सप्रगतिधारकः" style="display: none;">
+          <div class="प्रगतिपथम्">
+            <div class="प्रगतिपूरकम्" id="पैरलेक्सप्रगतिदण्डः" style="width: 0%"></div>
+          </div>
+          <div class="प्रगतिमापनम्">
+            <span id="पैरलेक्सस्थितिपाठ्यम्">Streaming into P2-A Hub RAM...</span>
+            <span id="पैरलेक्सप्रगतिप्रतिशतम्">0%</span>
+          </div>
+        </div>
+
+        <div class="संस्कारकक्रियाः">
+          <button class="नुत्तकम् नुत्तकमरकतम्" id="नुत्तकपैरलेक्ससञ्चिकाप्रक्षेपः">
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2">
+              <polygon points="5 3 19 12 5 21 5 3" />
+            </svg>
+            Stream File to Parallax P2-A
+          </button>
+          <button class="नुत्तकम् नुत्तकगौणरूपरेखा" id="नुत्तकपैरलेक्समार्जनम्">Clear Buffer</button>
+        </div>
+      </div>
+
+      <!-- Ingest 32-Bit Parallel Data Bus Injection -->
+      <div class="पत्रकम्">
+        <div class="पत्रकशीर्षकम्">
+          <span>Manual 32-Bit DMA Data Bus (Header P1 & P2 &larr; P2-A)</span>
+          <span class="चिह्नम् धूम्रचिह्नम्">High-Speed DMA</span>
+        </div>
+        <div class="दत्तपथप्रक्षेपपङ्क्तिः">
+          <input type="text" id="दत्तपथषोडशनिवेशः" class="विशेषनिवेशः" placeholder="0x1234ABCD" value="0x00000000">
+          <button class="नुत्तकम् नुत्तकहरिताभनीलम् नुत्तकलघु" id="नुत्तकदत्तपथलेखनम्">
+            Strobe Write (WR_EN)
+          </button>
+          <button class="नुत्तकम् नुत्तकगौणरूपरेखा नुत्तकलघु" id="नुत्तकयादृच्छिकदत्तपथः">Random 32-bit</button>
+        </div>
+      </div>
+
+      <!-- Live Logic Analyzer / Waveform Trace -->
+      <div class="पत्रकम् तरङ्गपत्रकम्">
+        <div class="पत्रकशीर्षकम्">
+          <div class="सचिह्नशीर्षकम्">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M2 12h5l3-9 5 18 3-9h4" />
+            </svg>
+            <span>Real-Time SmartPin Waveform Logic Analyzer (P2-B Monitored Lines)</span>
+            <span>Real-Time SmartPin Waveform Scope (P2-B Monitored Lines)</span>
+          </div>
+          <div class="तरङ्गोपकरणानि">
+            <button class="नुत्तकम् नुत्तकातिलघु नुत्तकगौणरूपरेखा" id="नुत्तकतरङ्गविरामः">Freeze Waveform</button>
+            <button class="नुत्तकम् नुत्तकातिलघु नुत्तकगौणरूपरेखा" id="नुत्तकतरङ्गमार्जनम्">Clear Trace</button>
+            <button class="नुत्तकम् नुत्तकातिलघु नुत्तकगौणरूपरेखा" id="नुत्तकतरङ्गविरामः">Freeze</button>
+            <button class="नुत्तकम् नुत्तकातिलघु नुत्तकगौणरूपरेखा" id="नुत्तकतरङ्गमार्जनम्">Clear</button>
+            <select id="कालविभागवरणम्" class="विशेषातिलघुवरणम्">
+              <option value="1">1 ms/div</option>
+              <option value="5" selected>5 ms/div</option>
+              <option value="20">20 ms/div</option>
+              <option value="100">100 ms/div</option>
+            </select>
+          </div>
+        </div>
+        <div class="चित्रपटधारकः">
+          <canvas id="तरङ्गचित्रपटः" width="900" height="190"></canvas>
+          <canvas id="तरङ्गचित्रपटः" width="900" height="180"></canvas>
+        </div>
+      </div>
+    </section>
+
+    <!-- RIGHT COLUMN: Expert Output (Parallax Captured Values, Value Export & TTY) -->
+    <section class="पटलम् दक्षिणपटलम्">
+      <div class="पटलशीर्षकम्">
+        <div class="प्रधानशीर्षकम्">
+          <span class="बिन्दुविशेषकः हरितबिन्दुः"></span>
+          <h2>Parallax P2-B Captured Output Values</h2>
+        </div>
+        <span class="चिह्नम् हरितचिह्नम्">Value Inspector</span>
+      </div>
+
+      <!-- Real-Time Captured Values Table Card -->
+      <div class="पत्रकम्">
+        <div class="पत्रकशीर्षकम्">
+          <span>Captured Result Bus Values (Q[31:0] via P2-B)</span>
+          <div class="कुञ्चिकाक्रियाः">
+            <button class="नुत्तकम् नुत्तकमरकतम् नुत्तकातिलघु" id="नुत्तकपैरलेक्सफलितनिर्यातम्">
+              <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                <polyline points="7 10 12 15 17 10" />
+                <line x1="12" y1="15" x2="12" y2="3" />
+              </svg>
+              Export Results (.csv)
+            </button>
+          </div>
+        </div>
+
+        <!-- Telemetry Metrics Banner -->
+        <div class="पैरलेक्समापनग्रिड्">
+          <div class="पैरलेक्समापनघटकम्">
+            <span class="दूरमापनाभिधानम्">WORDS STREAMED:</span>
+            <span class="दूरमापनमानम् हरिताभनीलपाठ्यम्" id="पैरलेक्ससम्प्रेषितशब्दाः">0</span>
+          </div>
+          <div class="पैरलेक्समापनघटकम्">
+            <span class="दूरमापनाभिधानम्">WORDS CAPTURED:</span>
+            <span class="दूरमापनमानम् हरितपाठ्यम्" id="पैरलेक्सगृहीतशब्दाः">0</span>
+          </div>
+          <div class="पैरलेक्समापनघटकम्">
+            <span class="दूरमापनाभिधानम्">RATE:</span>
+            <span class="दूरमापनमानम् पीतपाठ्यम्" id="पैरलेक्सप्रवहणदरः">0.0 MB/s</span>
+          </div>
+          <div class="पैरलेक्समापनघटकम्">
+            <span class="दूरमापनाभिधानम्">RESULT BUS:</span>
+            <span class="दूरमापनमानम्" id="फलितदत्तपथमानम्">0x00000000</span>
+          </div>
+        </div>
+
+        <!-- Scrollable Captured Values Table -->
+        <div class="पैरलेक्ससारिणीधारकः">
+          <table class="पैरलेक्ससारिणी">
+            <thead>
+              <tr>
+                <th>OFFSET</th>
+                <th>INPUT D[31:0] (P2-A)</th>
+                <th>RESULT Q[31:0] (P2-B)</th>
+                <th>STATUS</th>
+              </tr>
+            </thead>
+            <tbody id="पैरलेक्ससारिणीकलेवरम्">
+              <tr>
+                <td colspan="4" class="रिक्तसारिणीपाठ्यम्">Load a file into Parallax P2-A or strobe the bus to inspect
+                  captured output values...</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Hardware Status Flags Strip -->
+        <div class="दत्तपथवाचनपङ्क्तिः">
+          <div class="वाचनघटकम्">
+            <span class="वाचनाभिधानम्">DATA_READY FLAG:</span>
+            <span class="वाचनध्वजः सक्रियध्वजः" id="ध्वजदत्तसज्जता">HIGH</span>
+          </div>
+          <div class="वाचनघटकम्">
+            <span class="वाचनाभिधानम्">VIRTIO IRQ:</span>
+            <span class="वाचनध्वजः निष्क्रियध्वजः" id="ध्वजअन्तर्भङ्गः">LOW</span>
+          </div>
+          <div class="वाचनघटकम्">
+            <span class="वाचनाभिधानम्">SAMPLE RATE:</span>
+            <span class="वाचनमानम् हरिताभनीलपाठ्यम्">2.0 MSa/s</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Live Interactive RISC-V SoC Console Shell -->
+      <div class="पत्रकम् प्रान्तस्थानपत्रकम्">
+        <div class="पत्रकशीर्षकम्">
+          <div class="सचिह्नशीर्षकम्">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2">
+              <polyline points="4 17 10 11 4 5" />
+              <line x1="12" y1="19" x2="20" y2="19" />
+            </svg>
+            <span>RISC-V SoC Linux / RTOS Serial Console (UART @ 115200 Baud via P2-B)</span>
+          </div>
+          <div class="प्रान्तस्थानक्रियाः">
+            <span class="चिह्नम् मरकतचिह्नम्">UART LINK ACTIVE</span>
+            <span class="चिह्नम् मरकतचिह्नम्">UART ACTIVE</span>
+            <button class="नुत्तकम् नुत्तकातिलघु नुत्तकगौणरूपरेखा" id="नुत्तकप्रान्तस्थानमार्जनम्">Clear</button>
+            <button class="नुत्तकम् नुत्तकातिलघु नुत्तकहरिताभनीलरूपरेखा" id="नुत्तकप्रवेशनप्रेषणम्">Enter</button>
+            <button class="नुत्तकम् नुत्तकातिलघु नुत्तकसचेतनारूपरेखा" id="नुत्तकविरामप्रेषणम्">Ctrl+C</button>
+          </div>
+        </div>
+
+        <div class="प्रान्तस्थानकलेवरम्" id="प्रान्तस्थाननिर्गमः">
+          <div class="प्रान्तस्थानपङ्क्तिः तन्त्रसन्देशः">--- Connected to Raspberry Pi 4 USB Bridge (/dev/ttyUSB1) ---
+          </div>
+          <div class="प्रान्तस्थानपङ्क्तिः तन्त्रसन्देशः">--- Parallax P2-B Zero-Delay Hardware UART Passthrough (115200
+            Baud) ---</div>
+          <div class="प्रान्तस्थानपङ्क्तिः सूचनासन्देशः">ECP5-25F VexRiscv SoC BIOS initialized.</div>
+          <div class="प्रान्तस्थानपङ्क्तिः सूचनासन्देशः">Memory: 32MB SDRAM detected at 0x40000000</div>
+          <div class="प्रान्तस्थानपङ्क्तिः सूचनासन्देशः">Loading Linux Kernel from SPI flash / VirtIO block ram...</div>
+          <div class="प्रान्तस्थानपङ्क्तिः">[ 0.000000] Linux version 5.15.0-litex (riscv32-buildroot-linux-gnu)</div>
+          <div class="प्रान्तस्थानपङ्क्तिः">[ 0.000000] CPU: VexRiscv RV32IMAC rev 1.3</div>
+          <div class="प्रान्तस्थानपङ्क्तिः">[ 0.142010] virtio_blk virtio0: [vda] 65536 512-byte logical blocks (33.5
+            MB)</div>
+          <div class="प्रान्तस्थानपङ्क्तिः">[ 0.412890] Welcome to PivotVLSI Buildroot Linux!</div>
+          <div class="प्रान्तस्थानपङ्क्तिः प्रेरकम्">root@pivotvlsi-ecp5:~# <span class="प्रान्तस्थानप्रदर्शकः"></span>
+          </div>
+          <div class="प्रान्तस्थानपङ्क्तिः prompt">root@pivotvlsi-ecp5:~# <span class="प्रान्तस्थानप्रदर्शकः"></span>
+          </div>
+        </div>
+
+        <form class="प्रान्तस्थाननिवेशपट्टिका" id="प्रान्तस्थाननिवेशप्रपत्रम्">
+          <span class="प्रेरकोपसर्गः">root@ecp5:~#</span>
+          <input type="text" id="प्रान्तस्थाननिवेशः" class="प्रान्तस्थाननिवेशकम्"
+            placeholder="Type command (e.g. ls, uname -a, memtool, cat /proc/cpuinfo, ./blink)..." autocomplete="off">
+          <button type="submit" class="नुत्तकम् नुत्तकहरिताभनीलम् नुत्तकलघु">Send</button>
+        </form>
+      </div>
+
+    </section>
+  </main>
+
+  <!-- PivotVLSI Clean Footer -->
+  <footer class="स्थानपादपीठम्">
+    <div class="पादपीठप्रधानम्">
+      <div class="पादपीठसंज्ञा">
+        <a href="https://pivotvlsi.in/">
+          <img src="company_logo.png" alt="PIVOT Logo" class="पादपीठमुद्रा">
+        </a>
+        <div class="पादपीठसंज्ञापाठ्यम्">
+          <h4>PIVOT | Elevating Your Potential</h4>
+          <p>Remote FPGA Laboratory &bull; <a href="https://pivotvlsi.in/" target="_blank">pivotvlsi.in</a></p>
+        </div>
+      </div>
+
+      <ul class="पादपीठसम्पर्काः">
+        <li><a href="https://pivotvlsi.in/">Home</a></li>
+        <li><a href="https://pivotvlsi.in/coming-soon.html">Courses</a></li>
+        <li><a href="https://pivotvlsi.in/coming-soon.html">Services</a></li>
+        <li><a href="../hardware_schematic.html" target="_blank">Schematic</a></li>
+        <li><a href="https://pivotvlsi.in/contact.html">Contact Us</a></li>
+      </ul>
+
+      <div class="लघुसामाजिकपङ्क्तिः">
+        <a href="mailto:info@pivotvlsi.in" title="Email">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
+            <polyline points="22,6 12,13 2,6" />
+          </svg>
+        </a>
+        <a href="https://www.linkedin.com/in/mangalamnatarajan-raaman-8938662a8/" target="_blank" title="LinkedIn">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" />
+            <rect x="2" y="9" width="4" height="12" />
+            <circle cx="4" cy="4" r="2" />
+          </svg>
+        </a>
+        <a href="https://t.me/9994108159" target="_blank" title="Telegram">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="22" y1="2" x2="11" y2="13" />
+            <polygon points="22 2 15 22 11 13 2 9 22 2" />
+          </svg>
+        </a>
+        <a href="https://wa.me/919994108159" target="_blank" title="WhatsApp">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
+            <path
+              d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" />
+          </svg>
+        </a>
+      </div>
+    </div>
+
+    <div class="पादपीठाधस्तनम्">
+      <span>&copy; 2026 PIVOT VLSI. All rights reserved.</span>
+    </div>
+  </footer>
+
+  <script src="online_fpga.js"></script>
+</body>
+
+</html>

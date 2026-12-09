@@ -1,0 +1,385 @@
+<?xml version="1.0"?>
+<?mso-application progid="Excel.Sheet"?>
+<Workbook xmlns="urn:schemas-microsoft-com:office:spreadsheet"
+ xmlns:o="urn:schemas-microsoft-com:office:office"
+ xmlns:x="urn:schemas-microsoft-com:office:excel"
+ xmlns:ss="urn:schemas-microsoft-com:office:spreadsheet"
+ xmlns:html="http://www.w3.org/TR/REC-html40">
+ <Styles>
+  <Style ss:ID="Default" ss:Name="Normal">
+   <Alignment ss:Vertical="Center"/>
+   <Borders/>
+   <Font ss:FontName="Calibri" x:Family="Swiss" ss:Size="11" ss:Color="#000000"/>
+   <Interior/>
+   <NumberFormat/>
+   <Protection/>
+  </Style>
+  <Style ss:ID="sTitle">
+   <Alignment ss:Horizontal="Center" ss:Vertical="Center"/>
+   <Font ss:FontName="Calibri" x:Family="Swiss" ss:Size="16" ss:Bold="1" ss:Color="#1E3A8A"/>
+   <Interior ss:Color="#DBEAFE" ss:Pattern="Solid"/>
+  </Style>
+  <Style ss:ID="sSubTitle">
+   <Alignment ss:Horizontal="Center" ss:Vertical="Center"/>
+   <Font ss:FontName="Calibri" x:Family="Swiss" ss:Size="10" ss:Italic="1" ss:Color="#475569"/>
+   <Interior ss:Color="#F1F5F9" ss:Pattern="Solid"/>
+  </Style>
+  <Style ss:ID="sHeader">
+   <Alignment ss:Horizontal="Center" ss:Vertical="Center" ss:WrapText="1"/>
+   <Borders>
+    <Border ss:Position="Bottom" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#CBD5E1"/>
+    <Border ss:Position="Top" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#CBD5E1"/>
+    <Border ss:Position="Left" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#CBD5E1"/>
+    <Border ss:Position="Right" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#CBD5E1"/>
+   </Borders>
+   <Font ss:FontName="Calibri" x:Family="Swiss" ss:Size="11" ss:Bold="1" ss:Color="#FFFFFF"/>
+   <Interior ss:Color="#1E40AF" ss:Pattern="Solid"/>
+  </Style>
+  <Style ss:ID="sRowCenter">
+   <Alignment ss:Horizontal="Center" ss:Vertical="Center"/>
+   <Borders>
+    <Border ss:Position="Bottom" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#E2E8F0"/>
+    <Border ss:Position="Top" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#E2E8F0"/>
+    <Border ss:Position="Left" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#E2E8F0"/>
+    <Border ss:Position="Right" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#E2E8F0"/>
+   </Borders>
+   <Font ss:FontName="Calibri" x:Family="Swiss" ss:Size="10"/>
+  </Style>
+  <Style ss:ID="sRowLeft">
+   <Alignment ss:Horizontal="Left" ss:Vertical="Center"/>
+   <Borders>
+    <Border ss:Position="Bottom" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#E2E8F0"/>
+    <Border ss:Position="Top" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#E2E8F0"/>
+    <Border ss:Position="Left" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#E2E8F0"/>
+    <Border ss:Position="Right" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#E2E8F0"/>
+   </Borders>
+   <Font ss:FontName="Calibri" x:Family="Swiss" ss:Size="10"/>
+  </Style>
+  <Style ss:ID="sRowPart">
+   <Alignment ss:Horizontal="Left" ss:Vertical="Center"/>
+   <Borders>
+    <Border ss:Position="Bottom" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#E2E8F0"/>
+    <Border ss:Position="Top" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#E2E8F0"/>
+    <Border ss:Position="Left" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#E2E8F0"/>
+    <Border ss:Position="Right" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#E2E8F0"/>
+   </Borders>
+   <Font ss:FontName="Calibri" x:Family="Swiss" ss:Size="9" ss:Color="#64748B"/>
+  </Style>
+  <Style ss:ID="sRowQty">
+   <Alignment ss:Horizontal="Center" ss:Vertical="Center"/>
+   <Borders>
+    <Border ss:Position="Bottom" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#E2E8F0"/>
+    <Border ss:Position="Top" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#E2E8F0"/>
+    <Border ss:Position="Left" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#E2E8F0"/>
+    <Border ss:Position="Right" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#E2E8F0"/>
+   </Borders>
+   <Font ss:FontName="Calibri" x:Family="Swiss" ss:Size="10" ss:Bold="1"/>
+  </Style>
+  <Style ss:ID="sRowCurrency">
+   <Alignment ss:Horizontal="Right" ss:Vertical="Center"/>
+   <Borders>
+    <Border ss:Position="Bottom" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#E2E8F0"/>
+    <Border ss:Position="Top" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#E2E8F0"/>
+    <Border ss:Position="Left" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#E2E8F0"/>
+    <Border ss:Position="Right" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#E2E8F0"/>
+   </Borders>
+   <Font ss:FontName="Calibri" x:Family="Swiss" ss:Size="10"/>
+   <NumberFormat ss:Format="&quot;$&quot;#,##0.00"/>
+  </Style>
+  <Style ss:ID="sRowCurrencyFormula">
+   <Alignment ss:Horizontal="Right" ss:Vertical="Center"/>
+   <Borders>
+    <Border ss:Position="Bottom" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#E2E8F0"/>
+    <Border ss:Position="Top" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#E2E8F0"/>
+    <Border ss:Position="Left" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#E2E8F0"/>
+    <Border ss:Position="Right" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#E2E8F0"/>
+   </Borders>
+   <Font ss:FontName="Calibri" x:Family="Swiss" ss:Size="10" ss:Bold="1" ss:Color="#0F172A"/>
+   <NumberFormat ss:Format="&quot;$&quot;#,##0.00"/>
+  </Style>
+  <Style ss:ID="sTotalLabel">
+   <Alignment ss:Horizontal="Right" ss:Vertical="Center"/>
+   <Borders>
+    <Border ss:Position="Bottom" ss:LineStyle="Double" ss:Weight="3" ss:Color="#1E3A8A"/>
+    <Border ss:Position="Top" ss:LineStyle="Continuous" ss:Weight="2" ss:Color="#1E3A8A"/>
+    <Border ss:Position="Left" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#CBD5E1"/>
+    <Border ss:Position="Right" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#CBD5E1"/>
+   </Borders>
+   <Font ss:FontName="Calibri" x:Family="Swiss" ss:Size="11" ss:Bold="1" ss:Color="#1E3A8A"/>
+   <Interior ss:Color="#DBEAFE" ss:Pattern="Solid"/>
+  </Style>
+  <Style ss:ID="sTotalValue">
+   <Alignment ss:Horizontal="Right" ss:Vertical="Center"/>
+   <Borders>
+    <Border ss:Position="Bottom" ss:LineStyle="Double" ss:Weight="3" ss:Color="#1E3A8A"/>
+    <Border ss:Position="Top" ss:LineStyle="Continuous" ss:Weight="2" ss:Color="#1E3A8A"/>
+    <Border ss:Position="Left" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#CBD5E1"/>
+    <Border ss:Position="Right" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#CBD5E1"/>
+   </Borders>
+   <Font ss:FontName="Calibri" x:Family="Swiss" ss:Size="12" ss:Bold="1" ss:Color="#1E3A8A"/>
+   <Interior ss:Color="#BFDBFE" ss:Pattern="Solid"/>
+   <NumberFormat ss:Format="&quot;$&quot;#,##0.00"/>
+  </Style>
+ </Styles>
+ <Worksheet ss:Name="FPGA_Bench_BOM">
+  <Table ss:ExpandedColumnCount="7" ss:ExpandedRowCount="24" x:FullColumns="1"
+   x:FullRows="1" ss:DefaultRowHeight="20">
+   <Column ss:Width="30"/>
+   <Column ss:Width="120"/>
+   <Column ss:Width="280"/>
+   <Column ss:Width="140"/>
+   <Column ss:Width="40"/>
+   <Column ss:Width="75"/>
+   <Column ss:Width="85"/>
+   
+   <!-- Title Row -->
+   <Row ss:Height="28">
+    <Cell ss:MergeAcross="6" ss:StyleID="sTitle"><Data ss:Type="String">ONLINE REMOTE FPGA LAB - EXHAUSTIVE BILL OF MATERIALS (BOM)</Data></Cell>
+   </Row>
+   <Row ss:Height="20">
+    <Cell ss:MergeAcross="6" ss:StyleID="sSubTitle"><Data ss:Type="String">Complete Rig: Raspberry Pi 4 + Dual Parallax P2 + Colorlight ECP5 (106 GPIOs) + Power, Cabling, Thermal &amp; Mounting</Data></Cell>
+   </Row>
+   
+   <!-- Table Headers -->
+   <Row ss:Height="24">
+    <Cell ss:StyleID="sHeader"><Data ss:Type="String">Item</Data></Cell>
+    <Cell ss:StyleID="sHeader"><Data ss:Type="String">Subsystem Category</Data></Cell>
+    <Cell ss:StyleID="sHeader"><Data ss:Type="String">Component &amp; Technical Description</Data></Cell>
+    <Cell ss:StyleID="sHeader"><Data ss:Type="String">Manufacturer Part #</Data></Cell>
+    <Cell ss:StyleID="sHeader"><Data ss:Type="String">Qty</Data></Cell>
+    <Cell ss:StyleID="sHeader"><Data ss:Type="String">Unit Price</Data></Cell>
+    <Cell ss:StyleID="sHeader"><Data ss:Type="String">Total Price</Data></Cell>
+   </Row>
+
+   <!-- Item 1: Raspberry Pi 4 Model B -->
+   <Row>
+    <Cell ss:StyleID="sRowCenter"><Data ss:Type="Number">1</Data></Cell>
+    <Cell ss:StyleID="sRowLeft"><Data ss:Type="String">Host Workstation</Data></Cell>
+    <Cell ss:StyleID="sRowLeft"><Data ss:Type="String">Raspberry Pi 4 Model B (4GB RAM, Quad Cortex-A72)</Data></Cell>
+    <Cell ss:StyleID="sRowPart"><Data ss:Type="String">RPI4-MODBP-4GB</Data></Cell>
+    <Cell ss:StyleID="sRowQty"><Data ss:Type="Number">1</Data></Cell>
+    <Cell ss:StyleID="sRowCurrency"><Data ss:Type="Number">55.00</Data></Cell>
+    <Cell ss:StyleID="sRowCurrencyFormula" ss:Formula="=RC[-2]*RC[-1]"><Data ss:Type="Number">55.00</Data></Cell>
+   </Row>
+
+   <!-- Item 2: Pi 4 Power Supply -->
+   <Row>
+    <Cell ss:StyleID="sRowCenter"><Data ss:Type="Number">2</Data></Cell>
+    <Cell ss:StyleID="sRowLeft"><Data ss:Type="String">Power Delivery</Data></Cell>
+    <Cell ss:StyleID="sRowLeft"><Data ss:Type="String">Official Raspberry Pi 15W USB-C Power Adapter (5.1V / 3.0A DC)</Data></Cell>
+    <Cell ss:StyleID="sRowPart"><Data ss:Type="String">KSA-15E-051300HU</Data></Cell>
+    <Cell ss:StyleID="sRowQty"><Data ss:Type="Number">1</Data></Cell>
+    <Cell ss:StyleID="sRowCurrency"><Data ss:Type="Number">8.00</Data></Cell>
+    <Cell ss:StyleID="sRowCurrencyFormula" ss:Formula="=RC[-2]*RC[-1]"><Data ss:Type="Number">8.00</Data></Cell>
+   </Row>
+
+   <!-- Item 3: MicroSD OS Card -->
+   <Row>
+    <Cell ss:StyleID="sRowCenter"><Data ss:Type="Number">3</Data></Cell>
+    <Cell ss:StyleID="sRowLeft"><Data ss:Type="String">Host Storage</Data></Cell>
+    <Cell ss:StyleID="sRowLeft"><Data ss:Type="String">SanDisk Ultra 64GB MicroSDXC Card (A1, Class 10 OS Drive)</Data></Cell>
+    <Cell ss:StyleID="sRowPart"><Data ss:Type="String">SDSQUNC-064G</Data></Cell>
+    <Cell ss:StyleID="sRowQty"><Data ss:Type="Number">1</Data></Cell>
+    <Cell ss:StyleID="sRowCurrency"><Data ss:Type="Number">11.00</Data></Cell>
+    <Cell ss:StyleID="sRowCurrencyFormula" ss:Formula="=RC[-2]*RC[-1]"><Data ss:Type="Number">11.00</Data></Cell>
+   </Row>
+
+   <!-- Item 4: Parallax P2-A -->
+   <Row>
+    <Cell ss:StyleID="sRowCenter"><Data ss:Type="Number">4</Data></Cell>
+    <Cell ss:StyleID="sRowLeft"><Data ss:Type="String">Co-Processor (In)</Data></Cell>
+    <Cell ss:StyleID="sRowLeft"><Data ss:Type="String">Parallax P2 Eval Board (Rev C) — Inbound Master (Drives 54 Lines)</Data></Cell>
+    <Cell ss:StyleID="sRowPart"><Data ss:Type="String">Parallax #64000</Data></Cell>
+    <Cell ss:StyleID="sRowQty"><Data ss:Type="Number">1</Data></Cell>
+    <Cell ss:StyleID="sRowCurrency"><Data ss:Type="Number">89.00</Data></Cell>
+    <Cell ss:StyleID="sRowCurrencyFormula" ss:Formula="=RC[-2]*RC[-1]"><Data ss:Type="Number">89.00</Data></Cell>
+   </Row>
+
+   <!-- Item 5: Parallax P2-B -->
+   <Row>
+    <Cell ss:StyleID="sRowCenter"><Data ss:Type="Number">5</Data></Cell>
+    <Cell ss:StyleID="sRowLeft"><Data ss:Type="String">Co-Processor (Out)</Data></Cell>
+    <Cell ss:StyleID="sRowLeft"><Data ss:Type="String">Parallax P2 Eval Board (Rev C) — Outbound Monitor (52 Lines) &amp; TTY</Data></Cell>
+    <Cell ss:StyleID="sRowPart"><Data ss:Type="String">Parallax #64000</Data></Cell>
+    <Cell ss:StyleID="sRowQty"><Data ss:Type="Number">1</Data></Cell>
+    <Cell ss:StyleID="sRowCurrency"><Data ss:Type="Number">89.00</Data></Cell>
+    <Cell ss:StyleID="sRowCurrencyFormula" ss:Formula="=RC[-2]*RC[-1]"><Data ss:Type="Number">89.00</Data></Cell>
+   </Row>
+
+   <!-- Item 6: Target FPGA Module -->
+   <Row>
+    <Cell ss:StyleID="sRowCenter"><Data ss:Type="Number">6</Data></Cell>
+    <Cell ss:StyleID="sRowLeft"><Data ss:Type="String">Target FPGA</Data></Cell>
+    <Cell ss:StyleID="sRowLeft"><Data ss:Type="String">Colorlight i5 Module (Lattice ECP5-25F, 24k LUTs, 32MB SDRAM)</Data></Cell>
+    <Cell ss:StyleID="sRowPart"><Data ss:Type="String">Colorlight i5-v7.0</Data></Cell>
+    <Cell ss:StyleID="sRowQty"><Data ss:Type="Number">1</Data></Cell>
+    <Cell ss:StyleID="sRowCurrency"><Data ss:Type="Number">28.00</Data></Cell>
+    <Cell ss:StyleID="sRowCurrencyFormula" ss:Formula="=RC[-2]*RC[-1]"><Data ss:Type="Number">28.00</Data></Cell>
+   </Row>
+
+   <!-- Item 7: Extension Board -->
+   <Row>
+    <Cell ss:StyleID="sRowCenter"><Data ss:Type="Number">7</Data></Cell>
+    <Cell ss:StyleID="sRowLeft"><Data ss:Type="String">FPGA Breakout</Data></Cell>
+    <Cell ss:StyleID="sRowLeft"><Data ss:Type="String">Colorlight Extension Motherboard (SODIMM-200 + 106 GPIO Headers)</Data></Cell>
+    <Cell ss:StyleID="sRowPart"><Data ss:Type="String">i5-ext-board</Data></Cell>
+    <Cell ss:StyleID="sRowQty"><Data ss:Type="Number">1</Data></Cell>
+    <Cell ss:StyleID="sRowCurrency"><Data ss:Type="Number">18.00</Data></Cell>
+    <Cell ss:StyleID="sRowCurrencyFormula" ss:Formula="=RC[-2]*RC[-1]"><Data ss:Type="Number">18.00</Data></Cell>
+   </Row>
+
+   <!-- Item 8: FPGA Power Adapter -->
+   <Row>
+    <Cell ss:StyleID="sRowCenter"><Data ss:Type="Number">8</Data></Cell>
+    <Cell ss:StyleID="sRowLeft"><Data ss:Type="String">Power Delivery</Data></Cell>
+    <Cell ss:StyleID="sRowLeft"><Data ss:Type="String">5.0V / 4.0A DC Barrel Jack Power Adapter (5.5mm x 2.1mm Center-Pos)</Data></Cell>
+    <Cell ss:StyleID="sRowPart"><Data ss:Type="String">PWR-5V4A-DC</Data></Cell>
+    <Cell ss:StyleID="sRowQty"><Data ss:Type="Number">1</Data></Cell>
+    <Cell ss:StyleID="sRowCurrency"><Data ss:Type="Number">9.00</Data></Cell>
+    <Cell ss:StyleID="sRowCurrencyFormula" ss:Formula="=RC[-2]*RC[-1]"><Data ss:Type="Number">9.00</Data></Cell>
+   </Row>
+
+   <!-- Item 9: FT232H JTAG Flasher -->
+   <Row>
+    <Cell ss:StyleID="sRowCenter"><Data ss:Type="Number">9</Data></Cell>
+    <Cell ss:StyleID="sRowLeft"><Data ss:Type="String">FPGA Programmer</Data></Cell>
+    <Cell ss:StyleID="sRowLeft"><Data ss:Type="String">FT232H High-Speed USB to JTAG Programmer Mini Module (30MHz MPSSE)</Data></Cell>
+    <Cell ss:StyleID="sRowPart"><Data ss:Type="String">FT232H-DEV-MOD</Data></Cell>
+    <Cell ss:StyleID="sRowQty"><Data ss:Type="Number">1</Data></Cell>
+    <Cell ss:StyleID="sRowCurrency"><Data ss:Type="Number">15.00</Data></Cell>
+    <Cell ss:StyleID="sRowCurrencyFormula" ss:Formula="=RC[-2]*RC[-1]"><Data ss:Type="Number">15.00</Data></Cell>
+   </Row>
+
+   <!-- Item 10: USB Cable (P2-A) -->
+   <Row>
+    <Cell ss:StyleID="sRowCenter"><Data ss:Type="Number">10</Data></Cell>
+    <Cell ss:StyleID="sRowLeft"><Data ss:Type="String">USB Cabling</Data></Cell>
+    <Cell ss:StyleID="sRowLeft"><Data ss:Type="String">USB-A to Micro-USB 2.0 Shielded Cable 1m (Pi ➔ P2-A Inbound)</Data></Cell>
+    <Cell ss:StyleID="sRowPart"><Data ss:Type="String">CBL-USBA-MICRO-1M</Data></Cell>
+    <Cell ss:StyleID="sRowQty"><Data ss:Type="Number">1</Data></Cell>
+    <Cell ss:StyleID="sRowCurrency"><Data ss:Type="Number">3.50</Data></Cell>
+    <Cell ss:StyleID="sRowCurrencyFormula" ss:Formula="=RC[-2]*RC[-1]"><Data ss:Type="Number">3.50</Data></Cell>
+   </Row>
+
+   <!-- Item 11: USB Cable (P2-B) -->
+   <Row>
+    <Cell ss:StyleID="sRowCenter"><Data ss:Type="Number">11</Data></Cell>
+    <Cell ss:StyleID="sRowLeft"><Data ss:Type="String">USB Cabling</Data></Cell>
+    <Cell ss:StyleID="sRowLeft"><Data ss:Type="String">USB-A to Micro-USB 2.0 Shielded Cable 1m (Pi ➔ P2-B Outbound/TTY)</Data></Cell>
+    <Cell ss:StyleID="sRowPart"><Data ss:Type="String">CBL-USBA-MICRO-1M</Data></Cell>
+    <Cell ss:StyleID="sRowQty"><Data ss:Type="Number">1</Data></Cell>
+    <Cell ss:StyleID="sRowCurrency"><Data ss:Type="Number">3.50</Data></Cell>
+    <Cell ss:StyleID="sRowCurrencyFormula" ss:Formula="=RC[-2]*RC[-1]"><Data ss:Type="Number">3.50</Data></Cell>
+   </Row>
+
+   <!-- Item 12: USB Cable (FT232H) -->
+   <Row>
+    <Cell ss:StyleID="sRowCenter"><Data ss:Type="Number">12</Data></Cell>
+    <Cell ss:StyleID="sRowLeft"><Data ss:Type="String">USB Cabling</Data></Cell>
+    <Cell ss:StyleID="sRowLeft"><Data ss:Type="String">USB-A to USB-C 3.0 High-Speed Cable 1m (Pi ➔ FT232H JTAG)</Data></Cell>
+    <Cell ss:StyleID="sRowPart"><Data ss:Type="String">CBL-USBA-USBC-1M</Data></Cell>
+    <Cell ss:StyleID="sRowQty"><Data ss:Type="Number">1</Data></Cell>
+    <Cell ss:StyleID="sRowCurrency"><Data ss:Type="Number">4.00</Data></Cell>
+    <Cell ss:StyleID="sRowCurrencyFormula" ss:Formula="=RC[-2]*RC[-1]"><Data ss:Type="Number">4.00</Data></Cell>
+   </Row>
+
+   <!-- Item 13: Dupont Ribbon Harness -->
+   <Row>
+    <Cell ss:StyleID="sRowCenter"><Data ss:Type="Number">13</Data></Cell>
+    <Cell ss:StyleID="sRowLeft"><Data ss:Type="String">Digital Interconnect</Data></Cell>
+    <Cell ss:StyleID="sRowLeft"><Data ss:Type="String">Female-to-Female Dupont Jumper Ribbon Cables (120 wires, 2.54mm pitch)</Data></Cell>
+    <Cell ss:StyleID="sRowPart"><Data ss:Type="String">0.1&quot; Dupont 40p x3</Data></Cell>
+    <Cell ss:StyleID="sRowQty"><Data ss:Type="Number">1</Data></Cell>
+    <Cell ss:StyleID="sRowCurrency"><Data ss:Type="Number">6.00</Data></Cell>
+    <Cell ss:StyleID="sRowCurrencyFormula" ss:Formula="=RC[-2]*RC[-1]"><Data ss:Type="Number">6.00</Data></Cell>
+   </Row>
+
+   <!-- Item 14: Star Ground Strap Wire -->
+   <Row>
+    <Cell ss:StyleID="sRowCenter"><Data ss:Type="Number">14</Data></Cell>
+    <Cell ss:StyleID="sRowLeft"><Data ss:Type="String">Ground Bonding</Data></Cell>
+    <Cell ss:StyleID="sRowLeft"><Data ss:Type="String">Common Star-Ground Strap Wire Harness (4-way 0V bonding bridge)</Data></Cell>
+    <Cell ss:StyleID="sRowPart"><Data ss:Type="String">GND-STRAP-4WAY</Data></Cell>
+    <Cell ss:StyleID="sRowQty"><Data ss:Type="Number">1</Data></Cell>
+    <Cell ss:StyleID="sRowCurrency"><Data ss:Type="Number">2.00</Data></Cell>
+    <Cell ss:StyleID="sRowCurrencyFormula" ss:Formula="=RC[-2]*RC[-1]"><Data ss:Type="Number">2.00</Data></Cell>
+   </Row>
+
+   <!-- Item 15: Thermal Heatsink Set -->
+   <Row>
+    <Cell ss:StyleID="sRowCenter"><Data ss:Type="Number">15</Data></Cell>
+    <Cell ss:StyleID="sRowLeft"><Data ss:Type="String">Thermal Cooling</Data></Cell>
+    <Cell ss:StyleID="sRowLeft"><Data ss:Type="String">Self-Adhesive Anodized Aluminum Heatsink Kit (Pi 4 SoC + Lattice ECP5)</Data></Cell>
+    <Cell ss:StyleID="sRowPart"><Data ss:Type="String">HSINK-ALUM-14MM</Data></Cell>
+    <Cell ss:StyleID="sRowQty"><Data ss:Type="Number">1</Data></Cell>
+    <Cell ss:StyleID="sRowCurrency"><Data ss:Type="Number">2.50</Data></Cell>
+    <Cell ss:StyleID="sRowCurrencyFormula" ss:Formula="=RC[-2]*RC[-1]"><Data ss:Type="Number">2.50</Data></Cell>
+   </Row>
+
+   <!-- Item 16: Silent 5V Cooling Fan -->
+   <Row>
+    <Cell ss:StyleID="sRowCenter"><Data ss:Type="Number">16</Data></Cell>
+    <Cell ss:StyleID="sRowLeft"><Data ss:Type="String">Thermal Cooling</Data></Cell>
+    <Cell ss:StyleID="sRowLeft"><Data ss:Type="String">5V DC Silent 40x40x10mm Brushless Cooling Fan (GPIO Pin 4/6 Powered)</Data></Cell>
+    <Cell ss:StyleID="sRowPart"><Data ss:Type="String">FAN-5V-4010</Data></Cell>
+    <Cell ss:StyleID="sRowQty"><Data ss:Type="Number">1</Data></Cell>
+    <Cell ss:StyleID="sRowCurrency"><Data ss:Type="Number">3.50</Data></Cell>
+    <Cell ss:StyleID="sRowCurrencyFormula" ss:Formula="=RC[-2]*RC[-1]"><Data ss:Type="Number">3.50</Data></Cell>
+   </Row>
+
+   <!-- Item 17: Ethernet Patch Cable -->
+   <Row>
+    <Cell ss:StyleID="sRowCenter"><Data ss:Type="Number">17</Data></Cell>
+    <Cell ss:StyleID="sRowLeft"><Data ss:Type="String">Networking</Data></Cell>
+    <Cell ss:StyleID="sRowLeft"><Data ss:Type="String">Cat6 UTP Gigabit Ethernet Patch Cable 1m (RJ45 for Host LAN)</Data></Cell>
+    <Cell ss:StyleID="sRowPart"><Data ss:Type="String">CAT6-PATCH-1M</Data></Cell>
+    <Cell ss:StyleID="sRowQty"><Data ss:Type="Number">1</Data></Cell>
+    <Cell ss:StyleID="sRowCurrency"><Data ss:Type="Number">3.00</Data></Cell>
+    <Cell ss:StyleID="sRowCurrencyFormula" ss:Formula="=RC[-2]*RC[-1]"><Data ss:Type="Number">3.00</Data></Cell>
+   </Row>
+
+   <!-- Item 18: Bench Standoffs & Baseplate -->
+   <Row>
+    <Cell ss:StyleID="sRowCenter"><Data ss:Type="Number">18</Data></Cell>
+    <Cell ss:StyleID="sRowLeft"><Data ss:Type="String">Mechanical / Bench</Data></Cell>
+    <Cell ss:StyleID="sRowLeft"><Data ss:Type="String">Laser-Cut Clear Acrylic Baseplate + M2.5/M3 Brass Standoff Kit (x24 pcs)</Data></Cell>
+    <Cell ss:StyleID="sRowPart"><Data ss:Type="String">STANDOFF-M25M3-SET</Data></Cell>
+    <Cell ss:StyleID="sRowQty"><Data ss:Type="Number">1</Data></Cell>
+    <Cell ss:StyleID="sRowCurrency"><Data ss:Type="Number">7.50</Data></Cell>
+    <Cell ss:StyleID="sRowCurrencyFormula" ss:Formula="=RC[-2]*RC[-1]"><Data ss:Type="Number">7.50</Data></Cell>
+   </Row>
+
+   <!-- Total Row with Dynamic SUM Formula -->
+   <Row ss:Height="26">
+    <Cell ss:MergeAcross="5" ss:StyleID="sTotalLabel"><Data ss:Type="String">TOTAL COMPLETE 100% OFF-THE-SHELF RIG COST:</Data></Cell>
+    <Cell ss:StyleID="sTotalValue" ss:Formula="=SUM(R[-18]C:R[-1]C)"><Data ss:Type="Number">365.00</Data></Cell>
+   </Row>
+  </Table>
+  <WorksheetOptions xmlns="urn:schemas-microsoft-com:office:excel">
+   <PageSetup>
+    <Layout x:Orientation="Landscape"/>
+    <Header x:Margin="0.3"/>
+    <Footer x:Margin="0.3"/>
+    <PageMargins x:Bottom="0.75" x:Left="0.7" x:Right="0.7" x:Top="0.75"/>
+   </PageSetup>
+   <FitToPage/>
+   <Print>
+    <ValidPrinterInfo/>
+    <PaperSizeIndex>9</PaperSizeIndex>
+    <Scale>100</Scale>
+    <HorizontalResolution>600</HorizontalResolution>
+    <VerticalResolution>600</VerticalResolution>
+   </Print>
+   <Selected/>
+   <Panes>
+    <Pane>
+     <Number>3</Number>
+     <ActiveRow>21</ActiveRow>
+     <ActiveCol>6</ActiveCol>
+    </Pane>
+   </Panes>
+   <ProtectObjects>False</ProtectObjects>
+   <ProtectScenarios>False</ProtectScenarios>
+  </WorksheetOptions>
+ </Worksheet>
+</Workbook>

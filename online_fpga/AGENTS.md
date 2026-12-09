@@ -1,0 +1,3 @@
+-Donot commit and push into github without explicit instruction
+-Keep all variables, class names, id names and function names everything in sanskrit in devanagari script.
+-All user facing text must be strictly in english

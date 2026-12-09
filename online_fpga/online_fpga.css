@@ -1,0 +1,1629 @@
+/* ==========================================================================
+   PivotVLSI Remote FPGA Lab Bench — High-Tech Sci-Fi Glassmorphism Stylesheet
+   Refactored as per AGENTS.md:
+   All variables, function names, class names, and id names in Sanskrit in Devanagari script.
+   ========================================================================== */
+
+:root {
+  --पृष्ठभूमि-अन्तरिक्षम्: #07090e;
+  --पृष्ठभूमि-पटलम्: #0e131f;
+  --पृष्ठभूमि-पत्रकम्: #131a29;
+  --पृष्ठभूमि-पत्रकम्-स्पर्शः: #172134;
+  --पृष्ठभूमि-प्रविष्टम्: #090d15;
+  
+  --सीमा-लघु: rgba(255, 255, 255, 0.08);
+  --सीमा-विशेषकः: rgba(56, 189, 248, 0.25);
+  --सीमा-सक्रियम्: rgba(56, 189, 248, 0.6);
+
+  --वर्ण-हरिताभनीलः: #38bdf8;
+  --वर्ण-नीलः: #2563eb;
+  --वर्ण-हरितः: #10b981;
+  --वर्ण-मरकतम्: #059669;
+  --वर्ण-पीतः: #f59e0b;
+  --वर्ण-पाटली: #f43f5e;
+  --वर्ण-धूम्रः: #a855f7;
+
+  --पाठ्य-मुख्यम्: #f3f4f6;
+  --पाठ्य-मन्दम्: #9ca3af;
+  --पाठ्य-सूक्ष्मम्: #6b7280;
+  
+  --अक्षरशैली-एकस्थानम्: 'JetBrains Mono', 'SF Mono', Consolas, monospace;
+  --अक्षरशैली-सामान्यम्: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--अक्षरशैली-सामान्यम्);
+  background: var(--पृष्ठभूमि-अन्तरिक्षम्);
+  color: var(--पाठ्य-मुख्यम्);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  overflow-x: hidden;
+  background-image: 
+    radial-gradient(ellipse at 15% 0%, rgba(37, 99, 235, 0.12) 0%, transparent 60%),
+    radial-gradient(ellipse at 85% 100%, rgba(16, 185, 129, 0.08) 0%, transparent 60%);
+}
+
+/* ==========================================================================
+   Navigation Bar (Pure PivotVLSI Glass Nav)
+   ========================================================================== */
+.नौकापट्टिका {
+  height: 80px;
+  background: rgba(6, 11, 26, 0.9);
+  backdrop-filter: blur(15px);
+  -webkit-backdrop-filter: blur(15px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  display: flex;
+  align-items: center;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+
+.नौकाकलेवरम् {
+  width: 90%;
+  max-width: 1720px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.नौकावामसमूहः {
+  display: flex;
+  align-items: center;
+}
+
+.मुद्रापेटिका {
+  display: flex;
+  align-items: center;
+}
+
+.नौकामुद्रा {
+  height: 60px; /* Restored to exact original visible size from pivotvlsi.in */
+  width: auto;
+  border-radius: 50%;
+  border: 1px solid rgba(0, 212, 255, 0.3);
+  box-shadow: 0 0 15px rgba(0, 212, 255, 0.2);
+  transition: transform 0.3s ease;
+}
+
+.नौकामुद्रा:hover {
+  transform: scale(1.05);
+}
+
+.नौकासम्पर्काः {
+  display: flex;
+  list-style: none;
+  gap: 30px;
+  margin: 0;
+  padding: 0;
+  align-items: center;
+}
+
+.नौकासम्पर्काः a {
+  color: #cbd5e1;
+  text-decoration: none;
+  font-size: 0.95rem;
+  font-weight: 500;
+  transition: 0.3s;
+}
+
+.नौकासम्पर्काः a:hover,
+.नौकासम्पर्काः a.सक्रियम् {
+  color: #00d4ff;
+}
+
+.नौकासम्पर्काः a.सक्रियम् {
+  font-weight: 700;
+  position: relative;
+}
+
+.नौकासम्पर्काः a.सक्रियम्::after {
+  content: '';
+  position: absolute;
+  bottom: -8px;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background: #00d4ff;
+  border-radius: 2px;
+  box-shadow: 0 0 8px #00d4ff;
+}
+
+.नौकास्थितिसमूहः {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+/* ==========================================================================
+   Clean Hardware Telemetry Ribbon
+   ========================================================================== */
+.पीठमापनपट्टिका {
+  background: rgba(10, 15, 28, 0.7);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  padding: 8px 24px;
+}
+
+.पीठमापनाभ्यन्तरम् {
+  width: 90%;
+  max-width: 1720px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 24px;
+  flex-wrap: wrap;
+}
+
+.स्थितिवटिका {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 12px;
+  border-radius: 20px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  font-family: var(--अक्षरशैली-एकस्थानम्);
+  background: rgba(16, 185, 129, 0.1);
+  border: 1px solid rgba(16, 185, 129, 0.3);
+  color: var(--वर्ण-हरितः);
+}
+
+.स्थितिबिन्दुः {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--वर्ण-हरितः);
+}
+
+.स्थितिबिन्दुः.स्पन्दनम् {
+  animation: स्पन्दबिन्दुः 2s infinite ease-in-out;
+}
+
+@keyframes स्पन्दबिन्दुः {
+  0%, 100% { opacity: 1; transform: scale(1); box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.6); }
+  50% { opacity: 0.8; transform: scale(1.1); box-shadow: 0 0 0 6px rgba(16, 185, 129, 0); }
+}
+
+.दूरमापनघटकम् {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.75rem;
+  font-family: var(--अक्षरशैली-एकस्थानम्);
+}
+
+.दूरमापनाभिधानम् {
+  color: var(--पाठ्य-सूक्ष्मम्);
+}
+
+.दूरमापनमानम् {
+  font-weight: 600;
+  color: var(--पाठ्य-मुख्यम्);
+}
+
+.पीतपाठ्यम् { color: var(--वर्ण-पीतः); }
+.हरितपाठ्यम् { color: var(--वर्ण-हरितः); }
+.हरिताभनीलपाठ्यम् { color: var(--वर्ण-हरिताभनीलः); }
+
+.सत्रसमयमापकः {
+  background: rgba(0, 0, 0, 0.3);
+  border: 1px solid var(--सीमा-लघु);
+  padding: 4px 10px;
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--अक्षरशैली-एकस्थानम्);
+}
+
+.समयमानम् {
+  color: var(--वर्ण-पीतः);
+  font-size: 0.85rem;
+}
+
+/* ==========================================================================
+   Layout Workbench Grid
+   ========================================================================== */
+.कर्मपीठविन्यासः {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 1fr 1.15fr;
+  gap: 20px;
+  padding: 20px 24px;
+  max-width: 1720px;
+  width: 100%;
+  margin: 0 auto;
+}
+
+@media (max-width: 1200px) {
+  .कर्मपीठविन्यासः {
+    grid-template-columns: 1fr;
+  }
+}
+
+.पटलम् {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.पटलशीर्षकम् {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 4px;
+}
+
+.प्रधानशीर्षकम् {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.प्रधानशीर्षकम् h2 {
+  font-size: 1.05rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: var(--पाठ्य-मुख्यम्);
+}
+
+.बिन्दुविशेषकः {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+}
+.हरिताभनीलविन्दुः { background: var(--वर्ण-हरिताभनीलः); box-shadow: 0 0 8px var(--वर्ण-हरिताभनीलः); }
+.हरितबिन्दुः { background: var(--वर्ण-हरितः); box-shadow: 0 0 8px var(--वर्ण-हरितः); }
+.नीलबिन्दुः { background: var(--वर्ण-हरिताभनीलः); box-shadow: 0 0 8px var(--वर्ण-हरिताभनीलः); }
+.पीतबिन्दुः { background: var(--वर्ण-पीतः); box-shadow: 0 0 8px var(--वर्ण-पीतः); }
+
+/* ==========================================================================
+   Cards & UI Containers
+   ========================================================================== */
+.पत्रकम् {
+  background: var(--पृष्ठभूमि-पत्रकम्);
+  border: 1px solid var(--सीमा-लघु);
+  border-radius: 12px;
+  padding: 18px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.25);
+  position: relative;
+  transition: border-color 0.2s ease;
+}
+
+.पत्रकम्:hover {
+  border-color: rgba(255, 255, 255, 0.14);
+}
+
+.पत्रकशीर्षकम् {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--पाठ्य-मुख्यम्);
+}
+
+.खण्डकसूचकम् {
+  font-family: var(--अक्षरशैली-एकस्थानम्);
+  font-size: 0.7rem;
+  background: rgba(37, 99, 235, 0.15);
+  border: 1px solid rgba(37, 99, 235, 0.35);
+  color: var(--वर्ण-हरिताभनीलः);
+  padding: 2px 7px;
+  border-radius: 4px;
+}
+
+.उपपट्टिका {
+  font-size: 0.72rem;
+  color: var(--पाठ्य-सूक्ष्मम्);
+}
+
+.चिह्नम् {
+  font-size: 0.68rem;
+  font-family: var(--अक्षरशैली-एकस्थानम्);
+  font-weight: 700;
+  padding: 3px 8px;
+  border-radius: 4px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.हरिताभनीलचिह्नम् { background: rgba(56, 189, 248, 0.12); color: var(--वर्ण-हरिताभनीलः); border: 1px solid rgba(56, 189, 248, 0.3); }
+.हरितचिह्नम् { background: rgba(16, 185, 129, 0.12); color: var(--वर्ण-हरितः); border: 1px solid rgba(16, 185, 129, 0.3); }
+.मरकतचिह्नम् { background: rgba(5, 150, 105, 0.2); color: #34d399; border: 1px solid rgba(5, 150, 105, 0.4); }
+.पीतचिह्नम् { background: rgba(245, 158, 11, 0.12); color: var(--वर्ण-पीतः); border: 1px solid rgba(245, 158, 11, 0.3); }
+.धूम्रचिह्नम् { background: rgba(168, 85, 247, 0.12); color: var(--वर्ण-धूम्रः); border: 1px solid rgba(168, 85, 247, 0.3); }
+
+/* ==========================================================================
+   Bitstream Flasher Area
+   ========================================================================== */
+.उपारोपणक्षेत्रम् {
+  border: 2px dashed rgba(56, 189, 248, 0.3);
+  background: rgba(8, 12, 20, 0.5);
+  border-radius: 10px;
+  padding: 20px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.उपारोपणक्षेत्रम्:hover, .उपारोपणक्षेत्रम्.कर्षणोपरि {
+  border-color: var(--वर्ण-हरिताभनीलः);
+  background: rgba(56, 189, 248, 0.05);
+}
+
+.उपारोपणचिह्नम् {
+  width: 32px;
+  height: 32px;
+  color: var(--वर्ण-हरिताभनीलः);
+}
+
+.उपारोपणपाठ्यम् strong {
+  display: block;
+  font-size: 0.88rem;
+  color: var(--पाठ्य-मुख्यम्);
+}
+
+.उपारोपणपाठ्यम् span {
+  font-size: 0.75rem;
+  color: var(--पाठ्य-सूक्ष्मम्);
+}
+
+.संस्कारकक्रियाः {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.संस्कारप्रगतिपट्टिका {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  background: var(--पृष्ठभूमि-प्रविष्टम्);
+  padding: 10px 14px;
+  border-radius: 8px;
+  border: 1px solid var(--सीमा-लघु);
+}
+
+.प्रगतिपथम् {
+  height: 7px;
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.प्रगतिपूरकम् {
+  height: 100%;
+  background: linear-gradient(90deg, var(--वर्ण-हरिताभनीलः), var(--वर्ण-हरितः));
+  transition: width 0.25s ease;
+  box-shadow: 0 0 10px rgba(56, 189, 248, 0.5);
+}
+
+.प्रगतिमापनम् {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.72rem;
+  font-family: var(--अक्षरशैली-एकस्थानम्);
+  color: var(--पाठ्य-मन्दम्);
+}
+
+/* ==========================================================================
+   Clock NCO Slider
+   ========================================================================== */
+.घटिकानियन्त्रणजालकम् {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.सर्पकाभिधानम् {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.8rem;
+  font-family: var(--अक्षरशैली-एकस्थानम्);
+}
+
+.पराससूचना {
+  color: var(--पाठ्य-सूक्ष्मम्);
+  font-size: 0.72rem;
+}
+
+.विशेषसर्पकः {
+  width: 100%;
+  height: 6px;
+  background: var(--पृष्ठभूमि-प्रविष्टम्);
+  border-radius: 3px;
+  outline: none;
+  appearance: none;
+  border: 1px solid var(--सीमा-लघु);
+}
+
+.विशेषसर्पकः::-webkit-slider-thumb {
+  appearance: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--वर्ण-पीतः);
+  cursor: pointer;
+  box-shadow: 0 0 10px rgba(245, 158, 11, 0.7);
+  border: 2px solid #fff;
+}
+
+.घटिकानुत्तकानि {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+/* ==========================================================================
+   16 Slide Switches
+   ========================================================================== */
+.सङ्ख्यावरणवेष्टनम् {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.सङ्ख्याभिधानम् {
+  font-family: var(--अक्षरशैली-एकस्थानम्);
+  font-size: 0.72rem;
+  color: var(--वर्ण-हरिताभनीलः);
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.कुञ्चिकाक्रियाः {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.75rem;
+}
+
+.नुत्तकसम्पर्कः {
+  background: none;
+  border: none;
+  color: var(--वर्ण-हरिताभनीलः);
+  cursor: pointer;
+  font-size: 0.72rem;
+  font-family: var(--अक्षरशैली-एकस्थानम्);
+  padding: 0;
+}
+.नुत्तकसम्पर्कः:hover {
+  text-decoration: underline;
+}
+
+.विभाजकः {
+  color: var(--पाठ्य-सूक्ष्मम्);
+}
+
+.षोडशवाचनम् {
+  font-family: var(--अक्षरशैली-एकस्थानम्);
+  font-weight: 700;
+  color: var(--वर्ण-हरिताभनीलः);
+  background: rgba(0, 0, 0, 0.4);
+  padding: 2px 7px;
+  border-radius: 4px;
+  border: 1px solid var(--सीमा-लघु);
+}
+
+.कुञ्चिकाजालकम् {
+  display: grid;
+  grid-template-columns: repeat(8, 1fr);
+  gap: 10px 8px;
+  background: var(--पृष्ठभूमि-प्रविष्टम्);
+  padding: 14px 12px;
+  border-radius: 10px;
+  border: 1px solid var(--सीमा-लघु);
+}
+
+@media (max-width: 600px) {
+  .कुञ्चिकाजालकम् {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+.कुञ्चिकैककम् {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+
+.कुञ्चिकानामपट्टिका {
+  font-family: var(--अक्षरशैली-एकस्थानम्);
+  font-size: 0.68rem;
+  color: var(--पाठ्य-मन्दम्);
+}
+
+.कुञ्चिकासंकेतपेटिका {
+  width: 90%;
+  background: #090e1a;
+  border: 1px solid #1e293b;
+  border-radius: 4px;
+  color: var(--वर्ण-हरिताभनीलः);
+  font-family: var(--अक्षरशैली-एकस्थानम्);
+  font-size: 0.68rem;
+  font-weight: 700;
+  text-align: center;
+  padding: 3px 2px;
+  transition: all 0.15s ease;
+}
+
+.कुञ्चिकासंकेतपेटिका:focus {
+  outline: none;
+  background: #0d1527;
+  border-color: var(--वर्ण-हरिताभनीलः);
+  box-shadow: 0 0 6px rgba(56, 189, 248, 0.4);
+}
+
+.प्रदीपसंकेतपेटिका {
+  width: 90%;
+  background: #090e1a;
+  border: 1px solid #1e293b;
+  border-radius: 4px;
+  color: var(--वर्ण-हरितः);
+  font-family: var(--अक्षरशैली-एकस्थानम्);
+  font-size: 0.68rem;
+  font-weight: 700;
+  text-align: center;
+  padding: 3px 2px;
+  transition: all 0.15s ease;
+}
+
+.प्रदीपसंकेतपेटिका:focus {
+  outline: none;
+  background: #0d1527;
+  border-color: var(--वर्ण-हरितः);
+  box-shadow: 0 0 6px rgba(34, 197, 94, 0.4);
+}
+
+/* Toggle Switch Control */
+.परिवर्तककुञ्चिका {
+  position: relative;
+  display: inline-block;
+  width: 32px;
+  height: 52px;
+}
+
+.परिवर्तककुञ्चिका input {
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.सर्पककुञ्चिका {
+  position: absolute;
+  cursor: pointer;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background-color: #1e293b;
+  border: 1px solid #334155;
+  transition: .2s cubic-bezier(0.4, 0, 0.2, 1);
+  border-radius: 6px;
+}
+
+.सर्पककुञ्चिका:before {
+  position: absolute;
+  content: "";
+  height: 22px;
+  width: 26px;
+  left: 2px;
+  bottom: 3px;
+  background-color: #64748b;
+  transition: .2s cubic-bezier(0.4, 0, 0.2, 1);
+  border-radius: 4px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.4);
+}
+
+.परिवर्तककुञ्चिका input:checked + .सर्पककुञ्चिका {
+  background-color: rgba(56, 189, 248, 0.25);
+  border-color: var(--वर्ण-हरिताभनीलः);
+}
+
+.परिवर्तककुञ्चिका input:checked + .सर्पककुञ्चिका:before {
+  transform: translateY(-24px);
+  background-color: var(--वर्ण-हरिताभनीलः);
+  box-shadow: 0 0 10px rgba(56, 189, 248, 0.8);
+}
+
+.कुञ्चिकास्थितिमानम् {
+  font-family: var(--अक्षरशैली-एकस्थानम्);
+  font-size: 0.65rem;
+  color: var(--पाठ्य-सूक्ष्मम्);
+}
+.कुञ्चिकास्थितिमानम्.सक्रियम् {
+  color: var(--वर्ण-हरिताभनीलः);
+  font-weight: 700;
+}
+
+/* ==========================================================================
+   Hardware Pushbuttons
+   ========================================================================== */
+.नुत्तकजालकम् {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+  background: var(--पृष्ठभूमि-प्रविष्टम्);
+  padding: 16px;
+  border-radius: 10px;
+  border: 1px solid var(--सीमा-लघु);
+}
+
+.नुत्तकैककम् {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.तन्त्रांशनुत्तकम् {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #334155, #0f172a);
+  border: 3px solid #1e293b;
+  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.5), inset 0 2px 3px rgba(255, 255, 255, 0.15);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  user-select: none;
+  transition: all 0.1s ease;
+  position: relative;
+}
+
+.नुत्तकमर्म {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: #475569;
+  box-shadow: inset 0 2px 4px rgba(0,0,0,0.4);
+  transition: all 0.1s ease;
+}
+
+.नुत्तकाभिधानम् {
+  font-family: var(--अक्षरशैली-एकस्थानम्);
+  font-size: 0.65rem;
+  font-weight: 700;
+  color: var(--पाठ्य-मन्दम्);
+  margin-top: 2px;
+}
+
+.तन्त्रांशनुत्तकम्:active, .तन्त्रांशनुत्तकम्.प्रपीडितम् {
+  transform: translateY(3px);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.6);
+  border-color: var(--वर्ण-पाटली);
+}
+
+.तन्त्रांशनुत्तकम्:active .नुत्तकमर्म, .तन्त्रांशनुत्तकम्.प्रपीडितम् .नुत्तकमर्म {
+  background: var(--वर्ण-पाटली);
+  box-shadow: 0 0 15px rgba(244, 63, 94, 0.9);
+}
+
+.नुत्तकस्थित्यभिधानम् {
+  font-family: var(--अक्षरशैली-एकस्थानम्);
+  font-size: 0.65rem;
+  color: var(--पाठ्य-सूक्ष्मम्);
+}
+
+/* ==========================================================================
+   Bus Injection
+   ========================================================================== */
+.दत्तपथप्रक्षेपपङ्क्तिः {
+  display: flex;
+  gap: 10px;
+}
+
+.विशेषनिवेशः {
+  flex: 1;
+  background: var(--पृष्ठभूमि-प्रविष्टम्);
+  border: 1px solid var(--सीमा-लघु);
+  color: var(--पाठ्य-मुख्यम्);
+  font-family: var(--अक्षरशैली-एकस्थानम्);
+  font-size: 0.85rem;
+  padding: 8px 12px;
+  border-radius: 6px;
+  outline: none;
+}
+.विशेषनिवेशः:focus {
+  border-color: var(--वर्ण-हरिताभनीलः);
+}
+
+/* ==========================================================================
+   LEDs and 7-Segment Displays
+   ========================================================================== */
+.तन्त्रांशप्रदर्शनपत्रकम् {
+  gap: 18px;
+}
+
+.प्रदर्शनपङ्क्तिः {
+  display: grid;
+  grid-template-columns: 1fr 280px;
+  gap: 16px;
+}
+
+@media (max-width: 900px) {
+  .प्रदर्शनपङ्क्तिः {
+    grid-template-columns: 1fr;
+  }
+}
+
+.प्रदीपखण्डम्, .सप्तखण्डखण्डम् {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.प्रदीपजालकम् {
+  display: grid;
+  grid-template-columns: repeat(8, 1fr);
+  gap: 8px;
+  background: var(--पृष्ठभूमि-प्रविष्टम्);
+  padding: 14px 10px;
+  border-radius: 10px;
+  border: 1px solid var(--सीमा-लघु);
+}
+
+.प्रदीपैककम् {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+
+.प्रदीपगोलम् {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #1e293b;
+  border: 1px solid #334155;
+  transition: all 0.15s ease;
+  position: relative;
+}
+
+.प्रदीपगोलम्.प्रदीप्तम् {
+  background: #34d399;
+  border-color: #6ee7b7;
+  box-shadow: 0 0 14px rgba(52, 211, 153, 0.9), inset 0 1px 2px #fff;
+}
+
+.प्रदीपनामपट्टिका {
+  font-family: var(--अक्षरशैली-एकस्थानम्);
+  font-size: 0.65rem;
+  color: var(--पाठ्य-सूक्ष्मम्);
+}
+
+/* Quad Seven Segment Display */
+.सप्तखण्डघटकम् {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+  background: #05070c;
+  padding: 16px 14px;
+  border-radius: 10px;
+  border: 2px solid #1e293b;
+  box-shadow: inset 0 4px 12px rgba(0, 0, 0, 0.8);
+}
+
+.सप्तखण्डाङ्कस्थानम् {
+  font-family: var(--अक्षरशैली-एकस्थानम्);
+  font-size: 2.8rem;
+  font-weight: 800;
+  width: 50px;
+  height: 70px;
+  background: #090c13;
+  color: #ef4444;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 6px;
+  border: 1px solid #261616;
+  text-shadow: 0 0 12px rgba(239, 68, 68, 0.9), 0 0 24px rgba(239, 68, 68, 0.5);
+  user-select: none;
+}
+
+.दत्तपथवाचनपङ्क्तिः {
+  display: flex;
+  gap: 14px;
+  flex-wrap: wrap;
+  background: var(--पृष्ठभूमि-प्रविष्टम्);
+  padding: 10px 14px;
+  border-radius: 8px;
+  border: 1px solid var(--सीमा-लघु);
+}
+
+.वाचनघटकम् {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.75rem;
+  font-family: var(--अक्षरशैली-एकस्थानम्);
+}
+
+.वाचनाभिधानम् {
+  color: var(--पाठ्य-सूक्ष्मम्);
+}
+
+.वाचनमानम् {
+  font-weight: 700;
+  color: var(--पाठ्य-मुख्यम्);
+}
+
+.वाचनध्वजः {
+  font-size: 0.65rem;
+  font-weight: 700;
+  padding: 2px 6px;
+  border-radius: 3px;
+}
+.सक्रियध्वजः { background: rgba(16, 185, 129, 0.2); color: var(--वर्ण-हरितः); border: 1px solid rgba(16, 185, 129, 0.4); }
+.निष्क्रियध्वजः { background: rgba(107, 114, 128, 0.2); color: var(--पाठ्य-सूक्ष्मम्); border: 1px solid rgba(107, 114, 128, 0.4); }
+
+/* ==========================================================================
+   Waveform Logic Analyzer Canvas
+   ========================================================================== */
+.चित्रपटधारकः {
+  background: #05070c;
+  border-radius: 8px;
+  border: 1px solid var(--सीमा-लघु);
+  overflow: hidden;
+  position: relative;
+}
+
+#तरङ्गचित्रपटः {
+  display: block;
+  width: 100%;
+  height: 190px;
+}
+
+.तरङ्गोपकरणानि {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.विशेषातिलघुवरणम् {
+  background: var(--पृष्ठभूमि-प्रविष्टम्);
+  color: var(--पाठ्य-मन्दम्);
+  border: 1px solid var(--सीमा-लघु);
+  font-size: 0.7rem;
+  font-family: var(--अक्षरशैली-एकस्थानम्);
+  padding: 3px 6px;
+  border-radius: 4px;
+  outline: none;
+}
+
+/* ==========================================================================
+   Terminal Console
+   ========================================================================== */
+.प्रान्तस्थानपत्रकम् {
+  gap: 12px;
+}
+
+.सचिह्नशीर्षकम् {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.प्रान्तस्थानक्रियाः {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.प्रान्तस्थानकलेवरम् {
+  height: 220px;
+  background: #05070c;
+  border: 1px solid #1f293d;
+  border-radius: 8px;
+  padding: 12px;
+  font-family: var(--अक्षरशैली-एकस्थानम्);
+  font-size: 0.78rem;
+  line-height: 1.5;
+  color: #38bdf8;
+  overflow-y: auto;
+  box-shadow: inset 0 3px 10px rgba(0, 0, 0, 0.7);
+}
+
+.प्रान्तस्थानपङ्क्तिः {
+  white-space: pre-wrap;
+  word-break: break-all;
+}
+
+.प्रान्तस्थानपङ्क्तिः.तन्त्रसन्देशः {
+  color: var(--पाठ्य-सूक्ष्मम्);
+  font-style: italic;
+}
+
+.प्रान्तस्थानपङ्क्तिः.सूचनासन्देशः {
+  color: var(--वर्ण-पीतः);
+}
+
+.प्रान्तस्थानपङ्क्तिः.प्रेरकम् {
+  color: var(--वर्ण-हरितः);
+}
+
+.प्रान्तस्थानप्रदर्शकः {
+  display: inline-block;
+  width: 8px;
+  height: 14px;
+  background: var(--वर्ण-हरिताभनीलः);
+  vertical-align: middle;
+  animation: प्रान्तस्थानप्रदर्शकस्पन्दः 1s step-end infinite;
+}
+
+@keyframes प्रान्तस्थानप्रदर्शकस्पन्दः {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+
+.प्रान्तस्थाननिवेशपट्टिका {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  background: var(--पृष्ठभूमि-प्रविष्टम्);
+  border: 1px solid var(--सीमा-लघु);
+  padding: 6px 10px;
+  border-radius: 6px;
+}
+
+.प्रेरकोपसर्गः {
+  font-family: var(--अक्षरशैली-एकस्थानम्);
+  font-size: 0.75rem;
+  color: var(--वर्ण-हरितः);
+  font-weight: 700;
+}
+
+.प्रान्तस्थाननिवेशकम् {
+  flex: 1;
+  background: transparent;
+  border: none;
+  outline: none;
+  font-family: var(--अक्षरशैली-एकस्थानम्);
+  font-size: 0.8rem;
+  color: #f3f4f6;
+}
+
+/* ==========================================================================
+   Buttons
+   ========================================================================== */
+.नुत्तकम् {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  font-family: var(--अक्षरशैली-सामान्यम्);
+  font-weight: 600;
+  border-radius: 6px;
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  user-select: none;
+}
+
+.नुत्तकलघु {
+  padding: 6px 12px;
+  font-size: 0.78rem;
+}
+
+.नुत्तकातिलघु {
+  padding: 3px 8px;
+  font-size: 0.7rem;
+  font-family: var(--अक्षरशैली-एकस्थानम्);
+}
+
+.नुत्तकप्रधानम् {
+  background: #2563eb;
+  color: #fff;
+}
+.नुत्तकप्रधानम्:hover {
+  background: #1d4ed8;
+}
+
+.नुत्तकमरकतम् {
+  background: #059669;
+  color: #fff;
+  box-shadow: 0 0 10px rgba(5, 150, 105, 0.4);
+}
+.नुत्तकमरकतम्:hover {
+  background: #047857;
+}
+
+.नुत्तकहरिताभनीलम् {
+  background: #0284c7;
+  color: #fff;
+}
+.नुत्तकहरिताभनीलम्:hover {
+  background: #0369a1;
+}
+
+.नुत्तकसचेतनारूपरेखा {
+  background: transparent;
+  color: var(--वर्ण-पीतः);
+  border-color: rgba(245, 158, 11, 0.4);
+}
+.नुत्तकसचेतनारूपरेखा:hover {
+  background: rgba(245, 158, 11, 0.1);
+}
+
+.नुत्तकसङ्कटरूपरेखा {
+  background: transparent;
+  color: var(--वर्ण-पाटली);
+  border-color: rgba(244, 63, 94, 0.4);
+}
+.नुत्तकसङ्कटरूपरेखा:hover {
+  background: rgba(244, 63, 94, 0.1);
+}
+
+.नुत्तकगौणरूपरेखा {
+  background: transparent;
+  color: var(--पाठ्य-मन्दम्);
+  border-color: var(--सीमा-लघु);
+}
+.नुत्तकगौणरूपरेखा:hover {
+  background: rgba(255, 255, 255, 0.05);
+  color: var(--पाठ्य-मुख्यम्);
+}
+
+.नुत्तकहरिताभनीलरूपरेखा {
+  background: transparent;
+  color: var(--वर्ण-हरिताभनीलः);
+  border-color: rgba(56, 189, 248, 0.4);
+}
+.नुत्तकहरिताभनीलरूपरेखा:hover {
+  background: rgba(56, 189, 248, 0.1);
+}
+
+/* ==========================================================================
+   PivotVLSI Clean Footer
+   ========================================================================== */
+.स्थानपादपीठम् {
+  background: rgba(6, 11, 26, 0.95);
+  backdrop-filter: blur(15px);
+  -webkit-backdrop-filter: blur(15px);
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  margin-top: auto;
+  padding: 30px 0 20px;
+}
+
+.पादपीठप्रधानम् {
+  width: 90%;
+  max-width: 1720px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 25px;
+  padding-bottom: 24px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.पादपीठसंज्ञा {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.पादपीठमुद्रा {
+  height: 52px;
+  width: auto;
+  border-radius: 50%;
+  border: 1px solid rgba(0, 212, 255, 0.3);
+  box-shadow: 0 0 12px rgba(0, 212, 255, 0.15);
+  transition: transform 0.3s ease;
+}
+
+.पादपीठमुद्रा:hover {
+  transform: scale(1.05);
+}
+
+.पादपीठसंज्ञापाठ्यम् h4 {
+  font-size: 1rem;
+  font-weight: 700;
+  color: #ffffff;
+  margin: 0;
+  letter-spacing: 0.5px;
+}
+
+.पादपीठसंज्ञापाठ्यम् p {
+  font-size: 0.8rem;
+  color: #94a3b8;
+  margin: 4px 0 0;
+}
+
+.पादपीठसंज्ञापाठ्यम् a {
+  color: #00d4ff;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+.पादपीठसंज्ञापाठ्यम् a:hover {
+  color: #ffffff;
+  text-decoration: underline;
+}
+
+.पादपीठसम्पर्काः {
+  display: flex;
+  list-style: none;
+  gap: 30px;
+  margin: 0;
+  padding: 0;
+}
+
+.पादपीठसम्पर्काः a {
+  color: #cbd5e1;
+  text-decoration: none;
+  font-size: 0.9rem;
+  font-weight: 500;
+  transition: 0.3s;
+}
+
+.पादपीठसम्पर्काः a:hover {
+  color: #00d4ff;
+}
+
+.लघुसामाजिकपङ्क्तिः {
+  display: flex;
+  gap: 25px;
+  align-items: center;
+}
+
+.लघुसामाजिकपङ्क्तिः a {
+  color: rgba(255, 255, 255, 0.45);
+  font-size: 1.2rem;
+  transition: all 0.3s ease;
+  display: flex;
+  align-items: center;
+}
+
+.लघुसामाजिकपङ्क्तिः a:hover {
+  color: #00d4ff;
+  transform: translateY(-3px);
+}
+
+.पादपीठाधस्तनम् {
+  width: 90%;
+  max-width: 1720px;
+  margin: 0 auto;
+  padding-top: 16px;
+  text-align: center;
+  font-size: 0.78rem;
+  color: #64748b;
+  letter-spacing: 0.4px;
+}
+
+/* ==========================================================================
+   UI Mode Selector (Beginner vs Expert)
+   ========================================================================== */
+.विधिचयनधारकः {
+  display: flex;
+  align-items: center;
+  background: rgba(8, 12, 22, 0.85);
+  border: 1px solid var(--सीमा-विशेषकः);
+  border-radius: 8px;
+  padding: 3px;
+  gap: 4px;
+}
+
+.विधिचयननुत्तकम् {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: transparent;
+  border: none;
+  color: var(--पाठ्य-मन्दम्);
+  font-family: var(--अक्षरशैली-सामान्यम्);
+  font-size: 0.78rem;
+  font-weight: 600;
+  padding: 6px 14px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.विधिचयननुत्तकम्:hover {
+  color: var(--पाठ्य-मुख्यम्);
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.विधिचयननुत्तकम्.सक्रियविधिः {
+  background: linear-gradient(135deg, rgba(56, 189, 248, 0.25), rgba(37, 99, 235, 0.35));
+  color: #38bdf8;
+  border: 1px solid rgba(56, 189, 248, 0.5);
+  box-shadow: 0 0 12px rgba(56, 189, 248, 0.3);
+}
+
+.दूरमापनसमूहः {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+/* ==========================================================================
+   Beginner State Summary Box (सुलभसूचनाफलकम्)
+   ========================================================================== */
+.सुलभसूचनाफलकम् {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+  background: var(--पृष्ठभूमि-प्रविष्टम्);
+  border: 1px solid var(--सीमा-लघु);
+  border-radius: 8px;
+  padding: 16px;
+}
+
+.सुलभघटकम् {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 10px;
+  background: rgba(255, 255, 255, 0.02);
+  border-radius: 6px;
+  border: 1px solid rgba(255, 255, 255, 0.04);
+}
+
+.सुलभशीर्षकम् {
+  font-size: 0.7rem;
+  font-family: var(--अक्षरशैली-एकस्थानम्);
+  color: var(--पाठ्य-सूक्ष्मम्);
+}
+
+.सुलभमानम् {
+  font-size: 0.95rem;
+  font-family: var(--अक्षरशैली-एकस्थानम्);
+  font-weight: 700;
+  color: var(--पाठ्य-मुख्यम्);
+}
+
+/* ==========================================================================
+   Expert Parallax File Ingest & Value Inspector Styles
+   ========================================================================== */
+.पैरलेक्ससञ्चिकाविवरणम् {
+  background: var(--पृष्ठभूमि-प्रविष्टम्);
+  border: 1px solid var(--सीमा-लघु);
+  border-radius: 6px;
+  padding: 8px 12px;
+}
+
+.विवरणपङ्क्तिः {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  font-family: var(--अक्षरशैली-एकस्थानम्);
+  font-size: 0.72rem;
+  color: var(--पाठ्य-मन्दम्);
+}
+
+.पैरलेक्समापनग्रिड् {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+  background: var(--पृष्ठभूमि-प्रविष्टम्);
+  border: 1px solid var(--सीमा-लघु);
+  border-radius: 8px;
+  padding: 10px 14px;
+}
+
+.पैरलेक्समापनघटकम् {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.पैरलेक्ससारिणीधारकः {
+  background: #05070c;
+  border: 1px solid var(--सीमा-लघु);
+  border-radius: 8px;
+  height: 240px;
+  overflow-y: auto;
+  position: relative;
+}
+
+.पैरलेक्ससारिणी {
+  width: 100%;
+  border-collapse: collapse;
+  font-family: var(--अक्षरशैली-एकस्थानम्);
+  font-size: 0.75rem;
+  text-align: left;
+}
+
+.पैरलेक्ससारिणी th {
+  background: #0c1220;
+  color: var(--वर्ण-हरिताभनीलः);
+  padding: 8px 12px;
+  position: sticky;
+  top: 0;
+  font-weight: 700;
+  border-bottom: 1px solid var(--सीमा-विशेषकः);
+  z-index: 10;
+}
+
+.पैरलेक्ससारिणी td {
+  padding: 7px 12px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+  color: var(--पाठ्य-मुख्यम्);
+}
+
+.पैरलेक्ससारिणी tr:hover td {
+  background: rgba(56, 189, 248, 0.06);
+}
+
+.पैरलेक्ससारिणी td.निर्गममूल्यम् {
+  color: var(--वर्ण-हरितः);
+  font-weight: 700;
+}
+
+.पैरलेक्ससारिणी td.निवेशमूल्यम् {
+  color: var(--वर्ण-हरिताभनीलः);
+}
+
+.रिक्तसारिणीपाठ्यम् {
+  text-align: center;
+  color: var(--पाठ्य-सूक्ष्मम्);
+  padding: 40px 20px !important;
+  font-style: italic;
+}
+
+/* ==========================================================================
+   In-Page Embedded GPIO Pin Role Matrix (पिनमात्रिकासारिणी)
+   ========================================================================== */
+.पिनमात्रिकाप्राक्कल्पनाः {
+  padding: 8px 12px;
+  background: rgba(12, 18, 32, 0.7);
+  border-bottom: 1px solid var(--सीमा-लघु);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.प्राक्कल्पनाभिधानम् {
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: var(--वर्ण-हरिताभनीलः);
+  letter-spacing: 0.05em;
+  margin-right: 4px;
+}
+
+.पिनमात्रिकान्वेषणपङ्क्तिः {
+  padding: 6px 12px;
+  background: #070b14;
+  border-bottom: 1px solid var(--सीमा-लघु);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.पिनशोधकक्षेत्रम् {
+  flex: 1;
+  background: #0d1527;
+  border: 1px solid var(--सीमा-लघु);
+  border-radius: 6px;
+  color: var(--पाठ्य-मुख्यम्);
+  padding: 4px 8px;
+  font-size: 0.74rem;
+  font-family: var(--अक्षरशैली-एकस्थानम्);
+}
+
+.पिनशोधकक्षेत्रम्:focus {
+  outline: none;
+  border-color: var(--वर्ण-हरिताभनीलः);
+}
+
+.पिनमात्रिकासारिणीधारकः {
+  max-height: 280px;
+  overflow-y: auto;
+  background: #050811;
+  border-radius: 0 0 8px 8px;
+}
+
+.पिनमात्रिकासारिणी {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.78rem;
+  text-align: left;
+}
+
+.पिनमात्रिकासारिणी th {
+  background: #0c1220;
+  color: var(--वर्ण-हरिताभनीलः);
+  padding: 8px 10px;
+  position: sticky;
+  top: 0;
+  font-weight: 700;
+  font-size: 0.72rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  border-bottom: 1px solid var(--सीमा-विशेषकः);
+  z-index: 5;
+}
+
+.पिनमात्रिकासारिणी td {
+  padding: 6px 10px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+  vertical-align: middle;
+}
+
+.पिनमात्रिकासारिणी tr:hover td {
+  background: rgba(56, 189, 248, 0.04);
+}
+
+.पिननामक्षेत्रम् {
+  background: #0c1424;
+  border: 1px solid #1e293b;
+  border-radius: 6px;
+  color: var(--पाठ्य-मुख्यम्);
+  padding: 4px 7px;
+  font-family: var(--अक्षरशैली-एकस्थानम्);
+  font-size: 0.76rem;
+  width: 95%;
+  transition: border-color 0.15s ease;
+}
+
+.पिननामक्षेत्रम्:focus {
+  outline: none;
+  border-color: var(--वर्ण-हरिताभनीलः);
+  box-shadow: 0 0 6px rgba(56, 189, 248, 0.35);
+}
+
+.पिनभूमिकावरणम् {
+  background: #0c1424;
+  border: 1px solid #1e293b;
+  border-radius: 6px;
+  color: var(--वर्ण-हरिताभनीलः);
+  padding: 4px 6px;
+  font-size: 0.76rem;
+  font-weight: 600;
+  width: 98%;
+  cursor: pointer;
+}
+
+.पिनभूमिकावरणम्:focus {
+  outline: none;
+  border-color: var(--वर्ण-हरिताभनीलः);
+}
+
+.पिनमात्रिकासङ्ख्यासूचना {
+  font-size: 0.74rem;
+  color: var(--पाठ्य-मन्दम्);
+}
+
+.पिनमात्रिकासङ्ख्यासूचना strong {
+  font-weight: 700;
+}
+
+/* ==========================================================================
+   Gated Bitstream Step 1 & Unlocked Bench Step 2
+   ========================================================================== */
+.पूर्णविस्तारपटलम् {
+  grid-column: 1 / -1;
+  max-width: 900px;
+  margin: 20px auto 40px;
+  width: 100%;
+}
+
+.द्वारपत्रकम् {
+  background: radial-gradient(circle at 50% 0%, rgba(56, 189, 248, 0.08), transparent 70%), #0b1120;
+  border: 1px solid rgba(56, 189, 248, 0.35);
+  box-shadow: 0 15px 45px rgba(0, 0, 0, 0.6), 0 0 30px rgba(56, 189, 248, 0.1);
+  padding: 24px;
+}
+
+.द्वारविवरणपाठ्यम् p {
+  color: var(--पाठ्य-मन्दम्);
+  font-size: 0.88rem;
+  line-height: 1.6;
+  margin: 0 0 18px 0;
+}
+
+.द्वारविवरणपाठ्यम् code {
+  color: var(--वर्ण-हरिताभनीलः);
+  background: rgba(56, 189, 248, 0.1);
+  padding: 2px 6px;
+  border-radius: 4px;
+  font-family: var(--अक्षरशैली-एकस्थानम्);
+}
+
+.कर्मपीठद्विस्तम्भग्रिड् {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+  width: 100%;
+}
+
+@media (max-width: 992px) {
+  .कर्मपीठद्विस्तम्भग्रिड् {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Loaded Bitstream Status Ribbon in Unlocked GUI */
+.लोडकृतद्व्यंशप्रवाहपट्टिका {
+  grid-column: 1 / -1;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 10px 16px;
+  background: linear-gradient(90deg, rgba(56, 189, 248, 0.12), rgba(16, 185, 129, 0.08), rgba(15, 23, 42, 0.6));
+  border: 1px solid rgba(56, 189, 248, 0.3);
+  border-radius: 8px;
+  margin-bottom: 4px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.35);
+}
+
+.लोडकृतद्व्यंशवामभागः {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.लोडकृतद्व्यंशचिह्नम् {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-family: var(--अक्षरशैली-एकस्थानम्);
+  font-size: 0.72rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  padding: 3px 8px;
+  background: rgba(56, 189, 248, 0.2);
+  color: var(--वर्ण-हरिताभनीलः);
+  border: 1px solid var(--वर्ण-हरिताभनीलः);
+  border-radius: 4px;
+}
+
+.लोडकृतद्व्यंशनाम {
+  font-family: var(--अक्षरशैली-एकस्थानम्);
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: #f8fafc;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.लोडकृतद्व्यंशपरिमाणम् {
+  font-family: var(--अक्षरशैली-एकस्थानम्);
+  font-size: 0.75rem;
+  color: var(--पाठ्य-मन्दम्);
+}
+
+.लोडकृतद्व्यंशदक्षिणभागः {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.लोडकृतद्व्यंशअभिलेखसूचकः {
+  font-size: 0.75rem;
+  color: var(--वर्ण-हरितः);
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-weight: 600;
+}

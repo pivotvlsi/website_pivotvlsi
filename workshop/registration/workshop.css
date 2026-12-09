@@ -1020,6 +1020,69 @@ body {
     .प्रपत्र-पङ्क्ति {
         grid-template-columns: 1fr;
     }
+
+    #शीर्षपट्टिका {
+        padding: 5px 10px;
+        height: auto;
+        flex-wrap: wrap;
+    }
+
+    #चिह्नपात्रम् {
+        flex-shrink: 0;
+    }
+
+    #चिह्नम् {
+        width: 32px;
+        height: 32px;
+    }
+
+    #मार्गसञ्चारकडी {
+        gap: 8px;
+        flex-wrap: wrap;
+        justify-content: center;
+        font-size: 0.78rem;
+    }
+
+    .workshop-hero h1 {
+        font-size: 1.5rem;
+    }
+
+    .workshop-hero p {
+        font-size: 0.9rem;
+    }
+
+    .भुगतानपात्रम् {
+        padding: 15px;
+    }
+
+    .शुल्कविवरणपेटिका,
+    .विश्वासपेटिका {
+        padding: 15px;
+    }
+
+    .शुल्कसूचना ul,
+    .विश्वाससूचना ul {
+        padding-left: 15px;
+        font-size: 0.88rem;
+    }
+
+    .विश्वास-क्रिया-पङ्क्ति {
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .विश्वास-क्रिया-पङ्क्ति a {
+        width: 100%;
+        text-align: center;
+    }
+
+    .footer-content {
+        flex-direction: column;
+    }
+
+    .footer-section {
+        min-width: unset;
+    }
 }
 
 .प्रपत्र-समूह {
