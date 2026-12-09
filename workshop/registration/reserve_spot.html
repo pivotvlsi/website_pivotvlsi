@@ -47,8 +47,8 @@
             </span>
             <h1>Reserve Your Spot: <span>Jane Street Protocol Workshop</span></h1>
             <p>
-                Secure your seat for the intensive technical workshop. We cover custom CPU architecture in detail,
-                binary protocol framing, ultra-low latency RTL design, and interview preparation.
+                Secure your seat for the hands-on technical workshop. We cover our PIVOT-IV 4-bit CPU architecture,
+                custom Instruction Set Architecture (ISA), interactive simulator walkthrough, and synthesizable RTL design.
             </p>
         </section>
 
@@ -417,6 +417,14 @@
                         let सत्र_पूर्णम् = false;
 
                         if (सेवा_युआरएल) {
+                            if (सक्रिय_संदर्भ_क्रमाङ्कः) {
+                                fetch(`${सेवा_युआरएल}/timeout-cleanup`, {
+                                    method: 'POST',
+                                    headers: { 'Content-Type': 'application/json' },
+                                    body: JSON.stringify({ transactionId: सक्रिय_संदर्भ_क्रमाङ्कः })
+                                }).catch(() => {});
+                                सक्रिय_संदर्भ_क्रमाङ्कः = null;
+                            }
                             try {
                                 const प्रत्युत्तरम् = await fetch(`${सेवा_युआरएल}/create-upi-qr`, {
                                     method: 'POST',
@@ -471,8 +479,10 @@
                             सत्यापन_कुञ्चिका.disabled = false;
                         }
 
-                        // Start QR Validity Countdown using backend expiry
-                        कालावधि_आरम्भः(परिणामः.expiresInSeconds || 300);
+                        // Start QR Validity Countdown using backend server time
+                        const सेवक_समयान्तरम् = परिणामः.serverTime ? Math.floor((Date.now() - परिणामः.serverTime) / 1000) : 0;
+                        const शेष_सेकण्ड् = Math.max(0, (परिणामः.expiresInSeconds || 300) - सेवक_समयान्तरम्);
+                        कालावधि_आरम्भः(शेष_सेकण्ड् || 300);
                         स्वचालित_सत्यापन_आरम्भः();
 
                         स्थिति_सन्देश_प्रदर्शनम्('<i class="fas fa-info-circle"></i> Scan &amp; pay ₹100 to complete your registration.');
@@ -608,6 +618,14 @@
                         }
                         स्थिति_सन्देश_प्रदर्शनम्('<i class="fas fa-times-circle"></i> Confirmation window expired.', 'स्थिति-त्रुटिः');
                         कुञ्चिका_अवस्था_नियन्त्रणम्(true, 'Generate Fresh ₹100 UPI QR');
+
+                        if (सक्रिय_संदर्भ_क्रमाङ्कः && window.भुगतान_सेवा_युआरएल) {
+                            fetch(`${window.भुगतान_सेवा_युआरएल}/timeout-cleanup`, {
+                                method: 'POST',
+                                headers: { 'Content-Type': 'application/json' },
+                                body: JSON.stringify({ transactionId: सक्रिय_संदर्भ_क्रमाङ्कः })
+                            }).catch(() => {});
+                        }
                     }
 
                     function भुगतान_सफल_प्रदर्शनम्(सत्र_सङ्ख्या) {
