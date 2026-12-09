@@ -277,6 +277,16 @@
                     });
 
                     let सक्रिय_संदर्भ_क्रमाङ्कः = '';
+                    let भुगतान_पुष्टम् = false;
+
+                    window.addEventListener('beforeunload', function () {
+                        if (सक्रिय_संदर्भ_क्रमाङ्कः && !भुगतान_पुष्टम् && window.भुगतान_सेवा_युआरएल) {
+                            navigator.sendBeacon(
+                                `${window.भुगतान_सेवा_युआरएल}/timeout-cleanup`,
+                                new Blob([JSON.stringify({ transactionId: सक्रिय_संदर्भ_क्रमाङ्कः })], { type: 'application/json' })
+                            );
+                        }
+                    });
 
                     function स्थिति_सन्देश_प्रदर्शनम्(पाठः, वर्गः) {
                         const स्थिति_पेटिका = document.getElementById('भुगतान-स्थिति-पेटिका');
@@ -515,6 +525,7 @@
                                 });
                                 const परिणामः = await प्रत्युत्तरम्.json();
                                 if (प्रत्युत्तरम्.ok && परिणामः.paid) {
+                                    भुगतान_पुष्टम् = true;
                                     स्वचालित_सत्यापन_विरामः();
                                     कालावधि_विरामः();
                                     भुगतान_सफल_प्रदर्शनम्(परिणामः.slotNumber || '');
@@ -686,6 +697,7 @@
                                 const परिणामः = await प्रत्युत्तरम्.json();
 
                                 if (प्रत्युत्तरम्.ok && परिणामः.paid) {
+                                    भुगतान_पुष्टम् = true;
                                     कालावधि_विरामः();
                                     भुगतान_सफल_प्रदर्शनम्(परिणामः.slotNumber || '');
                                     return;

@@ -564,28 +564,324 @@ document.addEventListener('DOMContentLoaded', () => {
         return true;
     }
 
-    // संचिकातः तरंग भारणम् (Load .tr Waveform from File on User's Computer)
+    // पाव्फ् (PAWF) द्विआधारी संचिका विश्लेषकः (Decode .pawf binary format)
+    function पाव्फ्_धारा_विकूटकः(धारा_अष्टकाः, विस्तारः) {
+        const प्रति_परिवर्तन_अष्टकाः = Math.ceil((2 * विस्तारः) / 8);
+        const दत्तांश_दीर्घता = धारा_अष्टकाः.length;
+        let सूचकः = 0;
+        const काल_सूची = [];
+        const मूल्य_सूची = [];
+        let वर्तमान_कालः = 0n;
+
+        while (सूचकः < दत्तांश_दीर्घता) {
+            let काल_अन्तरम् = 0n;
+            let विस्थापनम् = 0n;
+            while (सूचकः < दत्तांश_दीर्घता) {
+                const अष्टकः = धारा_अष्टकाः[सूचकः++];
+                काल_अन्तरम् |= BigInt(अष्टकः & 0x7F) << विस्थापनम्;
+                if ((अष्टकः & 0x80) === 0) break;
+                विस्थापनम् += 7n;
+            }
+            वर्तमान_कालः += काल_अन्तरम्;
+            काल_सूची.push(वर्तमान_कालः);
+
+            const मूल्य_खण्डः = [];
+            for (let अ = 0; अ < प्रति_परिवर्तन_अष्टकाः; अ++) {
+                मूल्य_खण्डः.push(सूचकः < दत्तांश_दीर्घता ? धारा_अष्टकाः[सूचकः++] : 0);
+            }
+            मूल्य_सूची.push(मूल्य_खण्डः);
+        }
+
+        return { काल_सूची, मूल्य_सूची };
+    }
+
+    function पाव्फ्_द्वि_अंक_अक्षरम्(द्वि_अंकः) {
+        switch (द्वि_अंकः & 0x03) {
+            case 0: return '0';
+            case 1: return '1';
+            case 2: return 'x';
+            case 3: return 'z';
+            default: return 'x';
+        }
+    }
+
+    function पाव्फ्_मूल्य_पाठः(मूल्य_खण्डः, विस्तारः) {
+        let पाठः = '';
+        for (let अङ्कः = विस्तारः - 1; अङ्कः >= 0; अङ्कः--) {
+            const अष्टक_सूचकः = Math.floor((अङ्कः * 2) / 8);
+            const अष्टक_विस्थापनम् = (अङ्कः * 2) % 8;
+            const अष्टकः = मूल्य_खण्डः[अष्टक_सूचकः] || 0;
+            पाठः += पाव्फ्_द्वि_अंक_अक्षरम्((अष्टकः >> अष्टक_विस्थापनम्) & 0x03);
+        }
+        return पाठः || '0';
+    }
+
+    function पाव्फ्_विश्लेषकः(दत्तांश_अष्टकाः) {
+        if (!दत्तांश_अष्टकाः || दत्तांश_अष्टकाः.length < 32) {
+            throw new Error('Invalid .pawf file: file too small.');
+        }
+
+        const जादू_अष्टकाः = [0x50, 0x41, 0x57, 0x46, 0x01, 0x00, 0x00, 0x00]; // "PAWF\x01\x00\x00\x00"
+        for (let सूचकः = 0; सूचकः < 8; सूचकः++) {
+            if (दत्तांश_अष्टकाः[सूचकः] !== जादू_अष्टकाः[सूचकः]) {
+                throw new Error('Invalid .pawf file: missing PAWF magic header.');
+            }
+        }
+
+        const दृश्यम् = new DataView(दत्तांश_अष्टकाः.buffer, दत्तांश_अष्टकाः.byteOffset, दत्तांश_अष्टकाः.byteLength);
+        const शीर्ष_दीर्घता = Number(दृश्यम्.getBigUint64(8, true));
+        const शीर्ष_पाठः = new TextDecoder('utf-8').decode(दत्तांश_अष्टकाः.subarray(16, 16 + शीर्ष_दीर्घता));
+        const शीर्ष_दत्तांशः = JSON.parse(शीर्ष_पाठः);
+
+        const संकेताः = Array.isArray(शीर्ष_दत्तांशः.signals) ? शीर्ष_दत्तांशः.signals : [];
+        let अधिकतम_कालः = 10;
+
+        const रूपान्तरित_संकेताः = संकेताः.map((संकेतः, सूचकः) => {
+            const विस्तारः = संकेतः.width || 1;
+            const आरम्भः = संकेतः.stream_offset || 0;
+            const दीर्घता = संकेतः.stream_bytes || 0;
+            const धारा_अष्टकाः = दत्तांश_अष्टकाः.subarray(आरम्भः, आरम्भः + दीर्घता);
+            const विकूटितम् = पाव्फ्_धारा_विकूटकः(धारा_अष्टकाः, विस्तारः);
+
+            const खण्डाः = [];
+            for (let क = 0; क < विकूटितम्.काल_सूची.length; क++) {
+                const आरम्भ_कालः = Number(विकूटितम्.काल_सूची[क]);
+                const अन्त_कालः = (क + 1 < विकूटितम्.काल_सूची.length)
+                    ? Number(विकूटितम्.काल_सूची[क + 1])
+                    : Math.max(आरम्भ_कालः + 1, अधिकतम_कालः);
+                if (अन्त_कालः > अधिकतम_कालः) अधिकतम_कालः = अन्त_कालः;
+
+                खण्डाः.push({
+                    start: आरम्भ_कालः,
+                    end: अन्त_कालः,
+                    value: पाव्फ्_मूल्य_पाठः(विकूटितम्.मूल्य_सूची[क], विस्तारः)
+                });
+            }
+
+            return {
+                id: संकेतः.id !== undefined ? String(संकेतः.id) : ('sig_' + सूचकः),
+                name: संकेतः.name || ('SIG_' + सूचकः),
+                width: विस्तारः,
+                radix: विस्तारः > 1 ? 'binary' : 'binary',
+                pieces: खण्डाः
+            };
+        });
+
+        let समयमापकः = 1;
+        let समयैकम् = 'ns';
+        if (typeof शीर्ष_दत्तांशः.timescale === 'string') {
+            const मिलानम् = शीर्ष_दत्तांशः.timescale.match(/^(\d+)\s*([a-zA-Z]+)$/);
+            if (मिलानम्) {
+                समयमापकः = parseInt(मिलानम्[1], 10) || 1;
+                समयैकम् = मिलानम्[2];
+            }
+        }
+
+        return {
+            version: शीर्ष_दत्तांशः.pawf_version || '1.0',
+            waveform_length: अधिकतम_कालः,
+            timescale_value: समयमापकः,
+            timescale_unit: समयैकम्,
+            signals: रूपान्तरित_संकेताः
+        };
+    }
+
+    // पाव्फ् (PAWF) द्विआधारी संचिका निर्माता (Encode current waveform to .pawf binary)
+    function पाव्फ्_चर_दीर्घता_कूटकः(मानः, संग्रहः) {
+        let संख्या = BigInt(Math.max(0, Math.floor(मानः)));
+        while (true) {
+            let अष्टकः = Number(संख्या & 0x7Fn);
+            संख्या >>= 7n;
+            if (संख्या !== 0n) {
+                अष्टकः |= 0x80;
+            }
+            संग्रहः.push(अष्टकः);
+            if (संख्या === 0n) break;
+        }
+    }
+
+    function पाव्फ्_अक्षर_द्वि_अंकः(अक्षरम्) {
+        switch (String(अक्षरम्).toLowerCase()) {
+            case '0': return 0;
+            case '1': return 1;
+            case 'x': return 2;
+            case 'z': return 3;
+            default: return 2;
+        }
+    }
+
+    function पाव्फ्_मूल्य_कूटकः(मूल्यम्, विस्तारः) {
+        const अष्टक_संख्या = Math.ceil((2 * विस्तारः) / 8);
+        const अष्टकाः = new Uint8Array(अष्टक_संख्या);
+        let द्वि_पाठः = String(मूल्यम् || '0').trim();
+
+        if (द्वि_पाठः.startsWith('0x') || द्वि_पाठः.startsWith('0X')) {
+            const संख्या = parseInt(द्वि_पाठः, 16);
+            द्वि_पाठः = isNaN(संख्या) ? 'x'.repeat(विस्तारः) : संख्या.toString(2).padStart(विस्तारः, '0');
+        } else if (विस्तारः > 1 && /^[0-9]+$/.test(द्वि_पाठः) && !/^[01]+$/.test(द्वि_पाठः)) {
+            द्वि_पाठः = parseInt(द्वि_पाठः, 10).toString(2).padStart(विस्तारः, '0');
+        }
+        द्वि_पाठः = द्वि_पाठः.padStart(विस्तारः, '0');
+
+        for (let अङ्कः = 0; अङ्कः < विस्तारः; अङ्कः++) {
+            const अक्षरम् = द्वि_पाठः[द्वि_पाठः.length - 1 - अङ्कः] || '0';
+            const द्वि_अंकः = पाव्फ्_अक्षर_द्वि_अंकः(अक्षरम्);
+            const अष्टक_सूचकः = Math.floor((अङ्कः * 2) / 8);
+            const अष्टक_विस्थापनम् = (अङ्कः * 2) % 8;
+            अष्टकाः[अष्टक_सूचकः] |= (द्वि_अंकः << अष्टक_विस्थापनम्);
+        }
+        return अष्टकाः;
+    }
+
+    function पाव्फ्_निर्माता() {
+        const समयमापकः = (document.getElementById('तरङ्ग-मापकः') || {}).value || '1';
+        const समयैकम् = (document.getElementById('तरङ्ग-इकाई') || {}).value || 'ns';
+
+        const धारा_संग्रहाः = [];
+        const संकेत_शीर्षकाः = [];
+
+        सङ्केतदत्तांशः.forEach((संकेतः, सूचकः) => {
+            const विस्तारः = संकेतः.width || 1;
+            const खण्डाः = Array.isArray(संकेतः.pieces) ? संकेतः.pieces : [];
+            const धारा = [];
+            let पूर्व_कालः = 0;
+            let परिवर्तन_संख्या = 0;
+
+            खण्डाः.forEach((खण्डः) => {
+                const वर्तमान_कालः = Math.max(पूर्व_कालः, Math.round(खण्डः.start || 0));
+                const अन्तरम् = वर्तमान_कालः - पूर्व_कालः;
+                पाव्फ्_चर_दीर्घता_कूटकः(अन्तरम्, धारा);
+                const मूल्य_अष्टकाः = पाव्फ्_मूल्य_कूटकः(खण्डः.value, विस्तारः);
+                for (let अ = 0; अ < मूल्य_अष्टकाः.length; अ++) {
+                    धारा.push(मूल्य_अष्टकाः[अ]);
+                }
+                पूर्व_कालः = वर्तमान_कालः;
+                परिवर्तन_संख्या++;
+            });
+
+            धारा_संग्रहाः.push(new Uint8Array(धारा));
+            संकेत_शीर्षकाः.push({
+                id: सूचकः,
+                name: संकेतः.name || ('SIG_' + सूचकः),
+                path: 'top.' + (संकेतः.name || ('SIG_' + सूचकः)),
+                width: विस्तारः,
+                stream_offset: 0,
+                stream_bytes: धारा.length,
+                transition_count: परिवर्तन_संख्या
+            });
+        });
+
+        const शीर्ष_वस्तु = {
+            pawf_version: '1.0',
+            timescale: `${समयमापकः}${समयैकम्}`,
+            top_module: 'top',
+            date: new Date().toISOString(),
+            signals: संकेत_शीर्षकाः
+        };
+
+        // प्रथमा गणनम्: शीर्ष दीर्घता निश्चितुम् (Compute JSON length and patch stream_offset)
+        let शीर्ष_अष्टकाः = new TextEncoder().encode(JSON.stringify(शीर्ष_वस्तु));
+        let वर्तमान_स्थानम् = 16 + शीर्ष_अष्टकाः.length;
+        for (let सूचकः = 0; सूचकः < संकेत_शीर्षकाः.length; सूचकः++) {
+            संकेत_शीर्षकाः[सूचकः].stream_offset = वर्तमान_स्थानम्;
+            वर्तमान_स्थानम् += धारा_संग्रहाः[सूचकः].length;
+        }
+        शीर्ष_अष्टकाः = new TextEncoder().encode(JSON.stringify(शीर्ष_वस्तु));
+        // पुनः स्थानम् अद्यतनीकरणम् (Re-align if digit count of offsets changed JSON length)
+        वर्तमान_स्थानम् = 16 + शीर्ष_अष्टकाः.length;
+        for (let सूचकः = 0; सूचकः < संकेत_शीर्षकाः.length; सूचकः++) {
+            संकेत_शीर्षकाः[सूचकः].stream_offset = वर्तमान_स्थानम्;
+            वर्तमान_स्थानम् += धारा_संग्रहाः[सूचकः].length;
+        }
+        शीर्ष_अष्टकाः = new TextEncoder().encode(JSON.stringify(शीर्ष_वस्तु));
+
+        const कुल_दीर्घता = 16 + शीर्ष_अष्टकाः.length + धारा_संग्रहाः.reduce((योगः, ध) => योगः + ध.length, 0) + 16;
+        const परिणामः = new Uint8Array(कुल_दीर्घता);
+        const दृश्यम् = new DataView(परिणामः.buffer);
+
+        // 1. Magic Header (16 bytes)
+        const जादू = [0x50, 0x41, 0x57, 0x46, 0x01, 0x00, 0x00, 0x00];
+        परिणामः.set(जादू, 0);
+        दृश्यम्.setBigUint64(8, BigInt(शीर्ष_अष्टकाः.length), true);
+
+        // 2. JSON Directory
+        परिणामः.set(शीर्ष_अष्टकाः, 16);
+
+        // 3. Signal Stream Blocks
+        let लेखन_स्थानम् = 16 + शीर्ष_अष्टकाः.length;
+        धारा_संग्रहाः.forEach((धारा) => {
+            परिणामः.set(धारा, लेखन_स्थानम्);
+            लेखन_स्थानम् += धारा.length;
+        });
+
+        // 4. Footer (16 bytes)
+        दृश्यम्.setBigUint64(लेखन_स्थानम्, 16n, true);
+        const अन्त्य_चिह्नम् = new TextEncoder().encode('PAWF_EOF');
+        परिणामः.set(अन्त्य_चिह्नम्, लेखन_स्थानम् + 8);
+
+        return परिणामः;
+    }
+
+    function पाव्फ्_निर्यातः() {
+        const अष्टकाः = पाव्फ्_निर्माता();
+        const पुटम् = new Blob([अष्टकाः], { type: 'application/octet-stream' });
+        const यूआरएल् = URL.createObjectURL(पुटम्);
+        const लङ्कः = document.createElement('a');
+        लङ्कः.href = यूआरएल्;
+        लङ्कः.download = 'waveform.pawf';
+        document.body.appendChild(लङ्कः);
+        लङ्कः.click();
+        document.body.removeChild(लङ्कः);
+        URL.revokeObjectURL(यूआरएल्);
+    }
+
+    const पाव्फ्_निर्यात_कुञ्जी = document.getElementById('पाव्फ्-निर्यातकः');
+    if (पाव्फ्_निर्यात_कुञ्जी) {
+        पाव्फ्_निर्यात_कुञ्जी.addEventListener('click', पाव्फ्_निर्यातः);
+    }
+
+    // संचिकातः तरंग भारणम् (Load .pawf or .tr Waveform from File on User's Computer)
     function संचिकातः_तरंग_भारणम्(घटना) {
         const संचिका = घटना.target.files && घटना.target.files[0];
         if (!संचिका) return;
 
+        const नाम = (संचिका.name || '').toLowerCase();
         const पठक = new FileReader();
-        पठक.onload = function(ई) {
-            try {
-                const पाठ = ई.target.result;
-                const पार्सित_दत्तांश = JSON.parse(पाठ);
-                const परिणाम = तरंगरूप_दत्तांश_प्रयुक्ति(पार्सित_दत्तांश);
-                if (!परिणाम) {
-                    alert('Invalid .tr file format. Could not parse waveform signals.');
+
+        if (नाम.endsWith('.pawf')) {
+            पठक.onload = function(ई) {
+                try {
+                    const अष्टकाः = new Uint8Array(ई.target.result);
+                    const पार्सित_दत्तांश = पाव्फ्_विश्लेषकः(अष्टकाः);
+                    const परिणाम = तरंगरूप_दत्तांश_प्रयुक्ति(पार्सित_दत्तांश);
+                    if (!परिणाम) {
+                        alert('Invalid .pawf file format. Could not parse waveform signals.');
+                    }
+                } catch (दोष) {
+                    console.error(दोष);
+                    alert('Error reading .pawf file: ' + दोष.message);
                 }
-            } catch (दोष) {
-                console.error(दोष);
-                alert('Error reading .tr file: ' + दोष.message);
-            }
-            // Reset input so same file can be selected again
-            घटना.target.value = '';
-        };
-        पठक.readAsText(संचिका);
+                घटना.target.value = '';
+            };
+            पठक.readAsArrayBuffer(संचिका);
+        } else {
+            पठक.onload = function(ई) {
+                try {
+                    const पाठ = ई.target.result;
+                    const पार्सित_दत्तांश = JSON.parse(पाठ);
+                    const परिणाम = तरंगरूप_दत्तांश_प्रयुक्ति(पार्सित_दत्तांश);
+                    if (!परिणाम) {
+                        alert('Invalid .tr file format. Could not parse waveform signals.');
+                    }
+                } catch (दोष) {
+                    console.error(दोष);
+                    alert('Error reading .tr file: ' + दोष.message);
+                }
+                // Reset input so same file can be selected again
+                घटना.target.value = '';
+            };
+            पठक.readAsText(संचिका);
+        }
     }
     window.संचिकातः_तरंग_भारणम् = संचिकातः_तरंग_भारणम्;
 
