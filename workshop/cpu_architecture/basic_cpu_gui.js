@@ -1672,19 +1672,35 @@ function तरंगरूप_कीलनम्() {
     };
   }
 
-  // तरंगरूप संचिका अवरोहणम् (Save Waveform Trace directly to .tr file on user computer)
+  // तरंगरूप संचिका अवरोहणम् (Save Waveform Trace directly to .pawf file on user computer)
   function तरंगरूप_संचिका_अवरोहणम्() {
     const दत्तांश = तरंगरूप_दत्तांश_निर्माणम्();
-    const सूत्र = JSON.stringify(दत्तांश, null, 2);
+    const पिन_अवस्थाः = तरंगरूप_इतिहास.map((मानम्, अनुक्रमः) => {
+      const सक्रिय_अस्ति = तरंगरूप_सक्रियता_इतिहास[अनुक्रमः] !== undefined ? तरंगरूप_सक्रियता_इतिहास[अनुक्रमः] : 0x0F;
+      return {
+        cycle: अनुक्रमः,
+        clk: 1,
+        pins: [0, 1, 2, 3].map((पिन) => ((सक्रिय_अस्ति >> पिन) & 1) === 0 ? 'z' : String((मानम् >> पिन) & 1))
+      };
+    });
+    const पाव्फ_दत्तांश = {
+      format: 'PAWF',
+      version: '1.0',
+      timescale: '1ns',
+      signals: दत्तांश.signals,
+      states: पिन_अवस्थाः,
+      कालचिह्नम्: Date.now()
+    };
+    const सूत्र = JSON.stringify(पाव्फ_दत्तांश, null, 2);
     const पिण्ड = new Blob([सूत्र], { type: 'application/json' });
     const सम्बन्ध = document.createElement('a');
-    सम्बन्ध.download = 'cpu_waveform_trace.tr';
+    सम्बन्ध.download = 'cpu_waveform_trace.pawf';
     सम्बन्ध.href = URL.createObjectURL(पिण्ड);
     document.body.appendChild(सम्बन्ध);
     सम्बन्ध.click();
     document.body.removeChild(सम्बन्ध);
     URL.revokeObjectURL(सम्बन्ध.href);
-    लॉग_योजनम्(`Waveform trace exported and saved as cpu_waveform_trace.tr file.`);
+    लॉग_योजनम्(`Waveform trace exported and saved as cpu_waveform_trace.pawf (PAWF 4-state format).`);
   }
 
   // समयचित्रे तरंगरूप प्रेषणम् (Save CPU waveform data to storage and open in Timing Diagram Tool)

@@ -74,6 +74,9 @@
           <input type="file" id="संचिका-भारक-निवेश" accept=".txt,.asm" style="display: none;"
             onchange="संचिकातः_कार्यक्रम_भारणम्(event)">
         </label>
+        <a href="asm_editor/asm_editor.html" class="क्रिया-कुञ्जी" id="असेम्बली-सम्पादक-कडी" target="_blank" rel="noopener noreferrer" style="text-decoration: none; display: inline-flex; align-items: center; gap: 0.4rem;">
+          ✏️ Open ASM Editor
+        </a>
         <button class="क्रिया-कुञ्जी" id="निर्देश-सत्यापन-कुञ्जी" onclick="निर्देश_स्मृति_सत्यापनम्()" title="Validate syntax, opcodes and operands of all instructions">
           ✔️ Validate Instructions
         </button>
@@ -410,11 +413,11 @@
           📷 Save PNG
         </button>
 
-        <!-- Save .tr Waveform Trace File to Computer -->
+        <!-- Save .pawf Waveform Trace File to Computer -->
         <button class="क्रिया-कुञ्जी क्रिया-कुञ्जी-प्राथमिक" id="तरंगरूप-संचिका-अवरोहण-कुञ्जी" onclick="तरंगरूप_संचिका_अवरोहणम्()"
-          title="Save waveform trace as .tr file to your computer"
+          title="Save waveform trace as .pawf file to your computer"
           style="padding: 0.25rem 0.75rem; font-size: 0.78rem; background: #0284c7; border-color: #38bdf8;">
-          💾 Save .tr
+          💾 Save .pawf
         </button>
 
         <!-- Show Waveform in Timing Diagram Tool -->
@@ -485,6 +488,7 @@
   </footer>
 
   <!-- प्रक्रमक कार्यप्रणाली लिपि (External Processor Javascript) -->
+  <script src="../../timing_diagram/pawf/js/pawf_reader.js"></script>
   <script src="basic_cpu_gui.js"></script>
 </body>
 
