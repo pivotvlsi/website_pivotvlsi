@@ -9,7 +9,7 @@
 
 ### Payment Flow
 1. User fills registration form on `reserve_spot.html`
-2. Frontend calls `/create-upi-qr` → backend generates unique UPI amount (₹100 + counter paise), writes to **Attempted** sheet, returns QR + `serverTime` + `expiresInSeconds`
+2. Frontend calls `/create-upi-qr` → backend generates unique UPI amount (₹100 + counter paise), writes to **Attempted** sheet, returns QR + `serverTime` + `expiresInSeconds`. Also cleans up Attempted sheet records with timestamps past 10 minutes — moves them to **Attempted_past** and deletes them from **Attempted**. 
 3. User pays via UPI → HDFC Bank sends payment alert email
 4. Gmail forwards to `info@pivotvlsi.in` (Zoho Mail)
 5. Zoho Mail filter triggers Deluge function `UPI_transaction`
@@ -19,9 +19,9 @@
 9. Confirms spot → writes to **Registered** sheet → deletes from **Attempted** sheet
 10. Frontend auto-polls `/verify-mail-payment` every 10 seconds → shows success screen
 11. Frontend timer syncs with backend `serverTime`; if timer is not present (page refresh), the page refreshes to a clean state
-12. If QR is refreshed (user clicks "Generate Fresh QR"), frontend calls `/timeout-cleanup` to move the old transaction from Attempted → Attempted_past (if payment not made)
-13. If 5 minutes completed on backend clock, the record is moved from Attempted → Attempted_past via `समाप्त_प्रयास_सफाई()` sweep
-14. If page is refreshed, frontend calls `/timeout-cleanup` to move the pending transaction from Attempted → Attempted_past (if payment not made)
+12. If QR is refreshed (user clicks "Generate Fresh QR"), frontend calls `/timeout-cleanup` to move the old transaction from Attempted → Attempted_past (if payment not made) → deletes from **Attempted** sheet
+13. If 5 minutes completed on backend clock, the record is moved from Attempted → Attempted_past via `समाप्त_प्रयास_सफाई()` sweep → deletes from **Attempted** sheet
+14. If page is refreshed, frontend calls `/timeout-cleanup` to move the pending transaction from Attempted → Attempted_past (if payment not made). → deletes from **Attempted** sheet
 
 ### Data Storage (Zoho Sheet — source of truth)
 - **Counter** worksheet: atomic counter for unique paise amounts
