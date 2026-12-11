@@ -12,10 +12,25 @@
   <link
     href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;600;700&family=Outfit:wght@300;400;500;600;700;800&family=Noto+Sans+Devanagari:wght@400;600;700&display=swap"
     rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+  <link rel="stylesheet" href="../registration/workshop.css">
   <link rel="stylesheet" href="basic_cpu_gui.css">
 </head>
 
 <body>
+  <header id="शीर्षपट्टिका">
+    <div id="चिह्नपात्रम्">
+      <img src="../../home_page/company_logo.png" alt="PIVOT VLSI Institute Logo" id="चिह्नम्">
+    </div>
+    <ul id="मार्गसञ्चारकडी">
+      <li><a href="../../index.html">Home</a></li>
+      <li><a href="../../educational_program/educational_program.html#चलच्चित्र-विभागः">Courses</a></li>
+      <li><a href="../../educational_program/educational_program.html#साक्षात्कार-उपकरणानि">Codelabs</a></li>
+      <li><a href="../registration/workshop.html">Workshops</a></li>
+      <li><a href="../../about_us/about_us.html">About</a></li>
+      <li><a href="../../home_page/contact.html">Contact</a></li>
+    </ul>
+  </header>
 
   <!-- शीर्षपट्टिका (Header) -->
   <header class="शीर्षपट्टिका">
@@ -69,15 +84,20 @@
       </div>
 
       <div class="बटन-समूह" style="gap: 0.5rem; flex-wrap: wrap;">
-        <label class="क्रिया-कुञ्जी क्रिया-कुञ्जी-प्राथमिक" style="padding: 0.4rem 0.8rem; font-size: 0.8rem; cursor: pointer; display: inline-flex; align-items: center; gap: 0.4rem;" id="संचिका-आयात-लेबल">
+        <label class="क्रिया-कुञ्जी क्रिया-कुञ्जी-प्राथमिक"
+          style="padding: 0.4rem 0.8rem; font-size: 0.8rem; cursor: pointer; display: inline-flex; align-items: center; gap: 0.4rem;"
+          id="संचिका-आयात-लेबल">
           📁 Import Assembly (.asm/.txt)
           <input type="file" id="संचिका-भारक-निवेश" accept=".txt,.asm" style="display: none;"
             onchange="संचिकातः_कार्यक्रम_भारणम्(event)">
         </label>
-        <a href="asm_editor/asm_editor.html" class="क्रिया-कुञ्जी" id="असेम्बली-सम्पादक-कडी" target="_blank" rel="noopener noreferrer" style="text-decoration: none; display: inline-flex; align-items: center; gap: 0.4rem;">
+        <a href="asm_editor/asm_editor.html" class="क्रिया-कुञ्जी" id="असेम्बली-सम्पादक-कडी" target="_blank"
+          rel="noopener noreferrer"
+          style="text-decoration: none; display: inline-flex; align-items: center; gap: 0.4rem;">
           ✏️ Open ASM Editor
         </a>
-        <button class="क्रिया-कुञ्जी" id="निर्देश-सत्यापन-कुञ्जी" onclick="निर्देश_स्मृति_सत्यापनम्()" title="Validate syntax, opcodes and operands of all instructions">
+        <button class="क्रिया-कुञ्जी" id="निर्देश-सत्यापन-कुञ्जी" onclick="निर्देश_स्मृति_सत्यापनम्()"
+          title="Validate syntax, opcodes and operands of all instructions">
           ✔️ Validate Instructions
         </button>
         <button class="क्रिया-कुञ्जी क्रिया-कुञ्जी-संकट" onclick="स्मृति_स्वच्छीकरणम्()">
@@ -86,7 +106,8 @@
       </div>
 
       <!-- निर्देश सत्यापन फलक (Validation Status Banner) -->
-      <div id="सत्यापन-फलक" style="display: none; padding: 0.5rem 0.75rem; border-radius: 8px; font-size: 0.75rem; font-family: 'Fira Code', monospace; line-height: 1.4; margin-bottom: 0.5rem;">
+      <div id="सत्यापन-फलक"
+        style="display: none; padding: 0.5rem 0.75rem; border-radius: 8px; font-size: 0.75rem; font-family: 'Fira Code', monospace; line-height: 1.4; margin-bottom: 0.5rem;">
       </div>
 
       <!-- निर्देश सूची -->
@@ -150,8 +171,10 @@
         </div>
 
         <!-- तात्कालिक निर्देश निष्पादन पट्टिका (Instant Instruction Execution Bar) -->
-        <div style="width: 100%; margin-top: 1.5rem; background: rgba(0, 0, 0, 0.35); padding: 0.75rem 1rem; border-radius: 12px; border: 1px solid rgba(56, 189, 248, 0.35); box-shadow: 0 4px 15px rgba(0,0,0,0.3);">
-          <div style="font-size: 0.85rem; font-weight: 600; color: #38bdf8; margin-bottom: 0.5rem; display: flex; justify-content: space-between; align-items: center;">
+        <div
+          style="width: 100%; margin-top: 1.5rem; background: rgba(0, 0, 0, 0.35); padding: 0.75rem 1rem; border-radius: 12px; border: 1px solid rgba(56, 189, 248, 0.35); box-shadow: 0 4px 15px rgba(0,0,0,0.3);">
+          <div
+            style="font-size: 0.85rem; font-weight: 600; color: #38bdf8; margin-bottom: 0.5rem; display: flex; justify-content: space-between; align-items: center;">
             <span>⚡ Instant Instruction Execution (ALU & Live CPU)</span>
             <span style="font-size: 0.72rem; color: var(--वर्ण-उपपाठ);">Direct Live Execution</span>
           </div>
@@ -159,12 +182,14 @@
             <input type="text" id="तात्कालिक-निर्देश-निवेश" placeholder="e.g. ADD, SUB, LOADI #5, SET1 2, STORE 0x2"
               style="flex: 1; background: rgba(15, 23, 42, 0.8); border: 1px solid rgba(56, 189, 248, 0.4); border-radius: 8px; padding: 0.45rem 0.75rem; color: #f8fafc; font-family: 'Fira Code', monospace; font-size: 0.82rem; outline: none;"
               onkeydown="if(event.key==='Enter') तात्कालिक_निर्देश_निष्पादनम्()">
-            <button class="क्रिया-कुञ्जी क्रिया-कुञ्जी-प्राथमिक" id="तात्कालिक-निष्पादन-कुञ्जी" onclick="तात्कालिक_निर्देश_निष्पादनम्()"
+            <button class="क्रिया-कुञ्जी क्रिया-कुञ्जी-प्राथमिक" id="तात्कालिक-निष्पादन-कुञ्जी"
+              onclick="तात्कालिक_निर्देश_निष्पादनम्()"
               style="padding: 0.45rem 0.9rem; font-size: 0.8rem; font-weight: 700; white-space: nowrap; border-radius: 8px;">
               ⚡ Run Now
             </button>
           </div>
-          <div id="तात्कालिक-निर्देश-प्रतिक्रिया" style="font-size: 0.72rem; color: var(--वर्ण-उपपाठ); margin-top: 0.4rem; font-family: 'Fira Code', monospace; min-height: 1.1rem;">
+          <div id="तात्कालिक-निर्देश-प्रतिक्रिया"
+            style="font-size: 0.72rem; color: var(--वर्ण-उपपाठ); margin-top: 0.4rem; font-family: 'Fira Code', monospace; min-height: 1.1rem;">
             Tip: Type any valid instruction or click an ALU button below to execute instantly on live CPU.
           </div>
         </div>
@@ -384,7 +409,6 @@
             <option value="1">R1 (B)</option>
             <option value="2">R2</option>
             <option value="3">R3</option>
-            <option value="4">R4 (PIN_IN)</option>
             <option value="5">R5 (PIN_EN)</option>
             <option value="6">R6 (PIN_OUT)</option>
             <option value="7">R7 (TIMER)</option>
@@ -407,23 +431,22 @@
 
       <div style="display: flex; align-items: center; gap: 0.75rem;">
         <!-- Save Waveform Image Directly to Computer -->
-        <button class="क्रिया-कुञ्जी क्रिया-कुञ्जी-प्राथमिक" id="तरंगरूप-छवि-अवरोहण-कुञ्जी" onclick="तरंगरूप_छवि_अवरोहणम्()"
-          title="Save waveform image (.png) to your computer"
+        <button class="क्रिया-कुञ्जी क्रिया-कुञ्जी-प्राथमिक" id="तरंगरूप-छवि-अवरोहण-कुञ्जी"
+          onclick="तरंगरूप_छवि_अवरोहणम्()" title="Save waveform image (.png) to your computer"
           style="padding: 0.25rem 0.75rem; font-size: 0.78rem;">
           📷 Save PNG
         </button>
 
         <!-- Save .pawf Waveform Trace File to Computer -->
-        <button class="क्रिया-कुञ्जी क्रिया-कुञ्जी-प्राथमिक" id="तरंगरूप-संचिका-अवरोहण-कुञ्जी" onclick="तरंगरूप_संचिका_अवरोहणम्()"
-          title="Save waveform trace as .pawf file to your computer"
+        <button class="क्रिया-कुञ्जी क्रिया-कुञ्जी-प्राथमिक" id="तरंगरूप-संचिका-अवरोहण-कुञ्जी"
+          onclick="तरंगरूप_संचिका_अवरोहणम्()" title="Save waveform trace as .pawf file to your computer"
           style="padding: 0.25rem 0.75rem; font-size: 0.78rem; background: #0284c7; border-color: #38bdf8;">
           💾 Save .pawf
         </button>
 
         <!-- Show Waveform in Timing Diagram Tool -->
         <button class="क्रिया-कुञ्जी" id="समयचित्र-तरंगरूप-प्रेषण-कुञ्जी" onclick="समयचित्रे_तरंगरूप_प्रेषणम्()"
-          title="Open this waveform in Timing Diagram Tool"
-          style="padding: 0.25rem 0.75rem; font-size: 0.78rem;">
+          title="Open this waveform in Timing Diagram Tool" style="padding: 0.25rem 0.75rem; font-size: 0.78rem;">
           📊 Show in Timing Diagram
         </button>
 
@@ -481,10 +504,42 @@
     </div>
   </section>
 
-  <footer>
-    <span>Interactive 4-Bit CPU Processor Architecture GUI Simulator</span>
-    <span>•</span>
-    <span>Architecture with 4 Data Registers, 16-word Memory, ALU with ADD, AND, OR, NOT, XOR, SHL, SHR</span>
+  <footer class="site-footer">
+    <div class="footer-content">
+      <div class="footer-section">
+        <h4>Quick Links</h4>
+        <a href="../../index.html">Home</a>
+        <a href="../../educational_program/educational_program.html#चलच्चित्र-विभागः">Courses</a>
+        <a href="../../educational_program/educational_program.html#साक्षात्कार-उपकरणानि">Codelabs</a>
+        <a href="../registration/workshop.html">Workshops</a>
+        <a href="../../about_us/about_us.html">About</a>
+        <a href="../../home_page/contact.html">Contact</a>
+        <a href="../../sitemap.xml">Sitemap</a>
+      </div>
+      <div class="footer-section">
+        <h4>Legal &amp; Policies</h4>
+        <a href="../../policies/terms_of_service.html">Terms of Service</a>
+        <a href="../../policies/refund_and_cancellation_policy.html">Refund &amp; Cancellation Policy</a>
+      </div>
+      <div class="footer-section">
+        <h4>Contact Info</h4>
+        <p>Email: info@pivotvlsi.in</p>
+        <div style="margin-top: 15px; display: flex; gap: 15px;">
+          <a href="https://www.youtube.com/@PIVOT-vlsi" target="_blank" rel="noopener noreferrer" style="color: #ff0000; display: inline-flex; align-items: center;" aria-label="YouTube">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M19.615 3.184c-3.604-.246-11.631-.245-15.23 0-3.897.266-4.356 2.62-4.385 8.816.029 6.185.484 8.549 4.385 8.816 3.6.245 11.626.246 15.23 0 3.897-.266 4.356-2.62 4.385-8.816-.029-6.185-.484-8.549-4.385-8.816zm-10.615 12.816v-8l8 3.993-8 4.007z"/></svg>
+          </a>
+          <a href="https://www.linkedin.com/company/pivot-vlsi/" target="_blank" rel="noopener noreferrer" style="color: #0077b5; display: inline-flex; align-items: center;" aria-label="LinkedIn">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>
+          </a>
+          <a href="https://github.com/pivotvlsi" target="_blank" rel="noopener noreferrer" style="color: #ffffff; display: inline-flex; align-items: center;" aria-label="GitHub">
+            <i class="fab fa-github" style="font-size: 22px;"></i>
+          </a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      &copy; 2026 PIVOT VLSI. All rights reserved.
+    </div>
   </footer>
 
   <!-- प्रक्रमक कार्यप्रणाली लिपि (External Processor Javascript) -->
