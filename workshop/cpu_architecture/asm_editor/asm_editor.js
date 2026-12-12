@@ -271,6 +271,7 @@ function कार्यक्रम_सत्यापनम्() {
     फलक.className = 'सत्यापन-फलक सत्यापन-फलक-त्रुटि';
     फलक.innerHTML = `❌ Validation Failed (${परिणाम.त्रुटयः.length} issue(s)):<br>${परिणाम.त्रुटयः.join('<br>')}`;
   }
+  फलक.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
 }
 
 // संचिका सञ्चयम् (Save/Download .asm to computer)
