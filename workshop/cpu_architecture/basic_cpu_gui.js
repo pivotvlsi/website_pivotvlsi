@@ -365,8 +365,8 @@ function तरंगरूप_कीलनम्() {
       }
 
       मान्य_निर्देश_संख्या++;
-      if (मान्य_निर्देश_संख्या > 16) {
-        त्रुटयः.push(`Instruction memory overflow! Max instruction memory capacity is 16 instructions.`);
+      if (मान्य_निर्देश_संख्या > 32) {
+        त्रुटयः.push(`Instruction memory overflow! Max instruction memory capacity is 32 instructions.`);
         break;
       }
     }
