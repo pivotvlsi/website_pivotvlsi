@@ -86,7 +86,8 @@ body.शरीरम् {
 .खण्डसमूहः {
     display: flex;
     flex: 1;
-    overflow-x: hidden; overflow-y: auto;
+    min-height: 0;
+    overflow: hidden;
     width: 100%;
 }
 
@@ -118,8 +119,30 @@ body.शरीरम् {
     flex-grow: 1;
     min-width: 0;
     position: relative;
-    overflow-x: auto;
-    overflow-y: auto;
+    overflow-x: scroll;
+    overflow-y: scroll;
+    scrollbar-width: thin;
+    scrollbar-color: #6366f1 rgba(15, 23, 42, 0.9);
+}
+
+/* Custom Scrollbars */
+::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+}
+
+::-webkit-scrollbar-track {
+    background: rgba(15, 23, 42, 0.9);
+}
+
+::-webkit-scrollbar-thumb {
+    background: #6366f1;
+    border-radius: 5px;
+    border: 2px solid rgba(15, 23, 42, 0.9);
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #818cf8;
 }
 
 /* --- Toolbar (Upakarana Pattika) --- */
@@ -302,7 +325,7 @@ body.शरीरम् {
     top: 0;
     z-index: 10;
     background: var(--bg-dark);
-    overflow-x: hidden; overflow-y: auto;
+    overflow: hidden;
 }
 
 .कालचिह्नम् {

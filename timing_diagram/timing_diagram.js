@@ -334,33 +334,36 @@ document.addEventListener('DOMContentLoaded', () => {
                         const रेखा = document.createElementNS(एसवीजीनामक्षेत्रम्, 'line');
                         रेखा.setAttribute('x1', आरम्भएक्स); रेखा.setAttribute('y1', 32);
                         रेखा.setAttribute('x2', अन्तएक्स); रेखा.setAttribute('y2', 32);
-                        रेखा.setAttribute('stroke', '#00d4ff'); रेखा.setAttribute('stroke-width', 2);
+                        रेखा.setAttribute('stroke', '#38bdf8'); रेखा.setAttribute('stroke-width', 2);
                         रेखा.setAttribute('class', 'तरङ्गपथः');
                         वर्गः.appendChild(रेखा);
                     } else if (खण्डः.value === '1') {
                         const रेखा = document.createElementNS(एसवीजीनामक्षेत्रम्, 'line');
                         रेखा.setAttribute('x1', आरम्भएक्स); रेखा.setAttribute('y1', 8);
                         रेखा.setAttribute('x2', अन्तएक्स); रेखा.setAttribute('y2', 8);
-                        रेखा.setAttribute('stroke', '#00d4ff'); रेखा.setAttribute('stroke-width', 2);
+                        रेखा.setAttribute('stroke', '#22c55e'); रेखा.setAttribute('stroke-width', 2);
                         रेखा.setAttribute('class', 'तरङ्गपथः');
                         वर्गः.appendChild(रेखा);
                     } else if (खण्डः.value.toLowerCase() === 'z') {
                         const रेखा = document.createElementNS(एसवीजीनामक्षेत्रम्, 'line');
                         रेखा.setAttribute('x1', आरम्भएक्स); रेखा.setAttribute('y1', 20);
                         रेखा.setAttribute('x2', अन्तएक्स); रेखा.setAttribute('y2', 20);
-                        रेखा.setAttribute('stroke', '#888'); रेखा.setAttribute('stroke-width', 1);
+                        रेखा.setAttribute('stroke', '#f59e0b'); रेखा.setAttribute('stroke-width', 2);
                         रेखा.setAttribute('class', 'तरङ्गपथः');
                         वर्गः.appendChild(रेखा);
                     } else if (खण्डः.value.toLowerCase() === 'x') {
                         const आयातः = document.createElementNS(एसवीजीनामक्षेत्रम्, 'rect');
                         आयातः.setAttribute('x', आरम्भएक्स); आयातः.setAttribute('y', 8);
                         आयातः.setAttribute('width', Math.max(अन्तएक्स - आरम्भएक्स, 1)); आयातः.setAttribute('height', 24);
+                        आयातः.setAttribute('fill', 'rgba(239, 68, 68, 0.35)');
+                        आयातः.setAttribute('stroke', '#ef4444');
+                        आयातः.setAttribute('stroke-width', 1.5);
                         आयातः.setAttribute('class', 'तरङ्गएक्स');
                         वर्गः.appendChild(आयातः);
                         const पाठः = document.createElementNS(एसवीजीनामक्षेत्रम्, 'text');
                         पाठः.setAttribute('x', आरम्भएक्स + (अन्तएक्स - आरम्भएक्स)/2); पाठः.setAttribute('y', 20);
                         पाठः.setAttribute('class', 'तरङ्गपाठः');
-                        पाठः.setAttribute('fill', 'white');
+                        पाठः.setAttribute('fill', '#fecaca');
                         पाठः.textContent = 'X';
                         वर्गः.appendChild(पाठः);
                     }
@@ -520,12 +523,20 @@ document.addEventListener('DOMContentLoaded', () => {
             return false;
         }
 
-        // Set waveform length
-        if (पार्सित_दत्तांश.तरंगदैर्घ्यम्) {
-            const आयाम_निवेश = document.getElementById('तरङ्गायामः');
-            if (आयाम_निवेश) {
-                आयाम_निवेश.value = Math.max(10, parseInt(पार्सित_दत्तांश.तरंगदैर्घ्यम्));
+        // Set waveform length (auto-fit to max piece end time if तरंगदैर्घ्यम् is missing or smaller)
+        let अधिकतम_अन्तः = parseInt(पार्सित_दत्तांश.तरंगदैर्घ्यम्) || 0;
+        सङ्केत_सूची.forEach((संकेत) => {
+            if (Array.isArray(संकेत.pieces)) {
+                संकेत.pieces.forEach((खण्डः) => {
+                    if (typeof खण्डः.end === 'number' && खण्डः.end > अधिकतम_अन्तः) {
+                        अधिकतम_अन्तः = खण्डः.end;
+                    }
+                });
             }
+        });
+        const आयाम_निवेश = document.getElementById('तरङ्गायामः');
+        if (आयाम_निवेश) {
+            आयाम_निवेश.value = Math.max(10, Math.ceil(अधिकतम_अन्तः));
         }
 
         // Set time scale value and unit if present
