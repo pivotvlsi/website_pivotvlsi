@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Intel 8085 Assembly Tetris Lab | PIVOT VLSI</title>
+  <meta name="description"
+    content="Play and inspect a real Intel 8085 assembly-powered Tetris game with live 8085 CPU registers, flags, memory-mapped 16x16 VRAM display, I/O ports, and built-in two-pass assembler.">
+  <meta name="keywords"
+    content="Intel 8085, 8085 Tetris, 8085 Microprocessor Game, 8085 Assembly, Memory Mapped IO, PIVOT VLSI, VLSI Codelabs">
+  <meta name="author" content="PIVOT">
+  <link rel="canonical" href="https://pivotvlsi.in/8085_tetris/8085_tetris.html">
+  <meta property="og:title" content="Intel 8085 Assembly Tetris Lab | PIVOT VLSI">
+  <meta property="og:description"
+    content="Interactive Intel 8085 Microprocessor Tetris Game powered by real 8085 assembly code, live registers, flags, I/O ports, and 16x16 memory-mapped VRAM.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://pivotvlsi.in/8085_tetris/8085_tetris.html">
+  <meta property="og:image" content="https://pivotvlsi.in/home_page/company_logo.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600;700&family=Outfit:wght@300;400;500;600;700;800&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="8085_tetris.css">
+</head>
+
+<body>
+
+  <!-- Standard Fixed Navigation Header -->
+  <header id="शीर्षपट्टिका">
+    <div id="चिह्नपात्रम्">
+      <a href="../index.html">
+        <img src="../home_page/company_logo.png" alt="PIVOT VLSI Institute Logo" id="चिह्नम्">
+      </a>
+    </div>
+    <ul id="मार्गसञ्चारकडी">
+      <li><a href="../index.html">Home</a></li>
+      <li><a href="../educational_program/educational_program.html#चलच्चित्र-विभागः">Courses</a></li>
+      <li><a href="../educational_program/educational_program.html#साक्षात्कार-उपकरणानि">Codelabs</a></li>
+      <li><a href="../workshop/registration/workshop.html">Workshops</a></li>
+      <li><a href="../about_us/about_us.html">About</a></li>
+      <li><a href="../home_page/contact.html">Contact</a></li>
+    </ul>
+  </header>
+
+  <!-- Simulator Action Toolbar -->
+  <section class="उपशीर्षपट्टिका">
+    <div class="शीर्षक-समूहः">
+      <div class="प्रतीक-चिह्नम्">8085</div>
+      <div>
+        <h1>Intel 8085 Assembly Tetris Lab</h1>
+        <div class="उपशीर्षकम्">Real 8085 CPU Execution &bull; 16&times;16 Memory-Mapped VRAM &bull; Hardware I/O Ports</div>
+      </div>
+    </div>
+
+    <div class="नियन्त्रण-पट्टिका">
+      <div class="स्थिति-संकेतकः" id="स्थिति-पात्रम्">
+        <span class="द्युति-बिन्दुः" id="स्थिति-बिन्दुः"></span>
+        <span id="स्थिति-पाठ्यम्">CPU: READY</span>
+      </div>
+
+      <label class="नियन्त्रण-आवरणम्" title="Gravity / Frame Tick Rate">
+        <span class="नियन्त्रण-अभिधानम्">Speed:</span>
+        <select id="गति-चयनम्" class="चयन-पेटिका" onchange="गति_परिवर्तनम्()">
+          <option value="250">Slow (4 FPS)</option>
+          <option value="140" selected>Normal (7 FPS)</option>
+          <option value="85">Fast (12 FPS)</option>
+          <option value="50">Turbo (20 FPS)</option>
+        </select>
+      </label>
+
+      <button class="क्रिया-कुञ्जी क्रिया-कुञ्जी-प्राथमिक" id="चालन-कुञ्जी" onclick="क्रीडा_चालन_विरामः()">
+        &#9654; RUN
+      </button>
+      <button class="क्रिया-कुञ्जी" id="पद-कुञ्जी" onclick="एकल_पद_चालनम्()" title="Execute one 8085 instruction">
+        &#9197; STEP INST
+      </button>
+      <button class="क्रिया-कुञ्जी" id="चक्र-कुञ्जी" onclick="एकल_फ्रेम_चालनम्()" title="Execute until next OUT 04H VSYNC frame">
+        &#9889; STEP FRAME
+      </button>
+      <button class="क्रिया-कुञ्जी क्रिया-कुञ्जी-संकट" id="पुनःस्थापन-कुञ्जी" onclick="क्रीडा_पुनःस्थापनम्()">
+        &#8634; RESET
+      </button>
+    </div>
+  </section>
+
+  <!-- Main Workspace -->
+  <main class="मुख्यकार्यक्षेत्रम्" id="मुख्यपात्रम्">
+
+    <!-- Left Column: 16x16 VRAM Display & Controls -->
+    <section class="फलकपात्रम्" id="प्रदर्शन-फलकम्">
+      <div class="फलकशीर्षकम्">
+        <span>🎮 16&times;16 VRAM Display (0xF000–0xF0FF)</span>
+        <span class="फलक-संकेतः" id="प्राप्ताङ्क-प्रदर्शनम्">SCORE: 0</span>
+      </div>
+
+      <div class="चित्रफलक-आवरणम्">
+        <canvas id="क्रीडा-चित्रफलकम्" width="384" height="384"></canvas>
+      </div>
+
+      <div class="नियन्त्रण-कुञ्जी-जालम्">
+        <button class="दिशा-कुञ्जी" onclick="निवेश_कुञ्जी_प्रेषणम्(1)" title="Move Left (Arrow Left / A)">&#9664; LEFT</button>
+        <button class="दिशा-कुञ्जी" onclick="निवेश_कुञ्जी_प्रेषणम्(3)" title="Rotate (Arrow Up / W)">&#8635; ROTATE</button>
+        <button class="दिशा-कुञ्जी" onclick="निवेश_कुञ्जी_प्रेषणम्(2)" title="Move Right (Arrow Right / D)">RIGHT &#9654;</button>
+        <button class="दिशा-कुञ्जी" onclick="निवेश_कुञ्जी_प्रेषणम्(4)" title="Soft Drop (Arrow Down / S)">&#9660; DROP</button>
+      </div>
+      <p class="लघु-सहायता">Keyboard: Arrow Keys or WASD &bull; Space: Pause/Run</p>
+    </section>
+
+    <!-- Center Column: Live 8085 CPU Registers, Flags & I/O Ports -->
+    <section class="फलकपात्रम्" id="पञ्जिका-फलकम्">
+      <div class="फलकशीर्षकम्">
+        <span>⚙️ 8085 CPU Core State</span>
+        <span class="फलक-संकेतः" id="चक्र-गणना">INST: 0</span>
+      </div>
+
+      <div class="पञ्जिका-जालम्">
+        <div class="पञ्जिका-कोष्ठकम्"><span class="पञ्जिका-नाम">A</span><span class="पञ्जिका-मानम्" id="पञ्जिका-A">00H</span></div>
+        <div class="पञ्जिका-कोष्ठकम्"><span class="पञ्जिका-नाम">B</span><span class="पञ्जिका-मानम्" id="पञ्जिका-B">00H</span></div>
+        <div class="पञ्जिका-कोष्ठकम्"><span class="पञ्जिका-नाम">C</span><span class="पञ्जिका-मानम्" id="पञ्जिका-C">00H</span></div>
+        <div class="पञ्जिका-कोष्ठकम्"><span class="पञ्जिका-नाम">D</span><span class="पञ्जिका-मानम्" id="पञ्जिका-D">00H</span></div>
+        <div class="पञ्जिका-कोष्ठकम्"><span class="पञ्जिका-नाम">E</span><span class="पञ्जिका-मानम्" id="पञ्जिका-E">00H</span></div>
+        <div class="पञ्जिका-कोष्ठकम्"><span class="पञ्जिका-नाम">H</span><span class="पञ्जिका-मानम्" id="पञ्जिका-H">00H</span></div>
+        <div class="पञ्जिका-कोष्ठकम्"><span class="पञ्जिका-नाम">L</span><span class="पञ्जिका-मानम्" id="पञ्जिका-L">00H</span></div>
+        <div class="पञ्जिका-कोष्ठकम्"><span class="पञ्जिका-नाम">SP</span><span class="पञ्जिका-मानम्" id="पञ्जिका-SP">FFFFH</span></div>
+        <div class="पञ्जिका-कोष्ठकम्"><span class="पञ्जिका-नाम">PC</span><span class="पञ्जिका-मानम्" id="पञ्जिका-PC">0800H</span></div>
+      </div>
+
+      <div class="ध्वजा-पट्टिका">
+        <div class="ध्वजा-कोष्ठकम्"><span>S</span><strong id="ध्वजा-S">0</strong></div>
+        <div class="ध्वजा-कोष्ठकम्"><span>Z</span><strong id="ध्वजा-Z">0</strong></div>
+        <div class="ध्वजा-कोष्ठकम्"><span>AC</span><strong id="ध्वजा-AC">0</strong></div>
+        <div class="ध्वजा-कोष्ठकम्"><span>P</span><strong id="ध्वजा-P">0</strong></div>
+        <div class="ध्वजा-कोष्ठकम्"><span>CY</span><strong id="ध्वजा-CY">0</strong></div>
+      </div>
+
+      <div class="पोर्ट-विभागः">
+        <h3>Hardware I/O Ports</h3>
+        <div class="पोर्ट-सूची">
+          <div class="पोर्ट-पङ्क्तिः"><span>PORT 00H (IN Key):</span><code id="पोर्ट-00">00H</code></div>
+          <div class="पोर्ट-पङ्क्तिः"><span>PORT 01H (IN LFSR):</span><code id="पोर्ट-01">00H</code></div>
+          <div class="पोर्ट-पङ्क्तिः"><span>PORT 02H (OUT Score):</span><code id="पोर्ट-02">00H</code></div>
+          <div class="पोर्ट-पङ्क्तिः"><span>PORT 03H (OUT Status):</span><code id="पोर्ट-03">00H</code></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Right Column: 8085 Assembly Editor -->
+    <section class="फलकपात्रम्" id="संहिता-फलकम्">
+      <div class="फलकशीर्षकम्">
+        <span>📝 8085 Assembly ROM</span>
+        <button class="क्रिया-कुञ्जी क्रिया-कुञ्जी-प्राथमिक" onclick="संहिता_संयोजनम्()">Assemble &amp; Load</button>
+      </div>
+      <textarea id="संहिता-सम्पादकः" spellcheck="false"></textarea>
+      <div id="संयोजन-स्थितिः" class="संयोजन-स्थितिः">Ready</div>
+    </section>
+
+  </main>
+
+  <!-- पादलेख (Standard Uniform Site Footer) -->
+  <footer class="site-footer">
+    <div class="footer-content">
+      <div class="footer-section">
+        <h4>PIVOT VLSI</h4>
+        <p>Elevating your potential through premier educational programs and practical silicon design.</p>
+      </div>
+      <div class="footer-section">
+        <h4>Quick Links</h4>
+        <a href="../index.html">Home</a>
+        <a href="../educational_program/educational_program.html#चलच्चित्र-विभागः">Courses</a>
+        <a href="../educational_program/educational_program.html#साक्षात्कार-उपकरणानि">Codelabs</a>
+        <a href="../workshop/registration/workshop.html">Workshops</a>
+        <a href="../about_us/about_us.html">About</a>
+        <a href="../home_page/contact.html">Contact</a>
+        <a href="../sitemap.xml">Sitemap</a>
+      </div>
+      <div class="footer-section">
+        <h4>Legal &amp; Policies</h4>
+        <a href="../policies/terms_of_service.html">Terms of Service</a>
+        <a href="../policies/refund_and_cancellation_policy.html">Refund &amp; Cancellation Policy</a>
+      </div>
+      <div class="footer-section">
+        <h4>Contact Info</h4>
+        <p>Email: info@pivotvlsi.in</p>
+        <div style="margin-top: 15px; display: flex; gap: 15px;">
+          <a href="https://www.youtube.com/@PIVOT-vlsi" target="_blank" rel="noopener noreferrer" style="color: #ff0000; display: inline-flex; align-items: center; transition: 0.3s;" onmouseover="this.style.transform='scale(1.2)'" onmouseout="this.style.transform='scale(1)'" aria-label="YouTube">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M19.615 3.184c-3.604-.246-11.631-.245-15.23 0-3.897.266-4.356 2.62-4.385 8.816.029 6.185.484 8.549 4.385 8.816 3.6.245 11.626.246 15.23 0 3.897-.266 4.356-2.62 4.385-8.816-.029-6.185-.484-8.549-4.385-8.816zm-10.615 12.816v-8l8 3.993-8 4.007z"/></svg>
+          </a>
+          <a href="https://www.linkedin.com/company/pivot-vlsi/" target="_blank" rel="noopener noreferrer" style="color: #0077b5; display: inline-flex; align-items: center; transition: 0.3s;" onmouseover="this.style.transform='scale(1.2)'" onmouseout="this.style.transform='scale(1)'" aria-label="LinkedIn">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>
+          </a>
+          <a href="https://github.com/pivotvlsi" target="_blank" rel="noopener noreferrer" style="color: #ffffff; display: inline-flex; align-items: center; transition: 0.3s;" onmouseover="this.style.transform='scale(1.2)'" onmouseout="this.style.transform='scale(1)'" aria-label="GitHub">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
+          </a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      &copy; 2026 PIVOT VLSI. All rights reserved.
+    </div>
+  </footer>
+
+  <script src="8085_tetris.js"></script>
+</body>
+
+</html>
