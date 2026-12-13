@@ -36,7 +36,7 @@ let तरंगरूप_कीलित = false;
 let घटिका_काल_मिलीसेकंड = 1000;
 
 // निर्देश स्मृति (16 words of 8 bits each)
-let स्मृति_दत्त = new Array(16).fill(null);
+let स्मृति_दत्त = new Array(32).fill(null);
 
 // आंकड़ा स्मृति (Data Memory: 16 addresses [0..15] x 8-bit)
 let आंकड़ा_स्मृति_दत्त = new Array(16).fill(0);
@@ -86,7 +86,7 @@ window.addEventListener('DOMContentLoaded', () => {
   window.समयगणक_पंजिका_प्राप्ति = () => समयगणक_पंजिका;
   window.समयगणक_अवरोध_प्राप्ति = () => समयगणक_अवरोध_सक्रिय;
   window.कार्यक्रम_गणक_प्राप्ति = () => कार्यक्रम_गणक;
-  स्मृति_दत्त = new Array(16).fill(null);
+  स्मृति_दत्त = new Array(32).fill(null);
   कार्यक्रम_गणक = 0;
   निर्देश_पंजिका = null;
   चित्रफलक_घटना_संयोजनम्();
@@ -216,7 +216,7 @@ function तरंगरूप_कीलनम्() {
 
   // स्मृति स्वच्छीकरणम् (Clear all instructions from memory)
   function स्मृति_स्वच्छीकरणम्() {
-    स्मृति_दत्त = new Array(16).fill(null);
+    स्मृति_दत्त = new Array(32).fill(null);
     कार्यक्रम_गणक = 0;
     निर्देश_पंजिका = null;
     लॉग_योजनम्("All programs deleted. Instruction Memory cleared.");
@@ -416,7 +416,7 @@ function तरंगरूप_कीलनम्() {
     const त्रुटयः = [];
     let भारित_संख्या = 0;
 
-    for (let अ = 0; अ < 16; अ++) {
+    for (let अ = 0; अ < 32; अ++) {
       const निर्देश = स्मृति_दत्त[अ];
       if (!निर्देश) continue;
       भारित_संख्या++;
@@ -589,7 +589,7 @@ function तरंगरूप_कीलनम्() {
   // संयोजन व भारणम् (Parse assembly lines into Instruction Memory)
   function संयोजन_व_भारणम्(कोड_पाठ) {
     const पंक्तयः = कोड_पाठ.split('\n');
-    const नूतन_स्मृति = new Array(16).fill(null);
+    const नूतन_स्मृति = new Array(32).fill(null);
     let सूचकांक = 0;
     let भारित_संख्या = 0;
 
@@ -607,7 +607,7 @@ function तरंगरूप_कीलनम्() {
       }
     }
 
-    for (let इ = 0; इ < पंक्तयः.length && सूचकांक < 16; इ++) {
+    for (let इ = 0; इ < पंक्तयः.length && सूचकांक < 32; इ++) {
       let पंक्ति = पंक्तयः[इ].trim();
       if (!पंक्ति || पंक्ति.startsWith(';') || पंक्ति.startsWith('//')) {
         continue;
@@ -739,7 +739,7 @@ function तरंगरूप_कीलनम्() {
     const स्मृति_सूची_पात्र = document.getElementById('स्मृति-सूची-पात्र');
     स्मृति_सूची_पात्र.innerHTML = '';
 
-    for (let अ = 0; अ < 16; अ++) {
+    for (let अ = 0; अ < 32; अ++) {
       const प्रविष्टि = document.createElement('div');
       प्रविष्टि.className = 'स्मृति-प्रविष्टि';
       if (अ === कार्यक्रम_गणक) {
@@ -872,7 +872,7 @@ function तरंगरूप_कीलनम्() {
 
   // एकल पद चालनम् (Step single instruction)
   function पद_चालनम्() {
-    if (कार्यक्रम_गणक >= 16) {
+    if (कार्यक्रम_गणक >= 32) {
       लॉग_योजनम्("End of Instruction Memory reached (PC=16). Reset to restart.");
       स्वचालित_विराम();
       return;

@@ -93,8 +93,8 @@ function गणना_अद्यतनम्() {
 
   if (स्थिति_पंक्ति) स्थिति_पंक्ति.textContent = `Lines: ${पंक्तयः.length}`;
   if (स्थिति_निर्देश) {
-    स्थिति_निर्देश.textContent = `Instructions: ${निर्देश_संख्या} / 16`;
-    if (निर्देश_संख्या > 16) {
+    स्थिति_निर्देश.textContent = `Instructions: ${निर्देश_संख्या} / 32`;
+    if (निर्देश_संख्या > 32) {
       स्थिति_निर्देश.style.color = '#ef4444';
       स्थिति_निर्देश.textContent += ' (Overflow!)';
     } else {
@@ -237,8 +237,8 @@ function निर्देश_संहिता_सत्यापनम्(�
     }
 
     मान्य_निर्देश_संख्या++;
-    if (मान्य_निर्देश_संख्या > 16) {
-      त्रुटयः.push(`Instruction memory overflow! Max instruction memory capacity is 16 instructions.`);
+    if (मान्य_निर्देश_संख्या > 32) {
+      त्रुटयः.push(`Instruction memory overflow! Max instruction memory capacity is 32 instructions.`);
       break;
     }
   }
@@ -352,7 +352,7 @@ function नूतन_संचिका_निर्माणम्(प्र�
   const प्रारम्भिक_ढांचा = `; ==============================================================================
 ; PIVOT-IV CPU ARCHITECTURE: ${शुद्ध_नाम.toUpperCase()}
 ; ==============================================================================
-; Instructions: Max 16 Instructions (Opcodes: ADD, SUB, LOADI, SET1, JMP, etc.)
+; Instructions: Max 32 Instructions (Opcodes: ADD, SUB, LOADI, SET1, JMP, etc.)
 ; ==============================================================================
 
 LOADI #0
