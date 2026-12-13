@@ -6,23 +6,12 @@
 ; Registers:
 ;   - R1 (B)  = 1
 ;   - R2      = 2
-;   - R4      = 4
+;   - R3      = 4
 ; ==============================================================================
 
-; [0x0]: Load 1 directly into Register B (R1)
-LOADIB #1
-
-; [0x1]: Load 2 into Accumulator (ACC)
-LOADI #2
-
-; [0x2]: Store ACC into Register R2 (address 0x2)
-STORE 0x2
-
-; [0x3]: Load 4 into Accumulator (ACC)
-LOADI #4
-
-; [0x4]: Store ACC into Register R4 (address 0x4)
-STORE 0x4
-
-; [0x5]: Stop execution
+LOADIB #1      ; R1 = 1
+LOADI #2       ; R0 = 2
+STORE 0x2      ; R2 = 2
+LOADI #4       ; R0 = 4
+STORE 0x3      ; R3 = 4
 HALT

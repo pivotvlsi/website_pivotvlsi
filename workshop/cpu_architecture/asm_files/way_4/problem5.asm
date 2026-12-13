@@ -9,6 +9,7 @@
 ;   GPIO_0 (Pin 0): Input  (OE bit 0 = 0)
 ;   GPIO_1 (Pin 1): Output (OE bit 1 = 1)
 ;   Configuring PIN_EN (Address 0xF or 0x5) = 0b1110 (0xE) enables GPIO_0 input!
+;   NOTE: Set PIN 0 [IN] = 1 at T4, T9, T14, T19, ... (every 5th cycle when LOAD 0x6 runs)
 ;
 ; Pin Mapping:
 ;   GPIO_0 (Pin 0): Input

@@ -408,6 +408,17 @@
         </div>
       </div>
 
+      <!-- कूर्दन सारणी पंजिका (Jump Table Register JT[0..3]) -->
+      <div class="पंजिका-पेटिका" id="कूर्दन-सारणी-पेटिका" style="margin-top: 0.5rem;">
+        <div class="पंजिका-शीर्ष">
+          <div class="पंजिका-नाम">
+            <span>JUMP_TABLE</span>
+            <span class="पंजिका-टैग">JT[0..3]</span>
+          </div>
+          <div class="पंजिका-मान" id="कूर्दन-सारणी-मान" style="font-size: 0.78rem; color: #38bdf8;">0x00 | 0x00 | 0x00 | 0x00</div>
+        </div>
+      </div>
+
       <!-- द्रुत पंजिका स्थापन (Quick Value Set) -->
       <div class="निर्देश-संपादक" style="margin-top: auto;">
         <span style="font-size: 0.8rem; font-weight: 600; color: #a5b4fc;">⚡ Direct Register Value Set</span>
@@ -446,7 +457,7 @@
         </button>
 
         <!-- Save .pawf Waveform Trace File to Computer -->
-        <button class="क्रिया-कुञ्जी क्रिया-कुञ्जी-प्राथमिक" id="तरंगरूप-संचिका-अवरोहण-कुञ्जी"
+        <button type="button" class="क्रिया-कुञ्जी क्रिया-कुञ्जी-प्राथमिक" id="तरंगरूप-संचिका-अवरोहण-कुञ्जी"
           onclick="तरंगरूप_संचिका_अवरोहणम्()" title="Save waveform trace as .pawf file to your computer"
           style="padding: 0.25rem 0.75rem; font-size: 0.78rem; background: #0284c7; border-color: #38bdf8;">
           💾 Save .pawf

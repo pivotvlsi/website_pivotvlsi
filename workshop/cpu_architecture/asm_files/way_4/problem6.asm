@@ -14,6 +14,13 @@
 ;   GPIO_1 (Pin 1): Input Data  (Sampled on GPIO_0 rising edge)
 ;   GPIO_2 (Pin 2): Output Latched Data (Driven by SET0 2 / SET1 2)
 ;
+; Waveform Test Timing (assuming PIN 0 starts at 0):
+;   - T1..T3: Setup (LOADI #12, STORE 0xF, LOADIB #1)
+;   - T4..T6: Phase 1 checks PIN 0 == 0 (T4) and falls through to Phase 2
+;   - T7 (and T11, T15, T19, ...): Phase 2 reads PIN 0 (Clock)
+;   - T10 (3 cycles after PIN 0 = 1 is seen at T7): Phase 3 reads PIN 1 (Data) -> PIN 2 [OUT]
+;   Quick test: Set BOTH PIN 0 = 1 and PIN 1 = 1 at the same check cycle (T7, T11, T15, T19, ...).
+;
 ; Hardware Direction Configuration:
 ;   OE mask = 0b1100 (12 / 0xC): Pin 0 and Pin 1 are Inputs (OE=0), Pin 2 and 3 are Outputs (OE=1).
 ;

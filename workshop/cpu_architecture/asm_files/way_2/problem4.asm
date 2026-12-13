@@ -1,69 +1,35 @@
 ; ==============================================================================
-; PIVOT-IV CPU ARCHITECTURE: UNROLLED CLOCK PULSE GENERATOR (NO LOOPS)
+; PIVOT-IV CPU ARCHITECTURE: UNROLLED PIN TOGGLE (NO LOOP)
 ; ==============================================================================
-; Problem: Generate Clock Pulse Burst on Pin 0 without loops / branch tables
-; Target File: asm_files/way_2/problem4.asm
-; Compliance: Strict isa_spec.md (16 Hardware Opcodes, Linear Instruction Execution)
-;
-; Target Pin: Physical Pin 0
-; Operation: Generates alternating HIGH and LOW clock transitions on Pin 0 directly
-; Instruction Layout (15 transitions + HALT = exactly 16 instructions):
+; Problem: R5 = 1 (PIN_EN), then R6 = 1, R6 = 0 (PIN_OUT) repeatedly without loop.
+; Target: asm_files/way_2/problem4.asm (28 instructions <= 32 max)
 ; ==============================================================================
 
-; --- PULSE 1 ---
-; [0x0]: Cycle 1 - Drive Pin 0 HIGH (1)
-SET1 0
-
-; [0x1]: Cycle 2 - Drive Pin 0 LOW (0)
-SET0 0
-
-; --- PULSE 2 ---
-; [0x2]: Cycle 3 - Drive Pin 0 HIGH (1)
-SET1 0
-
-; [0x3]: Cycle 4 - Drive Pin 0 LOW (0)
-SET0 0
-
-; --- PULSE 3 ---
-; [0x4]: Cycle 5 - Drive Pin 0 HIGH (1)
-SET1 0
-
-; [0x5]: Cycle 6 - Drive Pin 0 LOW (0)
-SET0 0
-
-; --- PULSE 4 ---
-; [0x6]: Cycle 7 - Drive Pin 0 HIGH (1)
-SET1 0
-
-; [0x7]: Cycle 8 - Drive Pin 0 LOW (0)
-SET0 0
-
-; --- PULSE 5 ---
-; [0x8]: Cycle 9 - Drive Pin 0 HIGH (1)
-SET1 0
-
-; [0x9]: Cycle 10 - Drive Pin 0 LOW (0)
-SET0 0
-
-; --- PULSE 6 ---
-; [0xA]: Cycle 11 - Drive Pin 0 HIGH (1)
-SET1 0
-
-; [0xB]: Cycle 12 - Drive Pin 0 LOW (0)
-SET0 0
-
-; --- PULSE 7 ---
-; [0xC]: Cycle 13 - Drive Pin 0 HIGH (1)
-SET1 0
-
-; [0xD]: Cycle 14 - Drive Pin 0 LOW (0)
-SET0 0
-
-; --- PULSE 8 (RISING EDGE) ---
-; [0xE]: Cycle 15 - Drive Pin 0 HIGH (1)
-SET1 0
-
-; --- TERMINATION ---
-; [0xF]: Execution finished cleanly (Linear pipeline terminates without jumps)
-HALT
-
+LOADI #1       ; 0x00: R0 = 1
+STORE 0x5      ; 0x01: R5 (PIN_EN) = 1 (Enable Pin 0 output)
+STORE 0x6      ; 0x02: R6 (PIN_OUT) = 1
+LOADI #0       ; 0x03: R0 = 0
+STORE 0x6      ; 0x04: R6 (PIN_OUT) = 0
+LOADI #1       ; 0x05: R0 = 1
+STORE 0x6      ; 0x06: R6 (PIN_OUT) = 1
+LOADI #0       ; 0x07: R0 = 0
+STORE 0x6      ; 0x08: R6 (PIN_OUT) = 0
+LOADI #1       ; 0x09: R0 = 1
+STORE 0x6      ; 0x0A: R6 (PIN_OUT) = 1
+LOADI #0       ; 0x0B: R0 = 0
+STORE 0x6      ; 0x0C: R6 (PIN_OUT) = 0
+LOADI #1       ; 0x0D: R0 = 1
+STORE 0x6      ; 0x0E: R6 (PIN_OUT) = 1
+LOADI #0       ; 0x0F: R0 = 0
+STORE 0x6      ; 0x10: R6 (PIN_OUT) = 0
+LOADI #1       ; 0x11: R0 = 1
+STORE 0x6      ; 0x12: R6 (PIN_OUT) = 1
+LOADI #0       ; 0x13: R0 = 0
+STORE 0x6      ; 0x14: R6 (PIN_OUT) = 0
+LOADI #1       ; 0x15: R0 = 1
+STORE 0x6      ; 0x16: R6 (PIN_OUT) = 1
+LOADI #0       ; 0x17: R0 = 0
+STORE 0x6      ; 0x18: R6 (PIN_OUT) = 0
+LOADI #1       ; 0x19: R0 = 1
+STORE 0x6      ; 0x1A: R6 (PIN_OUT) = 1
+HALT           ; 0x1B: Stop

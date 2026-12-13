@@ -601,7 +601,7 @@ function तरंगरूप_कीलनम्() {
         const सारणी_क्रमांक = parseInt(मेल[1], 10);
         const लक्ष्य_स्थान = parseInt(मेल[2], मेल[2].toLowerCase().startsWith('0x') ? 16 : 10);
         if (सारणी_क्रमांक >= 0 && सारणी_क्रमांक < 16 && !isNaN(लक्ष्य_स्थान)) {
-          कूर्दन_सारणी_दत्त[सारणी_क्रमांक] = लक्ष्य_स्थान & 0x0F;
+          कूर्दन_सारणी_दत्त[सारणी_क्रमांक] = लक्ष्य_स्थान & 0x1F;
           लॉग_योजनम्(`Configuration: JUMP_TABLE[${सारणी_क्रमांक}] = 0x${(लक्ष्य_स्थान & 0x0F).toString(16).toUpperCase()}`);
         }
       }
@@ -629,6 +629,12 @@ function तरंगरूप_कीलनम्() {
 
   // पटल एवं दृश्य अद्यतनम् (Render & Update UI View)
   function पटल_अद्यतनम्() {
+    const कूर्दन_तत्व = document.getElementById('कूर्दन-सारणी-मान');
+    if (कूर्दन_तत्व) {
+      कूर्दन_तत्व.textContent = [0, 1, 2, 3]
+        .map((क) => `0x${(कूर्दन_सारणी_दत्त[क] || 0).toString(16).toUpperCase().padStart(2, '0')}`)
+        .join(' | ');
+    }
     // १. पंजिका अद्यतनम् (Update registers R0..R7)
     // Synchronize R4=PIN_IN, R5=PIN_EN, R6=PIN_OUT, R7=TIMER
     पंजिका_दत्त[4] = पिन_पठन_पंजिका & 0x0F;
@@ -872,6 +878,11 @@ function तरंगरूप_कीलनम्() {
 
   // एकल पद चालनम् (Step single instruction)
   function पद_चालनम्() {
+    if (वर्तमान_घटिका_चक्र < तरंगरूप_इतिहास.length) {
+      const निवेश_आवरणम् = (~पिन_सक्रियता_पंजिका) & 0x0F;
+      पिन_स्थिति_पंजिका = (पिन_स्थिति_पंजिका & ~निवेश_आवरणम्) | (तरंगरूप_इतिहास[वर्तमान_घटिका_चक्र] & निवेश_आवरणम्);
+      पिन_पठन_पंजिका = पिन_स्थिति_पंजिका & 0x0F;
+    }
     if (कार्यक्रम_गणक >= 32) {
       लॉग_योजनम्("End of Instruction Memory reached (PC=16). Reset to restart.");
       स्वचालित_विराम();
@@ -1113,7 +1124,7 @@ function तरंगरूप_कीलनम्() {
 
       case 'JMP':
         {
-          const गन्तव्य_स्थान = कूर्दन_सारणी_दत्त[नि.तालिका_क्रमांक] & 0x0F;
+          const गन्तव्य_स्थान = कूर्दन_सारणी_दत्त[नि.तालिका_क्रमांक] & 0x1F;
           लॉग_योजनम्(`JMP: Unconditional branch via Jump Table[${नि.तालिका_क्रमांक}] -> 0x${गन्तव्य_स्थान.toString(16).toUpperCase()}`);
           return गन्तव्य_स्थान;
         }
@@ -1121,7 +1132,7 @@ function तरंगरूप_कीलनम्() {
       case 'JMPNZ':
         {
           if (!शून्य_ध्वजा) {
-            const गन्तव्य_स्थान = कूर्दन_सारणी_दत्त[नि.तालिका_क्रमांक] & 0x0F;
+            const गन्तव्य_स्थान = कूर्दन_सारणी_दत्त[नि.तालिका_क्रमांक] & 0x1F;
             लॉग_योजनम्(`JMPNZ: Zero Flag == 0 -> Branch via Jump Table[${नि.तालिका_क्रमांक}] -> 0x${गन्तव्य_स्थान.toString(16).toUpperCase()}`);
             return गन्तव्य_स्थान;
           } else {
@@ -1133,7 +1144,7 @@ function तरंगरूप_कीलनम्() {
       case 'JMPC':
         {
           if (हासिल_ध्वजा) {
-            const गन्तव्य_स्थान = कूर्दन_सारणी_दत्त[नि.तालिका_क्रमांक] & 0x0F;
+            const गन्तव्य_स्थान = कूर्दन_सारणी_दत्त[नि.तालिका_क्रमांक] & 0x1F;
             लॉग_योजनम्(`JMPC: Carry Flag == 1 -> Branch via Jump Table[${नि.तालिका_क्रमांक}] -> 0x${गन्तव्य_स्थान.toString(16).toUpperCase()}`);
             return गन्तव्य_स्थान;
           } else {
@@ -1672,27 +1683,72 @@ function तरंगरूप_कीलनम्() {
     };
   }
 
-  // तरंगरूप संचिका अवरोहणम् (Save Waveform Trace directly to .pawf file on user computer)
+  // तरंगरूप संचिका अवरोहणम् (Save Waveform Trace directly to binary .pawf file)
   function तरंगरूप_संचिका_अवरोहणम्() {
-    const दत्तांश = तरंगरूप_दत्तांश_निर्माणम्();
-    const पिन_अवस्थाः = तरंगरूप_इतिहास.map((मानम्, अनुक्रमः) => {
-      const सक्रिय_अस्ति = तरंगरूप_सक्रियता_इतिहास[अनुक्रमः] !== undefined ? तरंगरूप_सक्रियता_इतिहास[अनुक्रमः] : 0x0F;
-      return {
-        cycle: अनुक्रमः,
-        clk: 1,
-        pins: [0, 1, 2, 3].map((पिन) => ((सक्रिय_अस्ति >> पिन) & 1) === 0 ? 'z' : String((मानम् >> पिन) & 1))
+    const कुल_नमूने = तरंगरूप_इतिहास.length;
+    const संकेत_नाम = ['CLK [T]', 'PIN 3', 'PIN 2', 'PIN 1', 'PIN 0'];
+    const धारा_सूची = संकेत_नाम.map((नाम, सूची_क्रमः) => {
+      const अष्टकाः = [];
+      let पूर्व_कालः = 0;
+      let पूर्व_मानम् = -1;
+      const लिखतु = (कालः, मानम्) => {
+        let भेदः = कालः - पूर्व_कालः;
+        पूर्व_कालः = कालः;
+        पूर्व_मानम् = मानम्;
+        while (true) {
+          let अष्टकम् = भेदः & 0x7F;
+          भेदः >>= 7;
+          if (भेदः > 0) अष्टकम् |= 0x80;
+          अष्टकाः.push(अष्टकम्);
+          if (भेदः === 0) break;
+        }
+        अष्टकाः.push(मानम् & 0x03);
       };
+      for (let क = 0; क < कुल_नमूने; क++) {
+        if (सूची_क्रमः === 0) {
+          लिखतु(क * 2, 1);
+          लिखतु(क * 2 + 1, 0);
+        } else {
+          const पिन = 4 - सूची_क्रमः;
+          const बिट = (तरंगरूप_इतिहास[क] >> पिन) & 1;
+          const मानम् = बिट; // Export actual 0/1 logic level for all pins
+          if (क === 0 || मानम् !== पूर्व_मानम्) {
+            लिखतु(क * 2, मानम्);
+          }
+        }
+      }
+      return { name: नाम, width: 1, bytes: new Uint8Array(अष्टकाः) };
     });
-    const पाव्फ_दत्तांश = {
-      format: 'PAWF',
-      version: '1.0',
-      timescale: '1ns',
-      signals: दत्तांश.signals,
-      states: पिन_अवस्थाः,
-      कालचिह्नम्: Date.now()
-    };
-    const सूत्र = JSON.stringify(पाव्फ_दत्तांश, null, 2);
-    const पिण्ड = new Blob([सूत्र], { type: 'application/json' });
+
+    // Build placeholder header to compute exact stream offsets
+    const प्रारूप_संकेताः = धारा_सूची.map((स) => ({ name: स.name, width: 1, stream_offset: 0, stream_bytes: स.bytes.length }));
+    let शीर्ष_पाठः = JSON.stringify({ format: 'PAWF', version: '1.0', timescale: '1ns', signals: प्रारूप_संकेताः });
+    let शीर्ष_अष्टकाः = new TextEncoder().encode(शीर्ष_पाठः);
+
+    // Recompute with exact offsets (pad if digit growth changes length)
+    for (let प्रयासः = 0; प्रयासः < 3; प्रयासः++) {
+      let वर्तमान_स्थानम् = 16 + शीर्ष_अष्टकाः.length;
+      for (let इ = 0; इ < प्रारूप_संकेताः.length; इ++) {
+        प्रारूप_संकेताः[इ].stream_offset = वर्तमान_स्थानम्;
+        वर्तमान_स्थानम् += धारा_सूची[इ].bytes.length;
+      }
+      शीर्ष_पाठः = JSON.stringify({ format: 'PAWF', version: '1.0', timescale: '1ns', signals: प्रारूप_संकेताः });
+      शीर्ष_अष्टकाः = new TextEncoder().encode(शीर्ष_पाठः);
+    }
+
+    const कुल_आकारः = 16 + शीर्ष_अष्टकाः.length + धारा_सूची.reduce((योगः, स) => योगः + स.bytes.length, 0);
+    const बफर = new Uint8Array(कुल_आकारः);
+    बफर.set([0x50, 0x41, 0x57, 0x46, 0x01, 0x00, 0x00, 0x00], 0); // "PAWF\x01\x00\x00\x00"
+    new DataView(बफर.buffer).setBigUint64(8, BigInt(शीर्ष_अष्टकाः.length), true);
+    बफर.set(शीर्ष_अष्टकाः, 16);
+
+    let लेखन_स्थानम् = 16 + शीर्ष_अष्टकाः.length;
+    for (const स of धारा_सूची) {
+      बफर.set(स.bytes, लेखन_स्थानम्);
+      लेखन_स्थानम् += स.bytes.length;
+    }
+
+    const पिण्ड = new Blob([बफर], { type: 'application/octet-stream' });
     const सम्बन्ध = document.createElement('a');
     सम्बन्ध.download = 'cpu_waveform_trace.pawf';
     सम्बन्ध.href = URL.createObjectURL(पिण्ड);
@@ -1700,7 +1756,7 @@ function तरंगरूप_कीलनम्() {
     सम्बन्ध.click();
     document.body.removeChild(सम्बन्ध);
     URL.revokeObjectURL(सम्बन्ध.href);
-    लॉग_योजनम्(`Waveform trace exported and saved as cpu_waveform_trace.pawf (PAWF 4-state format).`);
+    लॉग_योजनम्(`Waveform trace exported and saved as cpu_waveform_trace.pawf (PAWF binary format).`);
   }
 
   // समयचित्रे तरंगरूप प्रेषणम् (Save CPU waveform data to storage and open in Timing Diagram Tool)
@@ -1846,7 +1902,7 @@ function तरंगरूप_कीलनम्() {
 
         // When Output Enable is 1 (driven by chip output), render in distinctive Emerald Green
         // When Output Enable is 0 (input / tri-state), render in Sky Blue
-        संदर्भ.strokeStyle = निर्गम_सक्रिय ? "#10b981" : "#38bdf8";
+        संदर्भ.strokeStyle = पिन_बिट ? "#047857" : "#1d4ed8";
         संदर्भ.lineWidth = 2.5;
         संदर्भ.beginPath();
 
@@ -1863,12 +1919,6 @@ function तरंगरूप_कीलनम्() {
         // Maintain level across the clock period
         संदर्भ.lineTo(अन्त्य_क्ष, य);
         संदर्भ.stroke();
-
-        // If Output Enable is 1, draw a subtle indicator bar at top of period
-        if (निर्गम_सक्रिय) {
-          संदर्भ.fillStyle = "rgba(16, 185, 129, 0.4)";
-          संदर्भ.fillRect(सुरु_क्ष + 1, आधार_य + 1, कदम_विस्तार - 2, 2);
-        }
       }
     });
 
