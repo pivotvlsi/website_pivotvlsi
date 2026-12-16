@@ -5,24 +5,21 @@
 
 const पञ्जिका_सङ्केतः = { B: 0, C: 1, D: 2, E: 3, H: 4, L: 5, M: 6, A: 7 };
 const युगल_पञ्जिका = { B: 0, BC: 0, D: 1, DE: 1, H: 2, HL: 2, SP: 3 };
-const पुश_युगल = { B: 0, BC: 0, D: 1, DE: 1, H: 2, HL: 2, PSW: 3 };
 
-// Built-in 8085 Assembly Tetris ROM
-// Uses 16x16 VRAM at 0xF000-0xF0FF:
-//   Cols 0..1 and 14..15 = Wall (08H)
-//   Cols 2..13 (12 cols) x Rows 0..15 = Playfield
-//   00H = Empty, 01H..07H = Locked Tetrominoes, 09H = Active Falling Piece
+// Built-in 8085 Assembly Tetris ROM with all 7 Tetrominoes (I, O, T, S, Z, J, L) x 4 Rotations
+// Hardware Map:
+//   0xF000-0xF0FF : 16x16 Display VRAM (Cols 0..1 & 14..15 = Wall 08H, Cols 2..13 = Playfield)
+//   PORT 00H (IN) : Key Latch (0=None, 1=Left, 2=Right, 3=Rotate, 4=Drop)
+//   PORT 01H (IN) : Hardware LFSR Random Byte
+//   PORT 02H (OUT): Score Display
+//   PORT 03H (OUT): Status (00=OK, 01=Lock, 02=Line Clear, 03=Game Over)
+//   PORT 04H (OUT): VSYNC Frame Strobe
 const पूर्वनिर्धारित_संहिता = `; ============================================================================
-; Intel 8085 Tetris ROM (16x16 Memory-Mapped VRAM)
-; Hardware Map:
-;   0xF000-0xF0FF : 16x16 Display VRAM
-;   PORT 00H (IN) : Key Latch (0=None, 1=Left, 2=Right, 3=Rotate, 4=Drop)
-;   PORT 01H (IN) : Hardware LFSR Random Byte
-;   PORT 02H (OUT): Score Display
-;   PORT 03H (OUT): Status (00=OK, 01=Lock, 02=Line Clear, 03=Game Over)
-;   PORT 04H (OUT): VSYNC Frame Strobe
+; Intel 8085 Tetris ROM - All 7 Tetrominoes (I, O, T, S, Z, J, L) x 4 Rotations
 ; RAM:
-;   2000H=CUR_X, 2001H=CUR_Y, 2002H=CUR_TYPE(0..3), 2003H=SCORE, 2004H=TICK
+;   2000H=CUR_X, 2001H=CUR_Y, 2002H=CUR_TYPE(0..6), 2003H=CUR_ROT(0..3)
+;   2004H=SCORE, 2005H=TICK, 2010H=TEST_X, 2011H=TEST_Y, 2012H=TEST_ROT
+;   2013H=CELL_VAL, 2014H=SHAPE_PTR_L, 2015H=SHAPE_PTR_H
 ; ============================================================================
         ORG 0800H
 
@@ -36,7 +33,7 @@ CLR_VRAM:
         DCR C
         JNZ CLR_VRAM
 
-        ; Draw left/right walls (cols 0, 1, 14, 15) and floor (row 15)
+        ; Draw left/right walls (cols 0, 1, 14, 15)
         MVI B, 00H
 DRAW_WALLS:
         MOV A, B
@@ -62,15 +59,19 @@ DRAW_WALLS:
         JNZ DRAW_WALLS
 
         MVI A, 00H
-        STA 2003H
+        STA 2004H
         OUT 02H
         OUT 03H
         CALL SPAWN_PIECE
 
 GAME_LOOP:
-        CALL DRAW_ACTIVE
+        MVI A, 09H
+        STA 2013H
+        CALL DRAW_PIECE
         OUT 04H
-        CALL CLEAR_ACTIVE
+        MVI A, 00H
+        STA 2013H
+        CALL DRAW_PIECE
 
         ; Read input key
         IN 00H
@@ -81,7 +82,7 @@ GAME_LOOP:
         CPI 03H
         JZ TRY_ROTATE
         CPI 04H
-        JZ TRY_DOWN
+        JZ DO_FALL
         JMP GRAVITY
 
 TRY_LEFT:
@@ -90,6 +91,8 @@ TRY_LEFT:
         STA 2010H
         LDA 2001H
         STA 2011H
+        LDA 2003H
+        STA 2012H
         CALL CHECK_FIT
         CPI 00H
         JNZ GRAVITY
@@ -103,6 +106,8 @@ TRY_RIGHT:
         STA 2010H
         LDA 2001H
         STA 2011H
+        LDA 2003H
+        STA 2012H
         CALL CHECK_FIT
         CPI 00H
         JNZ GRAVITY
@@ -111,19 +116,25 @@ TRY_RIGHT:
         JMP GRAVITY
 
 TRY_ROTATE:
-        LDA 2002H
+        LDA 2000H
+        STA 2010H
+        LDA 2001H
+        STA 2011H
+        LDA 2003H
         INR A
         ANI 03H
-        STA 2002H
+        STA 2012H
+        CALL CHECK_FIT
+        CPI 00H
+        JNZ GRAVITY
+        LDA 2012H
+        STA 2003H
         JMP GRAVITY
 
-TRY_DOWN:
-        JMP DO_FALL
-
 GRAVITY:
-        LDA 2004H
+        LDA 2005H
         INR A
-        STA 2004H
+        STA 2005H
         ANI 01H
         JNZ GAME_LOOP
 
@@ -133,6 +144,8 @@ DO_FALL:
         LDA 2001H
         INR A
         STA 2011H
+        LDA 2003H
+        STA 2012H
         CALL CHECK_FIT
         CPI 00H
         JNZ LOCK_AND_NEXT
@@ -141,18 +154,23 @@ DO_FALL:
         JMP GAME_LOOP
 
 LOCK_AND_NEXT:
-        CALL LOCK_ACTIVE
+        LDA 2002H
+        INR A
+        STA 2013H
+        CALL DRAW_PIECE
         MVI A, 01H
         OUT 03H
-        LDA 2003H
+        LDA 2004H
         INR A
-        STA 2003H
+        STA 2004H
         OUT 02H
         CALL SPAWN_PIECE
         LDA 2000H
         STA 2010H
         LDA 2001H
         STA 2011H
+        LDA 2003H
+        STA 2012H
         CALL CHECK_FIT
         CPI 00H
         JZ GAME_LOOP
@@ -161,111 +179,157 @@ LOCK_AND_NEXT:
         HLT
 
 SPAWN_PIECE:
-        MVI A, 07H
+        MVI A, 06H
         STA 2000H
         MVI A, 00H
         STA 2001H
+        STA 2003H
+RAND_LOOP:
         IN 01H
-        ANI 03H
+        ANI 07H
+        CPI 07H
+        JZ RAND_LOOP
         STA 2002H
         RET
 
-; Checks if 2x2 block at (2010H, 2011H) fits. Returns A=0 if OK, A=1 if blocked.
-CHECK_FIT:
-        LDA 2011H
-        CPI 0FH
-        JNC FIT_FAIL
-        CALL CALC_ADDR
-        MOV A, M
-        CPI 00H
-        JNZ FIT_FAIL
-        INR L
-        MOV A, M
-        CPI 00H
-        JNZ FIT_FAIL
-        MOV A, L
-        ADI 0FH
-        MOV L, A
-        MOV A, M
-        CPI 00H
-        JNZ FIT_FAIL
-        INR L
-        MOV A, M
-        CPI 00H
-        JNZ FIT_FAIL
-        MVI A, 00H
-        RET
-FIT_FAIL:
-        MVI A, 01H
-        RET
-
-CALC_ADDR:
-        LDA 2011H
+; Computes HL = SHAPES + (CUR_TYPE * 16) + (2012H * 4)
+GET_SHAPE_PTR:
+        LDA 2002H
         RLC
         RLC
         RLC
         RLC
         ANI 0F0H
         MOV B, A
-        LDA 2010H
+        LDA 2012H
+        RLC
+        RLC
+        ANI 0CH
+        ADD B
+        MOV E, A
+        MVI D, 00H
+        LXI H, SHAPES
+        DAD D
+        RET
+
+; Checks if piece at (2010H, 2011H, rot=2012H) fits. Returns A=0 if OK, A=1 if blocked.
+CHECK_FIT:
+        CALL GET_SHAPE_PTR
+        MVI C, 04H
+FIT_LOOP:
+        MOV A, M
+        MOV B, A
         ANI 0FH
-        ORA B
-        MOV L, A
-        MVI H, 0F0H
+        MOV D, A
+        LDA 2010H
+        ADD D
+        MOV D, A
+        MOV A, B
+        RRC
+        RRC
+        RRC
+        RRC
+        ANI 0FH
+        MOV E, A
+        LDA 2011H
+        ADD E
+        CPI 10H
+        JNC FIT_FAIL
+        RLC
+        RLC
+        RLC
+        RLC
+        ANI 0F0H
+        ORA D
+        MOV E, A
+        MVI D, 0F0H
+        LDAX D
+        CPI 00H
+        JNZ FIT_FAIL
+        INX H
+        DCR C
+        JNZ FIT_LOOP
+        MVI A, 00H
+        RET
+FIT_FAIL:
+        MVI A, 01H
         RET
 
-DRAW_ACTIVE:
+; Draws/Clears/Locks active piece using 2013H as VRAM value
+DRAW_PIECE:
+        LDA 2003H
+        STA 2012H
+        CALL GET_SHAPE_PTR
+        MVI C, 04H
+DRAW_LOOP:
+        MOV A, M
+        MOV B, A
+        ANI 0FH
+        MOV D, A
         LDA 2000H
-        STA 2010H
+        ADD D
+        MOV D, A
+        MOV A, B
+        RRC
+        RRC
+        RRC
+        RRC
+        ANI 0FH
+        MOV E, A
         LDA 2001H
-        STA 2011H
-        CALL CALC_ADDR
-        MVI M, 09H
-        INR L
-        MVI M, 09H
-        MOV A, L
-        ADI 0FH
-        MOV L, A
-        MVI M, 09H
-        INR L
-        MVI M, 09H
+        ADD E
+        RLC
+        RLC
+        RLC
+        RLC
+        ANI 0F0H
+        ORA D
+        MOV E, A
+        MVI D, 0F0H
+        LDA 2013H
+        STAX D
+        INX H
+        DCR C
+        JNZ DRAW_LOOP
         RET
 
-CLEAR_ACTIVE:
-        LDA 2000H
-        STA 2010H
-        LDA 2001H
-        STA 2011H
-        CALL CALC_ADDR
-        MVI M, 00H
-        INR L
-        MVI M, 00H
-        MOV A, L
-        ADI 0FH
-        MOV L, A
-        MVI M, 00H
-        INR L
-        MVI M, 00H
-        RET
-
-LOCK_ACTIVE:
-        LDA 2000H
-        STA 2010H
-        LDA 2001H
-        STA 2011H
-        CALL CALC_ADDR
-        LDA 2002H
-        INR A
-        MOV M, A
-        INR L
-        MOV M, A
-        MOV A, L
-        ADI 0FH
-        MOV L, A
-        MOV M, A
-        INR L
-        MOV M, A
-        RET
+; 7 Tetrominoes x 4 Rotations x 4 Cells (each byte = (dy << 4) | dx)
+SHAPES:
+        ; 0: I-Piece
+        DB 10H, 11H, 12H, 13H
+        DB 02H, 12H, 22H, 32H
+        DB 20H, 21H, 22H, 23H
+        DB 01H, 11H, 21H, 31H
+        ; 1: O-Piece
+        DB 01H, 02H, 11H, 12H
+        DB 01H, 02H, 11H, 12H
+        DB 01H, 02H, 11H, 12H
+        DB 01H, 02H, 11H, 12H
+        ; 2: T-Piece
+        DB 01H, 10H, 11H, 12H
+        DB 01H, 11H, 12H, 21H
+        DB 10H, 11H, 12H, 21H
+        DB 01H, 10H, 11H, 21H
+        ; 3: S-Piece
+        DB 01H, 02H, 10H, 11H
+        DB 01H, 11H, 12H, 22H
+        DB 11H, 12H, 20H, 21H
+        DB 00H, 10H, 11H, 21H
+        ; 4: Z-Piece
+        DB 00H, 01H, 11H, 12H
+        DB 02H, 11H, 12H, 21H
+        DB 10H, 11H, 21H, 22H
+        DB 01H, 10H, 11H, 20H
+        ; 5: J-Piece
+        DB 00H, 10H, 11H, 12H
+        DB 01H, 02H, 11H, 21H
+        DB 10H, 11H, 12H, 22H
+        DB 01H, 11H, 20H, 21H
+        ; 6: L-Piece
+        DB 02H, 10H, 11H, 12H
+        DB 01H, 11H, 21H, 22H
+        DB 10H, 11H, 12H, 20H
+        DB 00H, 01H, 11H, 21H
 `;
 
 class प्रक्रमक_८०८५ {
@@ -327,8 +391,8 @@ class प्रक्रमक_८०८५ {
       }
     };
 
-    if (op === 0x00) return; // NOP
-    if (op === 0x76) { this.विरामः = true; return; } // HLT
+    if (op === 0x00) return;
+    if (op === 0x76) { this.विरामः = true; return; }
 
     // LXI
     if ((op & 0xCF) === 0x01) {
@@ -340,6 +404,21 @@ class प्रक्रमक_८०८५ {
       return;
     }
 
+    // DAD D (0x19) / DAD H (0x29)
+    if (op === 0x19 || op === 0x29) {
+      const hl = (this.H << 8) | this.L;
+      const add = (op === 0x19) ? ((this.D << 8) | this.E) : hl;
+      const res = hl + add;
+      this.CY = (res > 0xFFFF) ? 1 : 0;
+      this.H = (res >> 8) & 0xFF;
+      this.L = res & 0xFF;
+      return;
+    }
+
+    // STAX D (0x12) / LDAX D (0x1A)
+    if (op === 0x12) { this.स्मृति[(this.D << 8) | this.E] = this.A; return; }
+    if (op === 0x1A) { this.A = this.स्मृति[(this.D << 8) | this.E]; return; }
+
     // MVI
     if ((op & 0xC7) === 0x06) { पञ्जिका_लेख((op >> 3) & 7, पठ_८()); return; }
 
@@ -348,13 +427,11 @@ class प्रक्रमक_८०८५ {
       पञ्जिका_लेख((op >> 3) & 7, पञ्जिका_पठ(op & 7)); return;
     }
 
-    // INR
+    // INR / DCR
     if ((op & 0xC7) === 0x04) {
       const r = (op >> 3) & 7, v = (पञ्जिका_पठ(r) + 1) & 0xFF;
       पञ्जिका_लेख(r, v); this.ध्वजा_अद्यतनम्(v, true); return;
     }
-
-    // DCR
     if ((op & 0xC7) === 0x05) {
       const r = (op >> 3) & 7, v = (पञ्जिका_पठ(r) - 1) & 0xFF;
       पञ्जिका_लेख(r, v); this.ध्वजा_अद्यतनम्(v, true); return;
@@ -370,10 +447,25 @@ class प्रक्रमक_८०८५ {
     if (op === 0x32) { this.स्मृति[पठ_१६()] = this.A; return; }
     if (op === 0x3A) { this.A = this.स्मृति[पठ_१६()]; return; }
 
-    // RLC
+    // RLC / RRC
     if (op === 0x07) {
       const msb = (this.A >> 7) & 1;
       this.A = ((this.A << 1) | msb) & 0xFF; this.CY = msb; return;
+    }
+    if (op === 0x0F) {
+      const lsb = this.A & 1;
+      this.A = ((this.A >> 1) | (lsb << 7)) & 0xFF; this.CY = lsb; return;
+    }
+
+    // ADD r (0x80-0x87)
+    if ((op & 0xF8) === 0x80) {
+      const r = this.A + पञ्जिका_पठ(op & 7);
+      this.A = r & 0xFF; this.ध्वजा_अद्यतनम्(r, false); return;
+    }
+
+    // ORA r (0xB0-0xB7)
+    if ((op & 0xF8) === 0xB0) {
+      this.A |= पञ्जिका_पठ(op & 7); this.CY = 0; this.ध्वजा_अद्यतनम्(this.A, true); return;
     }
 
     // ANI / ADI / CPI
@@ -384,9 +476,6 @@ class प्रक्रमक_८०८५ {
       this.CY = (this.A < d) ? 1 : 0;
       this.ध्वजा_अद्यतनम्(r & 0xFF, true); return;
     }
-
-    // ORA B
-    if (op === 0xB0) { this.A |= this.B; this.CY = 0; this.ध्वजा_अद्यतनम्(this.A, true); return; }
 
     // JMP / JZ / JNZ / JC / JNC
     if (op === 0xC3) { this.PC = पठ_१६(); return; }
@@ -426,7 +515,7 @@ class प्रक्रमक_८०८५ {
   }
 }
 
-// Two-Pass 8085 Assembler
+// Two-Pass 8085 Assembler (with DB support)
 function संहिता_संयोजकः(स्रोत) {
   const पङ्क्तयः = स्रोत.split(/\r?\n/);
   const चिह्नानि = {};
@@ -440,8 +529,8 @@ function संहिता_संयोजकः(स्रोत) {
   };
 
   const आकारः = (mn, ops) => {
-    if (['NOP','HLT','RLC','RET','ORA'].includes(mn)) return 1;
-    if (['MOV','INR','DCR','INX'].includes(mn)) return 1;
+    if (mn === 'DB') return ops.length;
+    if (['NOP','HLT','RLC','RRC','RET','ORA','ADD','DAD','LDAX','STAX','MOV','INR','DCR','INX'].includes(mn)) return 1;
     if (['MVI','ANI','ADI','CPI','IN','OUT'].includes(mn)) return 2;
     if (['LXI','STA','LDA','JMP','JZ','JNZ','JC','JNC','CALL'].includes(mn)) return 3;
     return 0;
@@ -491,11 +580,17 @@ function संहिता_संयोजकः(स्रोत) {
     const लेख = (b) => { बाइट्स्.push({ addr: पता++, val: b & 0xFF }); };
     const लेख_१६ = (v) => { लेख(v & 0xFF); लेख((v >> 8) & 0xFF); };
 
-    if (mn === 'NOP') लेख(0x00);
+    if (mn === 'DB') { for (const op of ops) लेख(मान_प्राप्तिः(op)); }
+    else if (mn === 'NOP') लेख(0x00);
     else if (mn === 'HLT') लेख(0x76);
     else if (mn === 'RLC') लेख(0x07);
+    else if (mn === 'RRC') लेख(0x0F);
     else if (mn === 'RET') लेख(0xC9);
-    else if (mn === 'ORA' && ops[0].toUpperCase() === 'B') लेख(0xB0);
+    else if (mn === 'DAD') लेख(0x09 | (युगल_पञ्जिका[ops[0].toUpperCase()] << 4));
+    else if (mn === 'STAX' && ops[0].toUpperCase() === 'D') लेख(0x12);
+    else if (mn === 'LDAX' && ops[0].toUpperCase() === 'D') लेख(0x1A);
+    else if (mn === 'ADD') लेख(0x80 | पञ्जिका_सङ्केतः[ops[0].toUpperCase()]);
+    else if (mn === 'ORA') लेख(0xB0 | पञ्जिका_सङ्केतः[ops[0].toUpperCase()]);
     else if (mn === 'INX' && ops[0].toUpperCase() === 'H') लेख(0x23);
     else if (mn === 'MOV') लेख(0x40 | (पञ्जिका_सङ्केतः[ops[0].toUpperCase()] << 3) | पञ्जिका_सङ्केतः[ops[1].toUpperCase()]);
     else if (mn === 'INR') लेख(0x04 | (पञ्जिका_सङ्केतः[ops[0].toUpperCase()] << 3));
