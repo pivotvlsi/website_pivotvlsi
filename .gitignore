@@ -61,3 +61,7 @@ test_output.log
 
 # Private Catalyst Backend (hosted in separate private repository)
 workshop/catalyst_backend/
+
+# Subscription internal design & test docs
+subscription/subscription_arch.md
+subscription/TESTCASE.md
