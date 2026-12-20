@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Subscribe | PIVOT VLSI</title>
+  <meta name="description"
+    content="Subscribe to PIVOT VLSI for updates on interactive VLSI codelabs, 8085 & FPGA labs, and upcoming technical workshops.">
+  <meta name="keywords"
+    content="PIVOT VLSI Subscription, VLSI Newsletter, Semiconductor Codelabs, FPGA Workshops, PIVOT VLSI">
+  <meta name="author" content="PIVOT">
+  <link rel="canonical" href="https://pivotvlsi.in/subscription/subscription.html">
+  <meta property="og:title" content="Subscribe | PIVOT VLSI">
+  <meta property="og:description"
+    content="Verify your email to receive PIVOT VLSI updates on new codelabs, courses, and live workshops.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://pivotvlsi.in/subscription/subscription.html">
+  <meta property="og:image" content="https://pivotvlsi.in/home_page/company_logo.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600;700&family=Outfit:wght@300;400;500;600;700;800&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="subscription.css">
+</head>
+
+<body>
+
+  <!-- Standard Fixed Navigation Header -->
+  <header id="शीर्षपट्टिका">
+    <div id="चिह्नपात्रम्">
+      <a href="../index.html">
+        <img src="../home_page/company_logo.png" alt="PIVOT VLSI Institute Logo" id="चिह्नम्">
+      </a>
+    </div>
+    <ul id="मार्गसञ्चारकडी">
+      <li><a href="../index.html">Home</a></li>
+      <li><a href="../educational_program/educational_program.html#चलच्चित्र-विभागः">Courses</a></li>
+      <li><a href="../educational_program/educational_program.html#साक्षात्कार-उपकरणानि">Codelabs</a></li>
+      <li><a href="../workshop/registration/workshop.html">Workshops</a></li>
+      <li><a href="../about_us/about_us.html">About</a></li>
+      <li><a href="../careers/careers.html">Careers</a></li>
+      <li><a href="../home_page/contact.html">Contact</a></li>
+    </ul>
+  </header>
+
+  <!-- Main Workspace -->
+  <main class="मुख्यकार्यक्षेत्रम्" id="मुख्यपात्रम्">
+
+    <section class="सदस्यता-पत्रम्" id="सदस्यता-प्रपत्र-विभागः">
+      <div class="शीर्षकविभागः">
+        <span class="अभिधान-चिह्नम्">PIVOT VLSI Updates</span>
+        <h1 class="मुख्यशीर्षकम्">Stay in the Loop</h1>
+        <p class="उपशीर्षकम्">Get notified about new interactive codelabs, FPGA &amp; 8085 tools, and live VLSI workshops.</p>
+      </div>
+
+      <!-- 3-Step Progress Stepper -->
+      <ol class="सोपान-पट्टिका" id="सोपान-सूचकः" aria-label="Subscription steps">
+        <li class="सोपान-पदम् सक्रिय-सोपानम्" id="सोपान-१">
+          <span class="सोपान-सङ्ख्या">1</span>
+          <span class="सोपान-नाम">Enter Email</span>
+        </li>
+        <li class="सोपान-रेखा" id="सोपान-रेखा-१"></li>
+        <li class="सोपान-पदम्" id="सोपान-२">
+          <span class="सोपान-सङ्ख्या">2</span>
+          <span class="सोपान-नाम">Verify OTP</span>
+        </li>
+        <li class="सोपान-रेखा" id="सोपान-रेखा-२"></li>
+        <li class="सोपान-पदम्" id="सोपान-३">
+          <span class="सोपान-सङ्ख्या">3</span>
+          <span class="सोपान-नाम">Subscribed!</span>
+        </li>
+      </ol>
+
+      <!-- Step 1: Enter Email -->
+      <div class="चरण-खण्डः" id="चरण-विपत्रम्">
+        <label for="विपत्र-निवेशः" class="निवेश-अभिधानम्">Email Address</label>
+        <div class="प्रपत्र-पङ्क्तिः">
+          <input type="email" id="विपत्र-निवेशः" class="निवेश-पेटिका" placeholder="you@example.com" autocomplete="email" required>
+          <button type="button" id="ओटीपी-प्रेषण-कुञ्जिका" class="प्राथमिक-कुञ्जिका" onclick="ओटीपी_प्रेषणम्()">Send OTP</button>
+        </div>
+      </div>
+
+      <!-- Step 2: Verify 6-Digit OTP -->
+      <div class="चरण-खण्डः गोपितम्" id="चरण-सत्यापनम्">
+        <div class="सत्यापन-शीर्षम्">
+          <span>Enter the 6-digit code sent to <strong id="प्रदर्शित-विपत्रम्"></strong></span>
+          <button type="button" class="लिङ्क-कुञ्जिका" onclick="विपत्र_परिवर्तनम्()">Change email</button>
+        </div>
+
+        <div class="ओटीपी-पेटिका-समूहः" id="ओटीपी-समूहः" role="group" aria-label="6-digit OTP code">
+          <input type="text" class="ओटीपी-अङ्कः" maxlength="1" inputmode="numeric" pattern="[0-9]*" aria-label="Digit 1">
+          <input type="text" class="ओटीपी-अङ्कः" maxlength="1" inputmode="numeric" pattern="[0-9]*" aria-label="Digit 2">
+          <input type="text" class="ओटीपी-अङ्कः" maxlength="1" inputmode="numeric" pattern="[0-9]*" aria-label="Digit 3">
+          <input type="text" class="ओटीपी-अङ्कः" maxlength="1" inputmode="numeric" pattern="[0-9]*" aria-label="Digit 4">
+          <input type="text" class="ओटीपी-अङ्कः" maxlength="1" inputmode="numeric" pattern="[0-9]*" aria-label="Digit 5">
+          <input type="text" class="ओटीपी-अङ्कः" maxlength="1" inputmode="numeric" pattern="[0-9]*" aria-label="Digit 6">
+        </div>
+
+        <div class="समय-पट्टिका">
+          <span id="समाप्ति-गणकः">OTP expires in <strong>10:00</strong></span>
+          <button type="button" id="पुनःप्रेषण-कुञ्जिका" class="लिङ्क-कुञ्जिका" onclick="ओटीपी_प्रेषणम्(true)" disabled>Resend OTP (60s)</button>
+        </div>
+
+        <button type="button" id="ओटीपी-सत्यापन-कुञ्जिका" class="प्राथमिक-कुञ्जिका पूर्ण-विस्तारः" onclick="ओटीपी_सत्यापनम्()">Verify &amp; Subscribe</button>
+      </div>
+
+      <!-- Step 3: Subscribed Success -->
+      <div class="चरण-खण्डः सफलता-खण्डः गोपितम्" id="चरण-सफलता">
+        <div class="सफलता-चिह्नम्">&#10003;</div>
+        <h2>You're Subscribed!</h2>
+        <p id="सफलता-विवरणम्">Your email has been verified and added to the PIVOT VLSI updates list.</p>
+        <a href="../educational_program/educational_program.html#साक्षात्कार-उपकरणानि" class="प्राथमिक-कुञ्जिका">Explore Codelabs</a>
+      </div>
+
+      <!-- Live Status Message -->
+      <div class="स्थिति-सन्देशः" id="चयन-सन्देशः" aria-live="polite"></div>
+    </section>
+
+  </main>
+
+  <!-- Standard Uniform Site Footer -->
+  <footer class="site-footer">
+    <div class="footer-content">
+      <div class="footer-section">
+        <h4>PIVOT VLSI</h4>
+        <p>Elevating your potential through premier educational programs and practical silicon design.</p>
+      </div>
+      <div class="footer-section">
+        <h4>Quick Links</h4>
+        <a href="../index.html">Home</a>
+        <a href="../educational_program/educational_program.html#चलच्चित्र-विभागः">Courses</a>
+        <a href="../educational_program/educational_program.html#साक्षात्कार-उपकरणानि">Codelabs</a>
+        <a href="../workshop/registration/workshop.html">Workshops</a>
+        <a href="../about_us/about_us.html">About</a>
+        <a href="../home_page/contact.html">Contact</a>
+        <a href="../sitemap.xml">Sitemap</a>
+      </div>
+      <div class="footer-section">
+        <h4>Legal &amp; Policies</h4>
+        <a href="../policies/terms_of_service.html">Terms of Service</a>
+        <a href="../policies/refund_and_cancellation_policy.html">Refund &amp; Cancellation Policy</a>
+      </div>
+      <div class="footer-section">
+        <h4>Contact Info</h4>
+        <p>Email: info@pivotvlsi.in</p>
+        <div style="margin-top: 15px; display: flex; gap: 15px;">
+          <a href="https://www.youtube.com/@PIVOT-vlsi" target="_blank" rel="noopener noreferrer" style="color: #ff0000; display: inline-flex; align-items: center; transition: 0.3s;" onmouseover="this.style.transform='scale(1.2)'" onmouseout="this.style.transform='scale(1)'" aria-label="YouTube">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M19.615 3.184c-3.604-.246-11.631-.245-15.23 0-3.897.266-4.356 2.62-4.385 8.816.029 6.185.484 8.549 4.385 8.816 3.6.245 11.626.246 15.23 0 3.897-.266 4.356-2.62 4.385-8.816-.029-6.185-.484-8.549-4.385-8.816zm-10.615 12.816v-8l8 3.993-8 4.007z"/></svg>
+          </a>
+          <a href="https://www.linkedin.com/company/pivot-vlsi/" target="_blank" rel="noopener noreferrer" style="color: #0077b5; display: inline-flex; align-items: center; transition: 0.3s;" onmouseover="this.style.transform='scale(1.2)'" onmouseout="this.style.transform='scale(1)'" aria-label="LinkedIn">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>
+          </a>
+          <a href="https://github.com/pivotvlsi" target="_blank" rel="noopener noreferrer" style="color: #ffffff; display: inline-flex; align-items: center; transition: 0.3s;" onmouseover="this.style.transform='scale(1.2)'" onmouseout="this.style.transform='scale(1)'" aria-label="GitHub">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
+          </a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      &copy; 2026 PIVOT VLSI. All rights reserved.
+    </div>
+  </footer>
+
+  <script src="subscription.js"></script>
+</body>
+
+</html>
