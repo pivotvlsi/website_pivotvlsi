@@ -7,9 +7,11 @@
     const मुख्य_सङ्केतः = (वर्तमान_लिपिः && वर्तमान_लिपिः.getAttribute('data-content-id')) || 'मुख्यपात्रम्';
     const सदस्यता_मार्गः = (वर्तमान_लिपिः && वर्तमान_लिपिः.getAttribute('data-redirect')) || '../subscription/subscription.html';
 
-    document.addEventListener('DOMContentLoaded', () => {
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', द्वार_निर्माणम्);
+    } else {
         द्वार_निर्माणम्();
-    });
+    }
 
     function द्वार_निर्माणम्() {
         const मुख्य_तत्त्वम् = document.getElementById(मुख्य_सङ्केतः);
