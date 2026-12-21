@@ -52,8 +52,14 @@
     <section class="सदस्यता-पत्रम्" id="सदस्यता-प्रपत्र-विभागः">
       <div class="शीर्षकविभागः">
         <span class="अभिधान-चिह्नम्">PIVOT VLSI Updates</span>
-        <h1 class="मुख्यशीर्षकम्">Stay in the Loop</h1>
-        <p class="उपशीर्षकम्">Get notified about new interactive codelabs, FPGA &amp; 8085 tools, and live VLSI workshops.</p>
+        <h1 class="मुख्यशीर्षकम्" id="मुख्य-शीर्षकम्">Stay in the Loop</h1>
+        <p class="उपशीर्षकम्" id="मुख्य-उपशीर्षकम्">Get notified about new interactive codelabs, FPGA &amp; 8085 tools, and live VLSI workshops.</p>
+      </div>
+
+      <!-- Subscribe / Unsubscribe Mode Switcher -->
+      <div class="विधि-पट्टिका" role="tablist" aria-label="Subscription action">
+        <button type="button" class="विधि-कुञ्जिका सक्रिय-विधिः" id="सदस्यता-विधि-कुञ्जिका" role="tab" aria-selected="true" onclick="विधि_परिवर्तनम्('subscribe')">Subscribe</button>
+        <button type="button" class="विधि-कुञ्जिका" id="विसदस्यता-विधि-कुञ्जिका" role="tab" aria-selected="false" onclick="विधि_परिवर्तनम्('unsubscribe')">Unsubscribe</button>
       </div>
 
       <!-- 3-Step Progress Stepper -->
@@ -70,12 +76,16 @@
         <li class="सोपान-रेखा" id="सोपान-रेखा-२"></li>
         <li class="सोपान-पदम्" id="सोपान-३">
           <span class="सोपान-सङ्ख्या">3</span>
-          <span class="सोपान-नाम">Subscribed!</span>
+          <span class="सोपान-नाम" id="सोपान-३-नाम">Subscribed!</span>
         </li>
       </ol>
 
-      <!-- Step 1: Enter Email -->
+      <!-- Step 1: Enter Name & Email -->
       <div class="चरण-खण्डः" id="चरण-विपत्रम्">
+        <div id="नाम-क्षेत्रम्">
+          <label for="नाम-निवेशः" class="निवेश-अभिधानम्">Full Name</label>
+          <input type="text" id="नाम-निवेशः" class="निवेश-पेटिका पूर्ण-विस्तारः" placeholder="Your full name" autocomplete="name" maxlength="80" style="margin-top: 6px;">
+        </div>
         <label for="विपत्र-निवेशः" class="निवेश-अभिधानम्">Email Address</label>
         <div class="प्रपत्र-पङ्क्तिः">
           <input type="email" id="विपत्र-निवेशः" class="निवेश-पेटिका" placeholder="you@example.com" autocomplete="email" required>
@@ -107,10 +117,10 @@
         <button type="button" id="ओटीपी-सत्यापन-कुञ्जिका" class="प्राथमिक-कुञ्जिका पूर्ण-विस्तारः" onclick="ओटीपी_सत्यापनम्()">Verify &amp; Subscribe</button>
       </div>
 
-      <!-- Step 3: Subscribed Success -->
+      <!-- Step 3: Subscribed / Unsubscribed Success -->
       <div class="चरण-खण्डः सफलता-खण्डः गोपितम्" id="चरण-सफलता">
         <div class="सफलता-चिह्नम्">&#10003;</div>
-        <h2>You're Subscribed!</h2>
+        <h2 id="सफलता-शीर्षकम्">You're Subscribed!</h2>
         <p id="सफलता-विवरणम्">Your email has been verified and added to the PIVOT VLSI updates list.</p>
         <a href="../educational_program/educational_program.html#साक्षात्कार-उपकरणानि" class="प्राथमिक-कुञ्जिका">Explore Codelabs</a>
       </div>

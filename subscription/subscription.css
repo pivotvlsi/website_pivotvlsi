@@ -59,6 +59,22 @@ body {
 }
 .उपशीर्षकम् { font-size: 0.96rem; color: var(--वर्ण-उपपाठ); line-height: 1.5; }
 
+/* Mode Switcher */
+.विधि-पट्टिका {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 6px;
+  background: rgba(3, 7, 18, 0.75); border: 1px solid rgba(99, 102, 241, 0.25);
+  border-radius: 10px; padding: 4px;
+}
+.विधि-कुञ्जिका {
+  padding: 9px 12px; border: none; border-radius: 8px; background: transparent;
+  color: var(--वर्ण-उपपाठ); font-family: inherit; font-size: 0.9rem; font-weight: 600;
+  cursor: pointer; transition: 0.2s;
+}
+.विधि-कुञ्जिका.सक्रिय-विधिः {
+  background: linear-gradient(135deg, var(--वर्ण-प्राथमिक), var(--वर्ण-द्वितीयक));
+  color: #fff;
+}
+
 /* 3-Step Stepper */
 .सोपान-पट्टिका {
   display: flex; align-items: center; justify-content: space-between; list-style: none; gap: 6px;

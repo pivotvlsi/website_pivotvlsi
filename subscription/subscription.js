@@ -3,8 +3,33 @@
 
 const पृष्ठभूमि_आधारः = 'https://pasupathi-vlsi-60087793496.development.catalystserverless.in/server/email_otp';
 let वर्तमान_विपत्रम् = '';
+let वर्तमान_नाम = '';
+let वर्तमान_विधिः = 'subscribe';
 let पुनःप्रेषण_अन्तरालम् = null;
 let समाप्ति_अन्तरालम् = null;
+
+function विधि_परिवर्तनम्(नवीन_विधिः) {
+    वर्तमान_विधिः = (नवीन_विधिः === 'unsubscribe') ? 'unsubscribe' : 'subscribe';
+    const विसदस्यता = (वर्तमान_विधिः === 'unsubscribe');
+
+    document.getElementById('सदस्यता-विधि-कुञ्जिका').classList.toggle('सक्रिय-विधिः', !विसदस्यता);
+    document.getElementById('विसदस्यता-विधि-कुञ्जिका').classList.toggle('सक्रिय-विधिः', विसदस्यता);
+    document.getElementById('सदस्यता-विधि-कुञ्जिका').setAttribute('aria-selected', String(!विसदस्यता));
+    document.getElementById('विसदस्यता-विधि-कुञ्जिका').setAttribute('aria-selected', String(विसदस्यता));
+
+    const नाम_क्षेत्रम् = document.getElementById('नाम-क्षेत्रम्');
+    if (नाम_क्षेत्रम्) नाम_क्षेत्रम्.classList.toggle('गोपितम्', विसदस्यता);
+
+    document.getElementById('मुख्य-शीर्षकम्').textContent = विसदस्यता ? 'Unsubscribe from Updates' : 'Stay in the Loop';
+    document.getElementById('मुख्य-उपशीर्षकम्').textContent = विसदस्यता
+        ? 'Enter your subscribed email and verify via 6-digit OTP to opt out of PIVOT VLSI updates.'
+        : 'Get notified about new interactive codelabs, FPGA & 8085 tools, and live VLSI workshops.';
+    document.getElementById('सोपान-३-नाम').textContent = विसदस्यता ? 'Unsubscribed' : 'Subscribed!';
+    document.getElementById('ओटीपी-सत्यापन-कुञ्जिका').textContent = विसदस्यता ? 'Verify & Unsubscribe' : 'Verify & Subscribe';
+
+    document.getElementById('चरण-सफलता').classList.add('गोपितम्');
+    विपत्र_परिवर्तनम्();
+}
 
 document.addEventListener('DOMContentLoaded', () => {
     ओटीपी_पेटिका_व्यवस्थापनम्();
@@ -143,7 +168,15 @@ function विपत्र_परिवर्तनम्() {
 
 async function ओटीपी_प्रेषणम्(पुनःप्रेषणम् = false) {
     const विपत्र_तत्त्वम् = document.getElementById('विपत्र-निवेशः');
+    const नाम_तत्त्वम् = document.getElementById('नाम-निवेशः');
     const विपत्रम् = पुनःप्रेषणम् ? वर्तमान_विपत्रम् : String((विपत्र_तत्त्वम् && विपत्र_तत्त्वम्.value) || '').trim().toLowerCase();
+    const नाम = पुनःप्रेषणम् ? वर्तमान_नाम : String((नाम_तत्त्वम् && नाम_तत्त्वम्.value) || '').trim();
+
+    if (वर्तमान_विधिः === 'subscribe' && !नाम) {
+        सन्देश_प्रदर्शनम्('Please enter your full name.', 'स्थिति-दोषः');
+        if (नाम_तत्त्वम्) नाम_तत्त्वम्.focus();
+        return;
+    }
 
     if (!विपत्रम् || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(विपत्रम्)) {
         सन्देश_प्रदर्शनम्('Please enter a valid email address.', 'स्थिति-दोषः');
@@ -156,10 +189,11 @@ async function ओटीपी_प्रेषणम्(पुनःप्रे
     सन्देश_प्रदर्शनम्('Sending 6-digit OTP to your email...');
 
     try {
-        const प्रत्युत्तरम् = await fetch(`${पृष्ठभूमि_आधारः}/send-otp`, {
+        const मार्गः = (वर्तमान_विधिः === 'unsubscribe') ? '/unsubscribe/send-otp' : '/send-otp';
+        const प्रत्युत्तरम् = await fetch(`${पृष्ठभूमि_आधारः}${मार्गः}`, {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ email: विपत्रम्, plan: 'Updates' })
+            body: JSON.stringify({ name: नाम, email: विपत्रम् })
         });
         const दत्तांशः = await प्रत्युत्तरम्.json();
 
@@ -171,6 +205,7 @@ async function ओटीपी_प्रेषणम्(पुनःप्रे
         }
 
         वर्तमान_विपत्रम् = विपत्रम्;
+        वर्तमान_नाम = नाम;
         document.getElementById('प्रदर्शित-विपत्रम्').textContent = विपत्रम्;
         document.getElementById('चरण-विपत्रम्').classList.add('गोपितम्');
         document.getElementById('चरण-सत्यापनम्').classList.remove('गोपितम्');
@@ -205,10 +240,12 @@ async function ओटीपी_सत्यापनम्() {
     सन्देश_प्रदर्शनम्('Verifying OTP...');
 
     try {
-        const प्रत्युत्तरम् = await fetch(`${पृष्ठभूमि_आधारः}/verify-otp`, {
+        const विसदस्यता = (वर्तमान_विधिः === 'unsubscribe');
+        const मार्गः = विसदस्यता ? '/unsubscribe/verify-otp' : '/verify-otp';
+        const प्रत्युत्तरम् = await fetch(`${पृष्ठभूमि_आधारः}${मार्गः}`, {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ email: वर्तमान_विपत्रम्, otp: ओटीपी, plan: 'Updates' })
+            body: JSON.stringify({ name: वर्तमान_नाम, email: वर्तमान_विपत्रम्, otp: ओटीपी })
         });
         const दत्तांशः = await प्रत्युत्तरम्.json();
 
@@ -220,13 +257,16 @@ async function ओटीपी_सत्यापनम्() {
         कालगणक_विरामः();
         document.getElementById('चरण-सत्यापनम्').classList.add('गोपितम्');
         document.getElementById('चरण-सफलता').classList.remove('गोपितम्');
-        document.getElementById('सफलता-विवरणम्').textContent = `${वर्तमान_विपत्रम्} has been verified and subscribed to PIVOT VLSI updates.`;
+        document.getElementById('सफलता-शीर्षकम्').textContent = विसदस्यता ? "You're Unsubscribed" : "You're Subscribed!";
+        document.getElementById('सफलता-विवरणम्').textContent = विसदस्यता
+            ? `${वर्तमान_विपत्रम्} has been removed from PIVOT VLSI updates.`
+            : `${वर्तमान_विपत्रम्} has been verified and subscribed to PIVOT VLSI updates.`;
         सोपान_अद्यतनम्(3);
         सन्देश_प्रदर्शनम्('');
     } catch (दोषः) {
         सन्देश_प्रदर्शनम्('Network error during verification. Please try again.', 'स्थिति-दोषः');
     } finally {
         कुञ्जिका.disabled = false;
-        कुञ्जिका.textContent = 'Verify & Subscribe';
+        कुञ्जिका.textContent = (वर्तमान_विधिः === 'unsubscribe') ? 'Verify & Unsubscribe' : 'Verify & Subscribe';
     }
 }
