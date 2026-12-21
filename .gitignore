@@ -65,3 +65,6 @@ workshop/catalyst_backend/
 # Subscription internal design & test docs
 subscription/subscription_arch.md
 subscription/TESTCASE.md
+
+# Local LinkedIn post drafts
+linkedin_post/
