@@ -120,6 +120,10 @@
             }
 
             if (दत्तांशः.subscribed) {
+                try {
+                    localStorage.setItem('pivotvlsi_verified_email', दत्तांशः.email || विपत्रम्);
+                    if (दत्तांशः.name) localStorage.setItem('pivotvlsi_verified_name', दत्तांशः.name);
+                } catch (_) {}
                 द्वारम्.remove();
                 const पट्टिका = document.createElement('div');
                 पट्टिका.id = 'सदस्य-परिचय-पट्टिका';

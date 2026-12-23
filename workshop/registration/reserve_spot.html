@@ -113,8 +113,7 @@
                             </label>
                             <select id="प्रार्थी-सत्रसमयः" class="प्रपत्र-निवेश" required>
                                 <option value="">-- Select a Time Slot --</option>
-                                <option value="12:00 PM - 2:00 PM IST">13 Dec 2026 &bull; 12:00 PM &ndash; 2:00 PM IST</option>
-                                <option value="7:00 PM - 9:00 PM IST">13 Dec 2026 &bull; 7:00 PM &ndash; 9:00 PM IST</option>
+                                <option value="7:00 PM - 9:00 PM IST">27 Dec 2026 &bull; 7:00 PM &ndash; 9:00 PM IST</option>
                             </select>
                         </div>
                     </div>
@@ -244,6 +243,24 @@
                     const मूल_सेवा_युआरएल = 'https://pasupathi-vlsi-60087793496.development.catalystserverless.in/server/workshop_payment';
                     window.भुगतान_सेवा_युआरएल = window.भुगतान_सेवा_युआरएल || मूल_सेवा_युआरएल;
 
+                    (function सदस्य_पूर्वपूरणम्() {
+                        try {
+                            const विपत्रम् = localStorage.getItem('pivotvlsi_verified_email');
+                            const पूर्णनाम = localStorage.getItem('pivotvlsi_verified_name');
+                            if (विपत्रम्) {
+                                const विपत्र_निवेशः = document.getElementById('प्रार्थी-विपत्रम्');
+                                if (विपत्र_निवेशः) विपत्र_निवेशः.value = विपत्रम्;
+                            }
+                            if (पूर्णनाम) {
+                                const भागाः = पूर्णनाम.trim().split(/\s+/);
+                                const प्रथम = document.getElementById('प्रार्थी-प्रथमनाम');
+                                const अन्तिम = document.getElementById('प्रार्थी-अन्तिमनाम');
+                                if (प्रथम) प्रथम.value = भागाः[0] || '';
+                                if (अन्तिम) अन्तिम.value = भागाः.slice(1).join(' ') || '';
+                            }
+                        } catch (_) {}
+                    })();
+
                     (async function सत्र_उपलब्धता_परीक्षणम्() {
                         try {
                             const प्रत्युत्तरम् = await fetch(`${window.भुगतान_सेवा_युआरएल}/slot-availability`);
@@ -252,25 +269,15 @@
                             const चयनिका = document.getElementById('प्रार्थी-सत्रसमयः');
                             if (!चयनिका || !दत्तांशः) return;
 
-                            const प्रातः_विकल्पः = चयनिका.querySelector('option[value="12:00 PM - 2:00 PM IST"]');
                             const सायं_विकल्पः = चयनिका.querySelector('option[value="7:00 PM - 9:00 PM IST"]');
-                            const प्रातः_पूर्णम् = दत्तांशः.fn && दत्तांशः.fn.full;
-                            const सायं_पूर्णम् = दत्तांशः.an && दत्तांशः.an.full;
-                            if (प्रातः_विकल्पः && प्रातः_पूर्णम्) {
-                                प्रातः_विकल्पः.disabled = true;
-                                प्रातः_विकल्पः.textContent = `13 Dec 2026 • 12:00 PM - 2:00 PM IST (Full - ${दत्तांशः.maxPerSlot}/${दत्तांशः.maxPerSlot})`;
-                            }
+                            const सायं_पूर्णम् = (दत्तांशः.slots && दत्तांशः.slots.slot_1)
+                                ? दत्तांशः.slots.slot_1.full
+                                : (दत्तांशः.an && दत्तांशः.an.full);
                             if (सायं_विकल्पः && सायं_पूर्णम्) {
                                 सायं_विकल्पः.disabled = true;
-                                सायं_विकल्पः.textContent = `13 Dec 2026 • 7:00 PM - 9:00 PM IST (Full - ${दत्तांशः.maxPerSlot}/${दत्तांशः.maxPerSlot})`;
-                            }
-                            if (प्रातः_पूर्णम् && सायं_पूर्णम्) {
-                                स्थिति_सन्देश_प्रदर्शनम्('<i class="fas fa-ban"></i> All workshop slots are full (' + दत्तांशः.maxPerSlot + '/' + दत्तांशः.maxPerSlot + ' seats each). Registration closed.', 'स्थिति-त्रुटिः');
+                                सायं_विकल्पः.textContent = `27 Dec 2026 • 7:00 PM - 9:00 PM IST (Full - ${दत्तांशः.maxPerSlot}/${दत्तांशः.maxPerSlot})`;
+                                स्थिति_सन्देश_प्रदर्शनम्('<i class="fas fa-ban"></i> Workshop slot is full (' + दत्तांशः.maxPerSlot + '/' + दत्तांशः.maxPerSlot + ' seats). Registration closed.', 'स्थिति-त्रुटिः');
                                 कुञ्चिका_अवस्था_नियन्त्रणम्(false, 'Registration Closed');
-                            } else if (प्रातः_पूर्णम्) {
-                                स्थिति_सन्देश_प्रदर्शनम्('<i class="fas fa-info-circle"></i> 12:00 PM - 2:00 PM slot is full (' + दत्तांशः.maxPerSlot + '/' + दत्तांशः.maxPerSlot + ' seats). Please select the evening slot.', 'स्थिति-त्रुटिः');
-                            } else if (सायं_पूर्णम्) {
-                                स्थिति_सन्देश_प्रदर्शनम्('<i class="fas fa-info-circle"></i> 7:00 PM - 9:00 PM slot is full (' + दत्तांशः.maxPerSlot + '/' + दत्तांशः.maxPerSlot + ' seats). Please select the morning slot.', 'स्थिति-त्रुटिः');
                             }
                         } catch (दोषः) {}
                     })();
@@ -653,7 +660,7 @@
                         if (!भुगतान_पात्रम्) return;
 
                         const विपत्रम् = (document.getElementById('प्रार्थी-विपत्रम्') || {}).value || '';
-                        const सत्र_पाठः = सत्र_सङ्ख्या ? `<p style="margin:8px 0 0;font-size:0.95rem;color:#94a3b8;">Workshop Slot: <strong style="color:#e2e8f0;">13 Dec 2026 &bull; ${सत्र_सङ्ख्या}</strong></p>` : '';
+                        const सत्र_पाठः = सत्र_सङ्ख्या ? `<p style="margin:8px 0 0;font-size:0.95rem;color:#94a3b8;">Workshop Slot: <strong style="color:#e2e8f0;">27 Dec 2026 &bull; ${सत्र_सङ्ख्या}</strong></p>` : '';
 
                         भुगतान_पात्रम्.innerHTML = `
                             <div class="सफलता-पात्रम्" style="text-align:center;padding:60px 30px;">
