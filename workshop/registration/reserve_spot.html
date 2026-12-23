@@ -249,14 +249,29 @@
                             const पूर्णनाम = localStorage.getItem('pivotvlsi_verified_name');
                             if (विपत्रम्) {
                                 const विपत्र_निवेशः = document.getElementById('प्रार्थी-विपत्रम्');
-                                if (विपत्र_निवेशः) विपत्र_निवेशः.value = विपत्रम्;
+                                if (विपत्र_निवेशः) {
+                                    विपत्र_निवेशः.value = विपत्रम्;
+                                    विपत्र_निवेशः.readOnly = true;
+                                    विपत्र_निवेशः.style.opacity = '0.7';
+                                    विपत्र_निवेशः.style.cursor = 'not-allowed';
+                                }
                             }
                             if (पूर्णनाम) {
                                 const भागाः = पूर्णनाम.trim().split(/\s+/);
                                 const प्रथम = document.getElementById('प्रार्थी-प्रथमनाम');
                                 const अन्तिम = document.getElementById('प्रार्थी-अन्तिमनाम');
-                                if (प्रथम) प्रथम.value = भागाः[0] || '';
-                                if (अन्तिम) अन्तिम.value = भागाः.slice(1).join(' ') || '';
+                                if (प्रथम) {
+                                    प्रथम.value = भागाः[0] || '';
+                                    प्रथम.readOnly = true;
+                                    प्रथम.style.opacity = '0.7';
+                                    प्रथम.style.cursor = 'not-allowed';
+                                }
+                                if (अन्तिम) {
+                                    अन्तिम.value = भागाः.slice(1).join(' ') || '';
+                                    अन्तिम.readOnly = true;
+                                    अन्तिम.style.opacity = '0.7';
+                                    अन्तिम.style.cursor = 'not-allowed';
+                                }
                             }
                         } catch (_) {}
                     })();
